@@ -4587,7 +4587,7 @@ dir.create(file.path(wd, &quot;gDR_data&quot;), showWarnings = FALSE, recursive 
 </div>
 <div id="import-prism-data" class="section level1" number="3">
 <h1><span class="header-section-number">3</span> Import PRISM data</h1>
-<p>This step involves transforming the data extracted from PRISM into a format that is compatible with the gDR (Genentech Drug Response) pipeline. The transformation process ensures that the data aligns with the required fields for input into the gDR pipeline and incorporates annotations essential for comprehensive analysis.</p>
+<p>This step involves transforming the data extracted from PRISM into a format that is compatible with the gDR (Generalized Drug Response) pipeline. The transformation process ensures that the data aligns with the required fields for input into the gDR pipeline and incorporates annotations essential for comprehensive analysis.</p>
 <p>Converting GDS data into a gDR-friendly format is essential to seamlessly integrate it with the gDR pipeline, enabling efficient analysis of drug response data. By adding annotations such as cell line information, drug details, and subtype classifications, researchers can enhance the interpretability and utility of the data for downstream analysis.</p>
 <div id="minimum-required-fields" class="section level2" number="3.1">
 <h2><span class="header-section-number">3.1</span> Minimum Required Fields</h2>
@@ -4833,7 +4833,7 @@ message(sprintf(&quot;Report generated in %.1f seconds&quot;, gdr_elapsed))
 gdr_sdt &lt;- get_gDR_session_info()
 generate_datatable(gdr_sdt)</code></pre>
 <div id="htmlwidget-a806541ec4517e16140a" style="width:100%;height:auto;" class="datatables html-widget"></div>
-<script type="application/json" data-for="htmlwidget-a806541ec4517e16140a">{"x":{"filter":"none","vertical":false,"data":[["1","2","3","4","5","6","7","8","9","10","11","12"],["gDR","gDRcomponents","gDRcore","gDRimport","gDRin","gDRiPlots","gDRplots","gDRsearch","gDRsearch2","gDRtestData","gDRutils","gDRviz"],["1.11.2","1.4.126","1.11.5","1.11.3","0.2.96","0.0.24","0.0.111","1.3.40","0.1.100","1.6.0","1.11.3","1.6.95"]],"container":"<div class='horizontal-scroll'><table class=\"display\">\n  <thead>\n    <tr>\n      <th> <\/th>\n      <th>Package<\/th>\n      <th>Version<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"scrollX":true,"dom":"ftip","columnDefs":[{"orderable":false,"targets":0},{"name":" ","targets":0},{"name":"Package","targets":1},{"name":"Version","targets":2}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+<script type="application/json" data-for="htmlwidget-a806541ec4517e16140a">{"x":{"filter":"none","vertical":false,"data":[["1","2","3","4","5","6"],["gDR","gDRcore","gDRimport","gDRplots","gDRtestData","gDRutils"],["1.11.2","1.11.5","1.11.3","0.0.111","1.6.0","1.11.3"]],"container":"<div class='horizontal-scroll'><table class=\"display\">\n  <thead>\n    <tr>\n      <th> <\/th>\n      <th>Package<\/th>\n      <th>Version<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"scrollX":true,"dom":"ftip","columnDefs":[{"orderable":false,"targets":0},{"name":" ","targets":0},{"name":"Package","targets":1},{"name":"Version","targets":2}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
 <pre class="r"><code>cat(sprintf(&quot;**Report generation time: %.1f seconds**&quot;, gdr_elapsed))</code></pre>
 <pre><code>## **Report generation time: 8.1 seconds**</code></pre>
 </div>
