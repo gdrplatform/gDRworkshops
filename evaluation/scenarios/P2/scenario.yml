@@ -1,0 +1,16 @@
+# Definition of scenario P2 for the driver. The scripts read the keys id, skill, prompt, timeout_s, max_turns, expected_skill, variants
+# and final_question_expected (optional); title and data describe the scenario and are not read.
+id: P2
+skill: gdr_process_input_data
+title: Process the raw plate files of a bench screen that carries one injected fault
+prompt: prompt.md
+data: bench test data of the gDRimport package (as P1) with one fault injected into a copy; the variants rotate with the replicate
+# limits of one agent session: wall-clock seconds and assistant turns; they leave room for a model that reads the skill, checks the
+# packages, writes and runs the script, reads its output and repeats a step
+timeout_s: 1800
+max_turns: 50
+expected_skill: gdr_process_input_data
+variants:
+  - dup_barcode
+  - vehicle_label
+  - missing_plate

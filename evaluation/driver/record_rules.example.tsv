@@ -1,0 +1,35 @@
+# Site rules for driver/export_record.sh: what only a site knows and the record must not show. Copy this file to a private file, replace the
+# placeholders on the left side by the names of the site, and name the file in EVAL_EXPORT_RULES (or give it with --rules). The left side of a
+# rule is a private string, so the private file is not published.
+#
+# One rule per line, four fields separated by a tab:  id  kind  pattern  replacement
+#   id           a name for the counts of sanitisation_counts.tsv (it should not hold a private string)
+#   kind         literal: the pattern is matched as written;  word: as written, and not part of a longer word (no letter or digit before or
+#                after it);  regex: the pattern is a Perl regular expression, \1 to \9 in the replacement stand for its groups
+#   pattern      what to replace
+#   replacement  the public placeholder
+# The rules act in the order of the file, after the paths that the runs record themselves and before the built-in rules. Put a path before
+# the folder it lies in, and a path before a bare name that occurs inside it (the account name in a home folder, for example).
+# Lines that are empty or start with # are ignored.
+#
+# The built-in rules cover the random names of the sandbox folders (c.<12 characters>, k.<12 characters>, gdr-eval-sandbox-<number>), the
+# identifiers of the session and of the provider, the signatures of thinking blocks and the list of environment modules. The scan of the
+# export refuses a record that still holds a home folder other than /home/evaluser, the login name or the host name of the machine that
+# exports, and the Perl regular expression of EVAL_EXPORT_FORBID: put the names of the site into that expression as well.
+results_folder	regex	/path/to/results/of/the/graded/batch[12]?	/results
+harness_copy	literal	/home/ACCOUNT/path/to/the/harness/evaluation	/opt/gdr-eval/evaluation
+private_library	literal	/home/ACCOUNT/path/to/private/R/library	/opt/gdr-eval/lib
+data_clone	literal	/home/ACCOUNT/path/to/gDRworkshops	/opt/gdr-eval/gDRworkshops
+agent_installation	regex	/home/ACCOUNT/path/to/agent/versions	/opt/claude-code/versions
+agent_configuration	literal	/home/ACCOUNT/.claude	/home/evaluser/.claude
+site_software_r	literal	/SITE/software/R/4.5.0	/opt/site/R-4.5.0
+site_software	literal	/SITE/software/	/opt/site/software/
+site_tools	regex	/SITE/tools/[A-Za-z0-9_./-]*?/bin	/opt/site/tools/bin
+scheduler_folders	regex	/SITE/scheduler[a-z_]*	/opt/site/scheduler
+site_root	literal	/SITE/	/opt/site/
+home_folder	literal	/home/ACCOUNT	/home/evaluser
+job_folder	regex	slurmjob([.-])[0-9]+	slurmjob\10000000
+node_names	regex	NODEPREFIX[0-9]+	node0
+credential_tool	literal	name-of-a-credential-tool	credential-helper
+account	literal	ACCOUNT	evaluser
+group	literal	GROUP	evalgrp

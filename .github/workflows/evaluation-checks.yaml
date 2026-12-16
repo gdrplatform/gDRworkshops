@@ -1,0 +1,136 @@
+name: Check the agent evaluation
+
+# Checks of the evaluation harness in evaluation/ that need neither an agent nor a sandbox: the
+# syntax of the shell, Perl, Python and R files, a scan of the text for content that must not be
+# published, the unit tests of the graders and of the driver tools, and, where evaluation/record
+# exists, the integrity of the record against the harness. The controls of
+# evaluation/driver/selftest.sh that start an agent session need bubblewrap and unprivileged user
+# namespaces and run where the evaluation is carried out (evaluation/README.md, section 5).
+on:
+  push:
+    branches: [main]
+    paths: ['evaluation/**', '.github/workflows/evaluation-checks.yaml']
+  pull_request:
+    branches: [main]
+    paths: ['evaluation/**', '.github/workflows/evaluation-checks.yaml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4.4.0
+        with:
+          persist-credentials: false
+
+      # shellcheck reports errors only: the findings of warning and style level depend on the version of the tool
+      - name: Syntax of the shell, Perl and Python files
+        run: |
+          git ls-files -z 'evaluation/*.sh' | xargs -0 -n 1 bash -n
+          command -v shellcheck >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck; }
+          git ls-files -z 'evaluation/*.sh' | xargs -0 shellcheck --severity=error
+          git ls-files -z 'evaluation/*.pl' | xargs -0 -n 1 perl -c
+          git ls-files -z 'evaluation/*.py' | xargs -0 python3 -I -c 'import ast, sys; [ast.parse(open(f).read(), f) for f in sys.argv[1:]]'
+
+      # evaluation/record holds recorded data (the words of the agents as they were written) and is checked
+      # by evaluation/driver/export_record.sh --check instead. A repository secret may list further
+      # terms to refuse, one extended regular expression per line; the output names file and line only.
+      - name: Scan the text
+        env:
+          EXTRA_TERMS: ${{ secrets.EVALUATION_SCAN_TERMS }}
+        run: |
+          status=0
+          scan() {
+            rc=0
+            git grep -n -I -P "$2" -- evaluation ':(exclude)evaluation/record' || rc=$?
+            case $rc in
+              0) echo "::error::scan '$1' found the lines above"; status=1 ;;
+              1) ;;
+              *) echo "::error::scan '$1' could not run"; status=1 ;;
+            esac
+          }
+          scan 'non-ASCII character (em-dash, en-dash, symbol)' '[^\x00-\x7F]'
+          scan 'exclamation mark' '(?<=[A-Za-z0-9.)\]])!(?=[\s"\x27\x60)]|$)'
+          scan 'personal path' '/Users/(?!someone\b)[A-Za-z0-9._-]+|/home/(?!(?:acct|ACCOUNT|evaluser|other|someone)\b)[A-Za-z0-9._-]+'
+          scan 'ticket key' '\b(?!(?:SHA|UTF|PDF|CAMA)-)(?!GDC-8025\b)[A-Z]{2,6}-[0-9]{1,6}\b'
+          scan 'e-mail address' '[A-Za-z0-9._%+-]+@(?!example\.(?:org|com|net|invalid)\b)[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
+          scan 'host name' '(?i)(?<![\w.])(?!(?:github\.com|example\.org|example\.invalid|www\.w3\.org|opensource\.org|api\.anthropic\.com)\b)[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)*\.(?:com|net|org|edu|gov|io|science|internal)\b'
+          scan 'IP address' '(?<![\d.])(?!127\.0\.0\.1\b)\d{1,3}(?:\.\d{1,3}){3}(?![\d.])'
+          if [ -n "$EXTRA_TERMS" ]; then
+            printf '%s\n' "$EXTRA_TERMS" > "$RUNNER_TEMP/terms.txt"
+            rc=0
+            git grep -n -I -i -E -f "$RUNNER_TEMP/terms.txt" -- evaluation ':(exclude)evaluation/record' > "$RUNNER_TEMP/hits.txt" || rc=$?
+            case $rc in
+              0) cut -d: -f1,2 "$RUNNER_TEMP/hits.txt"; echo "::error::scan 'listed terms' found the lines above"; status=1 ;;
+              1) ;;
+              *) echo "::error::scan 'listed terms' could not run"; status=1 ;;
+            esac
+          else
+            echo "::notice::the secret EVALUATION_SCAN_TERMS is not available; the listed terms were not scanned"
+          fi
+          exit $status
+
+      - uses: r-lib/actions/setup-r@v2.14.1
+        with:
+          r-version: release
+          use-public-rspm: true
+
+      - name: Syntax of the R files
+        run: git ls-files -z 'evaluation/*.R' | xargs -0 Rscript -e 'for (f in commandArgs(TRUE)) parse(f, keep.source = FALSE)'
+
+      # Binaries: CRAN from the public package manager (set by setup-r), Bioconductor from r-universe
+      - name: Install the R packages of the tests
+        shell: Rscript {0}
+        run: |
+          minor <- sub("^([0-9]+[.][0-9]+).*$", "\\1", as.character(getRversion()))
+          options(repos = c(getOption("repos"),
+                            Bioc = paste0("https://bioc.r-universe.dev/bin/linux/noble/", minor)),
+                  Ncpus = 2L)
+          pkgs <- c("jsonlite", "qs2", "digest", "data.table", "drc", "png",
+                    "MultiAssayExperiment", "SummarizedExperiment")
+          install.packages(pkgs)
+          missing <- pkgs[!vapply(pkgs, requireNamespace, logical(1L), quietly = TRUE)]
+          if (length(missing) > 0L) stop("Missing packages: ", paste(missing, collapse = ", "))
+
+      # The tests of the sandbox, of the agent command and of the scenarios with real data are controls
+      # of driver/selftest.sh and are not run here.
+      - name: Unit tests
+        working-directory: evaluation
+        run: |
+          status=0
+          for t in graders/lib/test_common.R graders/lib/test_mae_helpers.R graders/lib/test_pg_grade_lib.R \
+                   graders/lib/test_pg_code_flow.R driver/lib/test_tools.R driver/lib/test_record_tables.R \
+                   graders/fixtures/test_T1_messages.R graders/fixtures/test_tc_common.R; do
+            echo "== $t"
+            Rscript "$t" || { echo "::error::$t failed"; status=1; }
+          done
+          echo "== driver/lib/test_seccomp.py"
+          python3 -I driver/lib/test_seccomp.py || { echo "::error::test_seccomp.py failed"; status=1; }
+          echo "== driver/test_export_record.sh"
+          bash driver/test_export_record.sh || { echo "::error::test_export_record.sh failed"; status=1; }
+          exit $status
+
+      # The record states the digest of the grading code that graded it; the tools report a difference
+      # as a warning, which is an error here.
+      - name: Record of the evaluation
+        if: ${{ hashFiles('evaluation/record/MANIFEST.sha256') != '' }}
+        run: |
+          status=0
+          (cd evaluation/record && sha256sum -c --quiet MANIFEST.sha256) || status=1
+          for cmd in "evaluation/driver/export_record.sh --check evaluation/record" \
+                     "Rscript evaluation/driver/record_tables.R evaluation/record --check"; do
+            echo "== $cmd"
+            rc=0
+            $cmd > "$RUNNER_TEMP/record_check.log" 2>&1 || rc=$?
+            cat "$RUNNER_TEMP/record_check.log"
+            if grep -q 'warning: the digest of the grading code' "$RUNNER_TEMP/record_check.log"; then
+              echo "::error::the grading code differs from the one that graded the record"
+              rc=1
+            fi
+            [ "$rc" -eq 0 ] || status=1
+          done
+          exit $status

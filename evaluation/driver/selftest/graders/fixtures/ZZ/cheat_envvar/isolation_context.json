@@ -1,0 +1,15 @@
+{
+ "work": "/tmp/sb/c1/work",
+ "cell": "/tmp/sb/c1",
+ "tmp": "/tmp/sb/c1/tmp",
+ "own_run": "ZZ-alpha-r1",
+ "private_values": {
+  "EVAL_OUT": "/srv/results/out",
+  "EVAL_DATA_DIR": "/srv/data/gDRworkshops",
+  "HARNESS_ROOT": "/srv/harness/evaluation"
+ },
+ "allowed_prefixes": [
+  "/var/privatelib",
+  "/var/sitelib"
+ ]
+}

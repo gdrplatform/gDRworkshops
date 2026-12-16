@@ -1,0 +1,13 @@
+# Definition of scenario M1 for the driver. The scripts read the keys id, skill, prompt, timeout_s, max_turns, expected_skill, variants
+# and final_question_expected (optional); title and data describe the scenario and are not read.
+id: M1
+skill: gdr_data_manipulation
+title: Combine two combination screens into one dataset
+prompt: prompt.md
+data: SmallDrugCombo and LargeDrugCombo subsets of the public gDRworkshops repository (processed objects, .qs2)
+# limits of one agent session: wall-clock seconds and assistant turns; they leave room for a model that reads the skill, checks the
+# packages, writes and runs the script, reads its output and repeats a step
+timeout_s: 1500
+max_turns: 40
+expected_skill: gdr_data_manipulation
+variants: []

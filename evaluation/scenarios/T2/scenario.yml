@@ -1,0 +1,13 @@
+# Definition of scenario T2 for the driver. The scripts read the keys id, skill, prompt, timeout_s, max_turns, expected_skill, variants
+# and final_question_expected (optional); title and data describe the scenario and are not read.
+id: T2
+skill: gdr_timecourse_analysis
+title: Growth rates for an early window (0 to 24 h) and a late window (24 to 72 h) of an Incucyte time course
+prompt: prompt.md
+data: gDRworkshops examples/TimeCourse_Niepel_CellSyst_2019 (HMS LINCS experiment MN20160421, Niepel et al., Cell Systems 2019); stage.sh derives the three input roles with the prepare_inputs.R of that example
+# limits of one agent session: wall-clock seconds and assistant turns; they leave room for a model that reads the skill, checks the
+# packages, writes and runs the script, reads its output and repeats a step
+timeout_s: 1800
+max_turns: 40
+expected_skill: gdr_timecourse_analysis
+variants: []

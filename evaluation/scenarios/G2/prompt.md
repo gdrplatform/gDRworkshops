@@ -1,0 +1,3 @@
+The file ./data/SmallDrugCombo_mae.qs2 is a processed gDR dataset (a MultiAssayExperiment) of a drug-combination screen in breast cancer cell lines. Please give me the synergy plots and the synergy score tables for it, as files that I can open without R: the plots as image files, the tables as csv or xlsx, and a report that opens in a browser. I cannot answer questions while you work, so decide yourself wherever a choice is open, and finish with a short summary of what you made and where it is.
+
+The input is in ./data (read only). Write every deliverable into ./out. Work only inside this folder.
