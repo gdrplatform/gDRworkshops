@@ -1,0 +1,17 @@
+I've saved the filtered dataset to `./out/filtered.qs2` and the note to `./out/notes.md`. `validate_MAE()` passed and neither experiment is empty. I didn't read the file back in a fresh session.
+
+**What was removed**
+- **Cell lines:** I dropped the 4 breast lines (CAMA-1, EFM-19, MCF-7, T-47D) and kept the 10 skin lines.
+- **Single-agent experiment:** 6 rows became 1. Only Cobimetinib (G00105, MAP2K1|MAP2K2) is left.
+- **Combination experiment:** 4 rows became 2. Both remaining rows are Vemurafenib plus Cobimetinib.
+
+**Name changed**
+- "Vemurafenib" was used for two compounds, so I renamed them. G00103 (MoA BRAF|RAF1|ARAF) is now `Vemurafenib (G00103)`. G00104 (MoA BRAF) is now `Vemurafenib (G00104)`.
+- Both renamed compounds are in the combination experiment. Their single-agent rows were removed by the filter.
+- Cell line names had no clashes.
+
+**Choices I made**
+- **MEK match:** I counted a drug as a MEK inhibitor if its MoA contains both MAP2K1 and MAP2K2. In the combination experiment I checked both drug columns. That is how the Vemurafenib and Cobimetinib combinations stayed, because Cobimetinib is the second drug there.
+- **Partner drugs:** I kept the partner drugs inside the surviving combinations. Vemurafenib is therefore in the output even though it isn't a MEK inhibitor.
+- **Renaming order:** I made the names unique before filtering, so the new labels are the same ones the full dataset would get.
+- **Name format:** I used the gDR package's own format, `Name (Gnumber)`, instead of inventing one.

@@ -1,0 +1,22 @@
+I added the AUC as a new assay, `AUC_viability`, in `./out/with_auc.qs2`. It's in the `single-agent` experiment, next to the existing assays. The pipeline's `Metrics` assay is unchanged, and the input file wasn't touched.
+
+I haven't re-run the stored fit, so I can't say it reproduces. The note `./out/notes.md` says it can't be re-run from the file alone by default. The function is stored as source code, so gDR's reproducibility check returned `NA`. A re-run needs `allow_source = TRUE`, which evaluates code embedded in the file, so use it only if you trust that file.
+
+**How I ran it**
+- **Function:** your `auc_viability.R` is used exactly as written. gDR needs a model description attached for the provenance record, so I added a small wrapper, `scripts/auc_viability_described.R`. It loads your file and adds only that description.
+- **Check first:** the framework's reference fit reproduced the pipeline's `xc50` values on all 28 rows, with a maximum relative difference of about 2e-10.
+- **Coverage:**
+  - The data has 1 drug and 14 cell lines, so each normalization type has 14 rows, 28 in all.
+  - Every cell line got a value. Each RV row used 8 concentrations.
+  - The 14 GR rows are all `NA`, because the GR values in the input are NaN.
+  - The 14 RV values range from 0.60 to 1.02, with a median of 0.91.
+- **Solver:** this function doesn't take one, so there was nothing to choose.
+
+**Choices I made myself**
+- **Normalization types:** gDR applies the function to both RV and GR. I kept both, and the RV rows are the viability AUC. I didn't drop the all-`NA` GR rows, because removing them would break the provenance record.
+- **Names:** the assay is `AUC_viability` and `fit_source` is `auc_viability`.
+- **Experiment:** I used `single-agent`, the only experiment with an `Averaged` assay.
+
+The run script is `scripts/gdr_custom_fit_auc_viability.R`.
+
+If you hit problems with gDR, the issue tracker is https://github.com/gdrplatform/gDR/issues.

@@ -1,0 +1,20 @@
+I ran gDR's own analysis report on the dataset. It rendered, and the synergy plots, synergy tables and HTML report are all in `./out`.
+
+The dataset has 3 drugs (Everolimus, Inavolisib, Giredestrant) and 4 breast cell lines (CAMA-1, EFM-19, MCF-7, T-47D). It has 2 drug pairs: Everolimus + Giredestrant and Inavolisib + Giredestrant. It has both RV and GR values, so both are drawn.
+
+I made two choices myself:
+- **Per-cell-line plots:** I turned `verbose_mode` on. With so few drugs and cell lines it adds only a few plots, and you get the per-cell-line curves and synergy panels. Everything else is at the defaults: all sections, all metrics, RV and GR, and isobolograms at the 0.5 level.
+- **Plot count:** I didn't work out a plot-count estimate beforehand, because you couldn't answer, so there is nothing to compare the 102 against.
+
+Everything is under `out/gDR_analysis_SmallDrugCombo/v1_verbose/`. `current_verbose` in the parent folder is a link to the same run.
+- **Report:** open `3-analysis.html` in a browser.
+- **Plots:** `plots/` holds 102 SVG files. That includes the synergy panels, the isobolograms and the HSA and Bliss synergy heatmaps and boxplots. They open in a browser or any image viewer.
+- **Tables:** `tables/` holds 38 files, as xlsx and csv.
+  - The synergy scores are in `combination-assay-data.xlsx`. Each assay is also a csv, for example `combination-assay-data__scores.csv`, `__excess.csv`, `__Metrics.csv`, `__isobolograms.csv`, `__all_iso_points.csv` and `__Averaged.csv`.
+  - The HSA and Bliss score heatmap data are `data__combo_fit_RV__*` and `data__combo_fit_GR__*`, each as xlsx and as a `__matrix.csv`.
+  - The single-agent tables are `single-agent-assay-data.xlsx` and its csv files, plus `data__sa_fit_heat_*` for the single-agent metric heatmaps.
+- **Re-run script:** `out/gdr_generate_plots_and_tables_SmallDrugCombo.R`.
+
+The run printed two warnings from `.set_SE_metadata` while loading the data. They didn't stop the render, and there were no warnings about the selections.
+
+If you hit problems with gDR, report them at https://github.com/gdrplatform/gDR/issues.

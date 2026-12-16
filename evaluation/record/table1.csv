@@ -1,0 +1,7 @@
+"skill","tasks","runs","passed","skill_invoked","ci95_low","ci95_high","passed_strict"
+"Process input",2,10,10,10,72,100,7
+"Plots and tables",2,10,10,10,72,100,9
+"Merge and filter",2,10,10,10,72,100,10
+"Custom fit",2,10,10,10,72,100,10
+"Time-course",2,10,10,10,72,100,7
+"All",10,50,50,50,93,100,43

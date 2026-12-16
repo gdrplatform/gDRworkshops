@@ -1,0 +1,45 @@
+The data imported cleanly, but the six plates are not equivalent replicates. Please look at that before you choose windows. The analysis step hasn't run, because it needs your windows.
+
+## Import
+- All six plates loaded. Each has 308 wells and 19 time points, from 0 to 72 h every 4 h, with a 0 h reading.
+- The well IDs match the template, and there are no missing or negative counts.
+- There are 68 treatments from 8 drugs. Each has 3–5 wells per plate, and the vehicle has 14 wells per plate.
+
+## Problems
+
+1. **The plates fall into two groups.**
+   - X04–X06 were seeded about 3.4× denser than X01–X03. Their vehicle median at 0 h is about 4,400–5,100 cells, against 1,300–1,500.
+   - The manifest dates also differ: 21 April for X01–X03, 22 April for X04–X06.
+   - The report will average all six plates as one MCF10A condition.
+2. **Vehicle growth is limited by confluence.**
+
+   | Window | X01–03 (doublings/day) | X04–06 (doublings/day) |
+   |---|---|---|
+   | 0–24 h | 1.6–1.8 | 1.3–1.4 |
+   | 24–48 h | 1.3–1.4 | 0.4–0.5 |
+   | 48–72 h | 0.4–0.5 | 0.2 |
+
+   - Counts plateau at about 16–19k per well.
+   - X04–06 stop growing freely after about 24 h, and X01–03 after about 48 h.
+   - Any window after those points mixes drug effect with contact inhibition, and the two plate groups are in different regimes within the same window.
+3. **Edge effect.** At 72 h, edge wells hold about 75–79% (X01–03) or 85% (X04–06) of the inner-well count. The treatments are randomized, so this adds scatter more than bias.
+4. **Six wells on X05 started low.** Wells N2, N4, O4, O6, N8 and N9 read under half the plate median at 0 h. Their growth rates will be noisy.
+5. **The draft's default windows don't fit the data.** They are early 24–48 h and late 120–144 h, but the data stop at 72 h, so the late window would be empty.
+
+## What I need from you
+Windows are half-open, `[start, end)`. Each needs at least 2 readings on every plate, which means a width of at least 8 h on this 4 h grid. The 72 h reading falls outside any window that ends at 72.
+
+- **Windows.** One option is early `[0, 24)` and late `[24, 48)`. That covers the free-growth phase on all plates and leaves out the saturated tail. A later end, such as `[48, 72)`, adds a window where the denser plates are mostly saturated. Do you want two windows or three, and which bounds?
+- **Dense plates.** Should X04–X06 stay in? Dropping them, or analysing the two groups separately, would avoid mixing seeding densities. The cost is fewer replicates.
+- **Normalization.** For each period, should the rate stay raw (doublings/day) or be normalized to the vehicle rate in a named period?
+- **Display metric.** `NormalizedGrowthRate` (the default) or `GR`, which is 1 at the control rate, 0 at stasis and negative when cells die?
+- **Treatments and clock.** Which treatment groups should get a plot page each? The draft lists all labels, and the vehicle label is `DMSO`. I'll set the treatment marker to 0 h on your rebased clock.
+
+## Files in `out/`
+- `PLATE_QC_SUMMARY.md`: these findings with the numbers.
+- `gDR_timecourse_MCF10A_20160421/current/2-processing_and_QC.html`: the QC report.
+- `gDR_timecourse_MCF10A_20160421/current/gDR_data/gDR_mae.qs2`: the processed object.
+- `scripts/`: the run script and my plate-QC script.
+- `draft.log`: the draft run's log.
+
+If you hit a problem with gDR or these skills, the place to report it is https://github.com/gdrplatform/gDR/issues.

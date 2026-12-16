@@ -1,0 +1,19 @@
+The report ran and wrote its files to `./out`. I did not open the plots or the report to check them.
+
+The dataset has one compound (GDC-8025) and 14 cell lines. It is single-agent only, with no combination data. It has no GR values, so only RV (relative viability) is drawn.
+
+I left everything at the gDR defaults, except that I turned on `verbose_mode`. That gives a separate curve plot for each cell line. The dataset is small, so this adds little volume. I wrote the plots as PNG.
+
+Everything is in `out/gDR_analysis_PRISM/v1_verbose/`, which is also where the relative paths below point.
+
+- **HTML report:** `3-analysis.html` opens in a browser.
+- **Dose-response curves:** `plots/` has 14 per-cell-line curve plots (`sa_fit_curv_d_RV__<cell line>.png`). It also has one plot of the curves grouped by cell line (`sa_fit_curv_cl_RV__GDC-8025.png`).
+- **IC50 heatmap:** `plots/sa_fit_heat_RV__log10(IC50).png`. The IC50 is shown on a log10 scale. Heatmaps for E_Max, RV_Mean, RV_AOC and RV_AOC_within_set_range are alongside it.
+- **Other plots:** `plots/` also has boxplots by cell line, drug and tissue. In total there are 31 plot files.
+- **Fitted metrics table:** `tables/single-agent-assay-data__Metrics.csv`, with the same data in `tables/single-agent-assay-data.xlsx`. The averaged data is in `tables/single-agent-assay-data__Averaged.csv`. The folder also holds the heatmap source tables (xlsx and matrix csv). There are 13 table files.
+
+The parameterized script is `gdr_generate_plots_and_tables_PRISM.R` in the working directory, so you can re-run it. I didn't compare the 31 plots with a volume estimate beforehand, because nobody was available to approve one.
+
+The gDR render printed one warning, that it overwrote an existing `identifiers` metadata entry. It doesn't affect the outputs.
+
+To report problems with gDR, use https://github.com/gdrplatform/gDR/issues.

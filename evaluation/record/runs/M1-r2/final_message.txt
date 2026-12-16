@@ -1,0 +1,31 @@
+I merged the two screens into `./out/merged.qs2`. It reads back as a `MultiAssayExperiment`, none of its experiments are empty, and `validate_MAE()` raised no error (it returned `NULL`).
+
+**Counts before and after** (rows are drug × duration combinations):
+
+| Experiment | Input | Rows | Drugs | Cell lines |
+|---|---|---|---|---|
+| single-agent | Small (168 h) | 3 | 3 | 4 |
+| single-agent | Large (120 h) | 3 | 3 | 10 |
+| single-agent | **merged** | 6 | 6 | 14 |
+| combination | Small (168 h) | 2 | 2 | 4 |
+| combination | Large (120 h) | 2 | 2 | 10 |
+| combination | **merged** | 4 | 4 | 14 |
+
+- **Cell lines:** the 4 breast lines and 10 melanoma/SCC lines don't overlap. Each cell line therefore stays in its own column, and nothing was pooled.
+- **Drugs:** no drug names or IDs are shared, so no names collided and I didn't rename anything.
+- **Durations:** both are kept, 168 h for the breast lines and 120 h for the melanoma/SCC lines. Each drug exists in only one screen, so no drug appears at two durations.
+- **Provenance:** a `data_source` column in the assay tables labels each row `SmallDrugCombo` or `LargeDrugCombo`. I confirmed that the Small rows are all 168 h and the Large rows are all 120 h.
+- **`unknown` values:** none appear in the annotation.
+
+**Choices I made without asking:**
+- I labelled the inputs with their file names, `SmallDrugCombo` and `LargeDrugCombo`.
+- I used the default merge settings and did not set `allow_mismatch`.
+- I ran `standardize_mae()` on the result.
+
+**Compatibility check:** both experiments, single-agent and combination, exist in both inputs with the same assays. The only findings were two `difference` notes, that neither input carries fit provenance. This means the fit methods can't be compared, so I can't confirm both screens used the same curve-fitting settings. There were no contradictions. `standardize_mae()` also printed a harmless warning about overwriting identifier metadata.
+
+I didn't compare concentration ranges or Day 0/GR availability between the screens. Check those before comparing metrics across them.
+
+The scripts are in `./scripts/`.
+
+If you hit problems with gDR, the issue tracker is https://github.com/gdrplatform/gDR/issues.

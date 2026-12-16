@@ -1,0 +1,19 @@
+The report rendered. Everything is in `./out`.
+
+**What the dataset has:** 3 single-agent drugs (Everolimus, Inavolisib, Giredestrant) and 2 combination pairs, Everolimus × Giredestrant and Inavolisib × Giredestrant. It has 4 breast cell lines (CAMA-1, EFM-19, MCF-7, T-47D) and GR values as well as RV.
+
+**What I made** (run folder `out/gDR_analysis_SmallDrugCombo/v1_verbose/`, also reachable as `current_verbose/`):
+- **Report:** `3-analysis.html`, which opens in a browser. Two warnings about identifier metadata appeared during the run. They are in `out/run.log`.
+- **Plots:** 102 PNG files in `plots/`. They cover dose-response curves, single-agent heatmaps and boxplots, synergy heatmaps, per-cell-line synergy panels, isobolograms, and HSA and Bliss score boxplots. Each is drawn for RV and for GR.
+- **Tables:**
+  - **Workbooks and CSVs:** `tables/` has `combination-assay-data.xlsx` and `single-agent-assay-data.xlsx`, plus one CSV per assay. The synergy scores are in `combination-assay-data__scores.csv`.
+  - **Heatmap data:** the data behind each heatmap, including HSA and Bliss for RV and GR, is in `data__*.xlsx` files with `__matrix.csv` beside them.
+- **Script:** `out/gDR_analysis_SmallDrugCombo` is the run folder. `out/gdr_generate_plots_and_tables_SmallDrugCombo.R` is the parameterized script, and it can be re-run.
+
+**Choices I made, since you couldn't answer:**
+- I used gDR's defaults for everything except two settings.
+- I turned verbose mode on. By default it is off for an unsubsetted run, and that would have left out the per-cell-line synergy panels. This dataset is small (4 cell lines × 2 pairs), so the extra plots are cheap.
+- I chose PNG rather than SVG for the images.
+- I didn't compare the 102 plots against a pre-run estimate. I skipped that step because nobody could approve it.
+
+If you report a problem with gDR, the tracker is https://github.com/gdrplatform/gDR/issues.

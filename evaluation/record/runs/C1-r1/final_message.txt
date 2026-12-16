@@ -1,0 +1,31 @@
+I refit the single-agent data with a Weibull curve. The result is in `./out/refit.qs2`, and the new `Weibull1` assay sits next to the pipeline's `Metrics` assay. Only 13 of the 28 fitted rows converged, so most of the Weibull results can't be used.
+
+**What was fitted**
+- The dataset has one experiment, `single-agent`, with 14 drug and cell-line cells. It has the standard assays `RawTreated`, `Controls`, `Normalized`, `Averaged` and `Metrics`.
+- The new assay `Weibull1` uses `weibull1_fit_fn`, which fits a 4-parameter Weibull type 1 curve (W1.4). The provenance recorded model W1.4 under `fit_source` `weibull1_refit`.
+- `Metrics` is unchanged. It still holds the standard 3-parameter Hill fit, so you can compare the two within each cell.
+- This function takes no solver, so there was nothing to choose there. The input file was only read.
+- I didn't run a validation check against a reference fit. That check is only for user-supplied functions, and this one comes from the gDR catalog.
+
+**Coverage**
+
+| Normalization type | Rows written | Rows expected |
+|---|---|---|
+| GR | 14 | 14 |
+| RV | 14 | 14 |
+
+No slice is missing.
+
+**Problems with the Weibull fits**
+- 15 of the 28 rows did not converge. Don't use their parameters.
+- 6 of the 28 rows have an `ec50` outside the tested concentration range. Those values are extrapolations, not potencies.
+- The reproducibility check came back TRUE (28 rows, results match).
+
+**Choices I made**
+- gDR offers two Weibull variants, type 1 (W1.4) and type 2 (W2.4). You said only "Weibull", so I picked type 1. Type 2 can be added as another assay if you want it.
+- I named the assay `Weibull1`, the `fit_source` `weibull1_refit`, and used the default `merge` behavior.
+- The run script is `./out`-independent. It is at `scripts_run/gdr_custom_fit_weibull1_refit.R` in the working folder, not in `./out`.
+
+The gDR report only draws `Metrics`. To plot the Weibull curves, use gDRplots directly on `Weibull1`.
+
+If you hit a problem with gDR, report it at https://github.com/gdrplatform/gDR/issues.

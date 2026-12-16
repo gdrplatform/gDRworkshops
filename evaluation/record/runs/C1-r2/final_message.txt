@@ -1,0 +1,17 @@
+I refitted the single-agent data with a Weibull curve. The result is saved as `./out/refit.qs2`, in a new assay called `Weibull1` next to the standard Hill fit.
+
+- **What's in the file:** the pipeline's `Metrics` assay is unchanged, and the input file is untouched. The `Weibull1` rows are tagged `fit_source = weibull1_refit`. The file has one experiment, `single-agent`, with 14 drug and cell line combinations.
+- **Model:** `weibull1_fit_fn` (the registered "W1.4" fit, a 4-parameter Weibull type 1). It takes no solver option, so there was no solver to choose or offer. Gaps in this fit that you may need to chase:
+  - **Coverage:** 28 rows were written, 14 for GR and 14 for RV, which is every slice expected.
+  - **Non-convergence:** 15 of the 28 rows did not converge. Don't use their parameters.
+  - **Extrapolated ec50:** 6 of the 28 rows have an ec50 outside the tested concentrations. Those values aren't potencies.
+  - **Reproducibility:** the provenance check reports the refit as reproducible (28 rows match).
+
+Choices I made, since nobody could answer:
+- **Weibull variant:** the catalog offers two, type 1 (`weibull1_fit_fn`) and type 2 (`weibull2_fit_fn`). I picked type 1 as the standard one, and I didn't run type 2.
+- **Names:** I called the new assay `Weibull1` and the fit source `weibull1_refit`.
+- **Merge mode:** I left the merge mode at its default (`merge`), so existing rows are not overwritten.
+
+The run script is `./scripts/gdr_custom_fit_weibull1_refit.R`. It sits in a `scripts` folder I created in the working directory, outside `./out`, so it isn't a deliverable.
+
+The gDR report only draws `Metrics`, so plots of `Weibull1` need to go through gDRplots directly. For problems with gDR or these skills, the tracker is https://github.com/gdrplatform/gDR/issues.

@@ -1,0 +1,16 @@
+I added the viability AUC as a new assay, `AUC_viability`, in `./out/with_auc.qs2`. Your function in `data/auc_viability.R` ran unchanged. The note on re-running is in `./out/notes.md`.
+
+- **Re-running:** the stored fit can't be re-run from the saved file alone. Your function is kept in the provenance as source code, so `check_reproducibility()` reports `NA` and won't evaluate it by default. A refit needs `allow_source = TRUE`, which is only safe for a file you trust, or the original `data/auc_viability.R`.
+- **Coverage:** the dataset has one experiment (`single-agent`) with 1 drug and 14 cell lines, so the assay has 28 rows, 14 per normalization type.
+  - **RV (viability):** all 14 have a value, between 0.60 and 1.02, each from 8 concentrations.
+  - **GR:** all 14 are `NA`, because the averaged GR responses in this dataset are all NaN.
+- **Existing data:** `Metrics` is identical to the input, and the input file is untouched.
+- **Check:** before the run, the framework reproduced the pipeline's `xc50` on all 28 `Metrics` rows (max relative difference 2e-10).
+
+Choices I made where the task left them open:
+- **Assay and source names:** `AUC_viability` for the assay and `auc_viability` for the `fit_source` label.
+- **GR rows kept:** I kept the empty GR rows rather than dropping them, because the fit runs on every normalization type. Use the RV rows for the metric.
+- **Wrapper file:** the fit step requires a description for the provenance. I added `out/scripts/auc_fit_wrapper.R`, which loads your file and attaches only that description.
+- **Scripts:** the run script is `out/scripts/gdr_custom_fit_auc_viability.R`. It is the skill's script with only the settings filled in. Run it from the work folder.
+
+The gDR issue tracker is https://github.com/gdrplatform/gDR/issues if you hit problems with gDR itself.

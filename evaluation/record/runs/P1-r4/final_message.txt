@@ -1,0 +1,22 @@
+I processed the screen into a gDR dose-response object named "bench". The run completed.
+
+**Output:** `out/gDR_processing_bench/v1/gDR_data/gDR_mae.qs2`
+
+**Input checks:** I used the file roles from your message: `manifest.xlsx` as the manifest, the two Template files as treatment templates, and the two RawData files as plate readings. Validation passed with no warnings. It read 12 plates and 4608 readouts in EnVision format. Every plate had data and every cell line had control wells. There were three informational notes:
+- **Drug 2 dose:** The `Template_7daytreated.xlsx` file holds the second drug at a single dose, so the combination has no Drug 2 gradient. You should check that this is intended.
+- **Tag case:** 320 untreated tags had their letter case changed on load.
+- **Plate outliers:** The plate-outlier check did not run, because no cell line and duration group has 4 or more plates.
+
+**Experiments found** (the pipeline identified these from the data):
+- **Single-agent:** 3 drugs and 6 cell lines. Its assays are RawTreated, Controls, Normalized, Averaged and Metrics.
+- **Combination:** 2 drugs and 6 cell lines. It has the same assays plus excess, isobolograms, all_iso_points and scores.
+
+GR metrics are present, so the next step can plot both normalizations (`norm_types = c("RV","GR")`). That doubles the number of plots. I did not look at the fitted values themselves, so I have no findings on drug response yet.
+
+**Fit warnings:** The curve fitting printed many L-BFGS-B and "NaNs produced" messages. It also mapped one concentration (0.00457 to 0.00437). These are routine fitting warnings, and some individual curves may not have fitted well.
+
+**Other:** I didn't render a report. One is available for the import and for processing and quality control if you want it. The processing script is saved as `out/gdr_process_input_data_bench.R`.
+
+**Next step:** Pass the `.qs2` path to `gdr_generate_plots_and_tables` as `mae_file` for plots and tables. Use `gdr_data_manipulation` first if you want to merge or filter.
+
+If you have gDR questions or problems, the tracker is https://github.com/gdrplatform/gDR/issues.

@@ -1,0 +1,24 @@
+The run finished. The processed object is at `out/gDR_processing_bench/v1/gDR_data/gDR_mae.qs2`.
+
+**What I did**
+- You named the file roles and the project, so I used them as given: `manifest.xlsx` as the manifest, the two Template files as templates, and `RawData_day0.xlsx` and `RawData_day7.xlsx` as raw plate data. The project is called "bench".
+- Validation passed: 0 failures and 0 warnings. The plate reader was detected as EnVision, and the manifest lists 12 plates, all of which have data.
+- Validation gave three informational notes:
+  - The 7-day template holds the second drug at a single dose.
+  - 320 untreated tags had their case normalised on import.
+  - The plate-outlier check was skipped because no group has 4 or more matching plates.
+- I ran the bundled gDR processing script unchanged apart from its configuration block. Your input files were not modified. The configured script is `out/gdr_process_input_data_bench.R`, and the log is `out/run_bench.log`.
+
+**What it found**
+- It identified two experiment types:
+  - **Single-agent:** 3 drugs and 6 cell lines.
+  - **Combination:** 2 drugs and 6 cell lines. This experiment also has excess, isobolograms, all_iso_points and scores assays.
+- GR metrics are present.
+- The fitting step printed many optimiser notices (L-BFGS-B settings and "NaNs produced") and some concentration-mapping messages. The run still completed. Some curves may have failed to fit, but I did not check which ones.
+- The second drug in the combination sits at a single dose, per the validation note. That is probably why the combination counts as 2 drugs but may carry little synergy information.
+- I did not render the optional import and QC report. I can do that if you want it.
+
+**Next steps**
+- Pass the `.qs2` path to `gdr_generate_plots_and_tables` as `mae_file` for plots and tables. Since GR metrics are present, I'd use both normalizations (`norm_types = c("RV", "GR")`). That doubles the number of plots.
+- Use `gdr_data_manipulation` first if you want to merge or filter the object.
+- Problems with gDR itself go to https://github.com/gdrplatform/gDR/issues.

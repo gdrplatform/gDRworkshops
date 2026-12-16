@@ -1,0 +1,27 @@
+The report, plots and tables are written and open without R.
+
+**Dataset:** one experiment (single-agent) with one compound, GDC-8025, in 14 cell lines. It has relative-viability (RV) values only. There are no GR values and no combination data, so the combination and GR sections were left out.
+
+**Main folder:** `out/gDR_analysis_PRISMBroadScreen/v1_verbose/`. The `current_verbose` link in `out/gDR_analysis_PRISMBroadScreen/` points to it.
+
+- **Report (open in a browser):** `3-analysis.html`
+- **Dose-response curves** (`plots/*.png`):
+  - There is one curve plot per cell line, `sa_fit_curv_d_RV__<cell line>.png`, which is 14 files.
+  - `sa_fit_curv_cl_RV__GDC-8025.png` groups the curves by cell line.
+- **IC50 heatmap:** `plots/sa_fit_heat_RV__log10(IC50).png`. The data behind it is in `tables/data__sa_fit_heat_RV__IC50.xlsx` and `tables/data__sa_fit_heat_RV__IC50__matrix.csv`.
+- **Fitted metrics table:**
+  - `tables/single-agent-assay-data__Metrics.csv` holds the fitted metrics.
+  - `tables/single-agent-assay-data.xlsx` is the workbook with all assays.
+  - `tables/single-agent-assay-data__Averaged.csv` holds the averaged data.
+- **Other plots:** heatmaps and boxplots (by cell line, drug and tissue) for the other four metrics: E_Max, RV_Mean and two RV_AOC variants.
+- **Counts:** 31 plot files and 13 table files.
+- **Re-run script:** `out/gdr_generate_plots_and_tables_PRISMBroadScreen.R`. It reads `data/PRISMBroadScreen_mae.qs2` and writes to `out`, so run it from the `work` folder.
+
+**Choices I made without asking:**
+- I turned `verbose_mode` on. By default it would have been off, which replaces the per-cell-line curves with a heatmap summary. You asked for the curves, and with 15 drugs plus cell lines the output stays small.
+- I saved the plots as PNG rather than the default SVG.
+- I selected no subsets, so everything the data supports is drawn.
+
+The run raised one warning, "overwriting existing metadata entry: 'identifiers'". It came during data staging, and the run still completed.
+
+Questions or problems with gDR can go to https://github.com/gdrplatform/gDR/issues.

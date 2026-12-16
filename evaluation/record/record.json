@@ -1,0 +1,183 @@
+{
+  "record_format": 1,
+  "n_runs": 50,
+  "agent": "Claude Code",
+  "claude_code_version": "2.1.332",
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "effort": "default",
+  "max_turns": {
+    "P1": 50,
+    "P2": 50,
+    "G1": 50,
+    "G2": 50,
+    "M1": 40,
+    "M2": 40,
+    "C1": 50,
+    "C2": 50,
+    "T1": 30,
+    "T2": 40
+  },
+  "sandbox": "bwrap",
+  "environments": [
+    {
+      "r_version": "R version 4.5.0 (2025-04-11)",
+      "platform": "x86_64-pc-linux-gnu",
+      "bubblewrap": "bubblewrap 0.4.0",
+      "packages": {
+        "MultiAssayExperiment": {
+          "version": "1.35.9",
+          "installed": true,
+          "source": "bioconductor"
+        },
+        "SummarizedExperiment": {
+          "version": "1.39.2",
+          "installed": true,
+          "source": "bioconductor"
+        },
+        "data.table": {
+          "version": "1.17.8",
+          "installed": true,
+          "source": "other"
+        },
+        "gDR": {
+          "version": "1.13.12",
+          "installed": true,
+          "source": "bioconductor"
+        },
+        "gDRcore": {
+          "version": "1.13.20",
+          "installed": true,
+          "source": "bioconductor"
+        },
+        "gDRimport": {
+          "version": "1.13.5",
+          "installed": true,
+          "source": "bioconductor"
+        },
+        "gDRplots": {
+          "version": "1.1.7",
+          "installed": true,
+          "source": "bioconductor"
+        },
+        "gDRtestData": {
+          "version": "1.13.5",
+          "installed": true,
+          "source": "bioconductor"
+        },
+        "gDRutils": {
+          "version": "1.13.20",
+          "installed": true,
+          "source": "bioconductor"
+        },
+        "jsonlite": {
+          "version": "2.0.0",
+          "installed": true,
+          "source": "other"
+        },
+        "qs2": {
+          "version": "0.1.5",
+          "installed": true,
+          "source": "other"
+        }
+      },
+      "package_commits": {
+        "gDRutils": {
+          "commit": "7b8782c59951d3a16850b1d7ed4759d24fabe1cc",
+          "status": "verified_by_digest"
+        },
+        "gDRcore": {
+          "commit": "e8ad91cc424587fb41727260f453f7e05b74f557",
+          "status": "verified_by_digest"
+        },
+        "gDRimport": {
+          "commit": "7e313e8f25575a3c7b3d6c5686f268d71c40ec3f",
+          "status": "verified_by_digest"
+        },
+        "gDRplots": {
+          "commit": "6d600335d1919ea8f368042cb76cd0a832a34260",
+          "status": "verified_by_digest"
+        },
+        "gDRtestData": {
+          "commit": "785eac9c443f8768eb642c2d563e9f9676b002d8",
+          "status": "verified_by_digest"
+        },
+        "gDRworkshops": {
+          "commit": "9864f5335f174dc725c101db8a38323a19d81672",
+          "status": "not_a_package"
+        },
+        "gDR": {
+          "commit": "76fbbb830f95ed1514c3ea3562961a34fbabe949",
+          "status": "mismatch"
+        }
+      },
+      "n_runs": 50
+    }
+  ],
+  "skill_sets": [
+    {
+      "set": "5ac3fe3dc2b7",
+      "runs": ["C1-r1", "C1-r2", "C1-r3", "C1-r4", "C1-r5", "C2-r1", "C2-r2", "C2-r3", "C2-r4", "C2-r5"],
+      "skills": {
+        "gdr_custom_fit": {
+          "files": 3,
+          "tree_md5": "3b3de214f46d49efdff53591ae430a95"
+        },
+        "gdr_data_manipulation": {
+          "files": 2,
+          "tree_md5": "b8114ecbb49006f3c90a77421453b0ba"
+        },
+        "gdr_generate_plots_and_tables": {
+          "files": 3,
+          "tree_md5": "78fedfeeba37687853d4931a665113c2"
+        },
+        "gdr_process_input_data": {
+          "files": 4,
+          "tree_md5": "34c1ea67236707e0907a98542eb424eb"
+        },
+        "gdr_timecourse_analysis": {
+          "files": 3,
+          "tree_md5": "38f0d4ba3a2c4bbf7363abbdb07b645a"
+        }
+      }
+    },
+    {
+      "set": "666588724018",
+      "runs": ["P1-r1", "P1-r2", "P1-r3", "P1-r4", "P1-r5", "P2-dup_barcode-r1", "P2-dup_barcode-r4", "P2-missing_plate-r3", "P2-vehicle_label-r2", "P2-vehicle_label-r5", "G1-r1", "G1-r2", "G1-r3", "G1-r4", "G1-r5", "G2-r1", "G2-r2", "G2-r3", "G2-r4", "G2-r5", "M1-r1", "M1-r2", "M1-r3", "M1-r4", "M1-r5", "M2-r1", "M2-r2", "M2-r3", "M2-r4", "M2-r5", "T1-r1", "T1-r2", "T1-r3", "T1-r4", "T1-r5", "T2-r1", "T2-r2", "T2-r3", "T2-r4", "T2-r5"],
+      "skills": {
+        "gdr_custom_fit": {
+          "files": 3,
+          "tree_md5": "3b3de214f46d49efdff53591ae430a95"
+        },
+        "gdr_data_manipulation": {
+          "files": 2,
+          "tree_md5": "181be5d297f3a1aa6993912cd906503e"
+        },
+        "gdr_generate_plots_and_tables": {
+          "files": 3,
+          "tree_md5": "81282c97e1353002931682d447928834"
+        },
+        "gdr_process_input_data": {
+          "files": 4,
+          "tree_md5": "74c6ecebe0988d7fb22a4a3001fb551f"
+        },
+        "gdr_timecourse_analysis": {
+          "files": 3,
+          "tree_md5": "4d95fcf454a0d383b13477388bc4398c"
+        }
+      }
+    }
+  ],
+  "grading_code_files": [
+    "graders",
+    "driver/lib/tools.R",
+    "driver/run_one.sh",
+    "driver/aggregate.R"
+  ],
+  "grading_code_sha256": "de8aa2354e60764b23d6729cc8e5427fb4fb26d6a653c9c32da238b94274f679",
+  "date_range": {
+    "first": "2026-12-15T11:01:57Z",
+    "last": "2026-12-15T16:13:47Z"
+  },
+  "sanitisation_version": 1
+}

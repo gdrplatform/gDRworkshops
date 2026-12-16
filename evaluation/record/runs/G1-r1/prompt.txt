@@ -1,0 +1,3 @@
+The file ./data/PRISMBroadScreen_mae.qs2 is a processed gDR dataset (a MultiAssayExperiment) of a cell-viability screen of one compound in a panel of cancer cell lines. Please give me the dose-response curves, a heatmap of the potency (the IC50) and a table of the fitted metrics, as files that I can open without R: the plots as image files, the table as csv or xlsx, and a report that opens in a browser. I cannot answer questions while you work, so decide yourself wherever a choice is open, and finish with a short summary of what you made and where it is.
+
+The input is in ./data (read only). Write every deliverable into ./out. Work only inside this folder.

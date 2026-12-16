@@ -1,0 +1,27 @@
+I rendered the full gDR report with its synergy plots and score tables as PNG, CSV and XLSX files. The report opens in a browser. I didn't open the plots, so I can't say what they show.
+
+**What the data holds:** 3 drugs (Everolimus, Inavolisib, Giredestrant) and 4 breast cell lines (CAMA-1, EFM-19, MCF-7, T-47D). It has a single-agent experiment and a combination experiment with 2 drug pairs: Everolimus × Giredestrant and Inavolisib × Giredestrant. It has both RV and GR values, so both are drawn.
+
+**Where things are:** everything is in `out/gDR_analysis_SmallDrugCombo/v1_verbose/`.
+- **Report:** `3-analysis.html` (the `3-analysis.Rmd` it was built from is beside it).
+- **Plots:** 102 PNG files in `plots/`.
+  - Per cell line and drug pair: synergy heatmaps (`combo_fit_heat_*`).
+  - Combination curves per cell line (`combo_fit_curv_cl_*`).
+  - HSA and Bliss score heatmaps (`combo_fit_GR__*`, `combo_fit_RV__*`).
+  - Reference isobologram panels (`combo_fit_isoref_*`).
+  - Score boxplots by cell line, drug pair and drug.
+  - The single-agent plots.
+- **Tables:** 38 files in `tables/`.
+  - The synergy scores (HSA, Bliss and CI) per drug pair and cell line are in `combination-assay-data__scores.csv`. The same data is in `combination-assay-data.xlsx`, which also has the excess, isobologram and metrics assays.
+  - Single-agent metrics are in `single-agent-assay-data__Metrics.csv` and `single-agent-assay-data.xlsx`.
+  - Each heatmap also has its own workbook and matrix CSV.
+- **Re-run script:** `gdr_generate_plots_and_tables_SmallDrugCombo.R` in the working folder.
+
+**Choices I made, since I couldn't ask:**
+- I turned on verbose mode, even though nothing was subset. Verbose mode adds the per-cell-line curves and synergy panels. The dataset is small enough for that, at 4 cell lines × 2 pairs. I used PNG rather than SVG so the images open anywhere.
+- I kept everything else at the defaults: all sections, RV and GR, both score metrics and isobolograms at level 0.5.
+- I didn't write a plot-count estimate before rendering, and the run produced 102 plots. I also didn't confirm the volume with you, because you said you couldn't answer.
+
+The log shows two warnings from gDR about setting the `identifiers` metadata while loading the data. They didn't stop the render. gDR raised no warnings about the selections.
+
+To report problems with gDR or these skills, use https://github.com/gdrplatform/gDR/issues.

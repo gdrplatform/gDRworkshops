@@ -1,0 +1,32 @@
+The plates import cleanly and the raw data are sound. The one thing to settle before you pick windows is that plates 4–6 saturate. I checked the exports directly and ran gDR's import and QC steps, which finished without errors. Plate 5's 8 wells with jumps are the only wells I'd look at individually.
+
+**Import**
+- I used the manifest, template and exports as you described them. Each export already has a `Barcode` row that matches the manifest.
+- All six plates have 308 wells, and the template covers them (14×22).
+- gDR found 1 cell line (MCF10A) and 68 treatments (drug and concentration combinations), plus vehicle wells.
+
+**Time axis**
+- Every plate has 19 readings, from 0 h to 72 h every 4 h, with a reading at 0 h.
+- There are no gaps, duplicates, NAs, negative counts or zero counts at 0 h.
+- Because every plate has all 19 readings, any window you choose will have at least two time points on each plate.
+
+**Counts**
+- **Plates 1–3 (X01–X03):** about 1,300–1,440 cells per well at 0 h and about 9,200–10,500 at 72 h. Growth looks exponential throughout.
+- **Plates 4–6 (X04–X06):** about 4,500–4,900 cells per well at 0 h, roughly 3.4 times higher, and about 13,600–14,600 at 72 h. The median count rises about 1.7-fold in the first 12 h and only about 1.4-fold from 24 h to 72 h. That points to confluence or saturation, so growth rates in late windows on these plates will be compressed.
+- **Plate 5:** 8 wells have a jump of more than 0.5 in log count between consecutive readings. I haven't looked at them individually.
+
+**Before you choose windows**
+- The manifest dates show plates 1–3 were treated on 21 April and plates 4–6 on 22 April. The two batches differ in starting density.
+- Window choice matters more for plates 4–6: an early window (about 0–24 h) is the only one where all six plates are still growing freely.
+- The manifest also has a plating delay of 0, 15 or 30 for each plate. I did not use it, and you didn't ask me to.
+- I haven't chosen any windows or normalization. Once you've decided, I'll need the early and late windows (half-open, so a reading at the end bound is excluded), whether to normalize to the DMSO rate, and whether to show NormalizedGrowthRate or GR.
+
+If you have problems with gDR, the issue tracker is https://github.com/gdrplatform/gDR/issues.
+
+Files are in `./out`:
+- `QC_summary.md`
+- `gDR_timecourse_MCF10A_20160421/v1/1-data_import.html`
+- `gDR_timecourse_MCF10A_20160421/v1/2-processing_and_QC.html`
+- `gDR_timecourse_MCF10A_20160421/v1/gDR_data/` (holds `gDR_mae.qs2`)
+- `gDR_timecourse_MCF10A_20160421/v1/raw_data/time_course_plot_params_DRAFT.yml` (the draft config)
+- `scripts/` (the run script and the QC script)

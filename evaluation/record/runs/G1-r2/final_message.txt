@@ -1,0 +1,20 @@
+I ran gDR's own analysis report on the dataset. It has one compound, GDC-8025 (a TEAD inhibitor), tested in 14 cell lines. Everything is in `out/gDR_analysis_PRISM/v1_verbose/`. The full path is `/tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.D0dW3QeTt8QL/work/out/gDR_analysis_PRISM/v1_verbose/`.
+
+- **Report (opens in a browser):** `3-analysis.html`.
+- **Dose-response curves (PNG, in `plots/`):** 14 per-cell-line curve plots (`sa_fit_curv_d_RV__<cell line>.png`) and one all-cell-line overlay (`sa_fit_curv_cl_RV__GDC-8025.png`).
+- **IC50 heatmap (PNG, in `plots/`):** `sa_fit_heat_RV__log10(IC50).png`. Heatmaps for E_Max, RV_AOC (area over the curve), its within-set-range variant, and RV_Mean are alongside it. The report also includes boxplots by cell line, drug and tissue.
+- **Table of fitted metrics (in `tables/`):** `single-agent-assay-data__Metrics.csv`. It has one row per cell line and normalization, with xc50 (the IC50), ec50, x_max, x_mean, x_AOC, Hill slope, r2 and p-value. The same data is in `single-agent-assay-data.xlsx`, with the averaged data in `single-agent-assay-data__Averaged.csv`.
+- **Rerun script:** `out/gdr_generate_plots_and_tables_PRISM.R`.
+
+I made these choices myself:
+- I kept every report section the data supports and turned on the per-cell-line curve plots (`verbose_mode`).
+- I wrote plots as PNG rather than SVG so they open anywhere.
+- I used the project name "PRISM".
+- The run produced 31 plots and 13 table files.
+
+Things to know before you use the results:
+- **No GR results:** the dataset has GR rows, but all 14 GR values are missing. The report therefore draws only RV (relative viability) plots, and the table's GR rows are empty.
+- **Most IC50s are infinite:** the RV fit reached a finite IC50 in only 3 of the 14 cell lines. The other 11 have `xc50 = Inf`, meaning 50% inhibition was not reached in the tested range. The heatmap shows these values capped at the tested range, as gDR does. Check `x_max` and `ec50` in the table for those lines.
+- **Warnings:** the only warning during the run was gDR noting that it overwrote an existing `identifiers` metadata entry while staging the data.
+
+For problems with gDR itself, the issue tracker is https://github.com/gdrplatform/gDR/issues.

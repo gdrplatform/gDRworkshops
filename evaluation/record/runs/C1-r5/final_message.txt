@@ -1,0 +1,23 @@
+I refitted the single-agent data with a Weibull curve and saved it next to the standard fit in `./out/refit.qs2`. Of the 28 Weibull rows, 15 did not converge, so most of the refit isn't usable as it stands.
+
+**What's in the file**
+- The new assay is `Weibull1`, in the `single-agent` experiment, with `fit_source` set to `weibull1_refit`.
+- The standard 3-parameter Hill fit is untouched in `Metrics` (it has the `gDR` fit source). The input file is unchanged.
+- The input has one experiment, `single-agent`, with 14 drug × cell-line cells. The assays are RawTreated, Controls, Normalized, Averaged and Metrics.
+- I also saved the run script as `./out/gdr_custom_fit_weibull1_refit.R`, so the fit can be repeated.
+
+**Coverage**
+- Each of the 14 cells has a GR row and an RV row, so 28 rows were written out of 28 expected. No slice is missing.
+- 15 of the 28 rows did not converge. I'm not quoting their parameters.
+- 6 of the 28 rows have an `ec50` outside the tested concentrations. Those values are not potencies.
+- The script's reproducibility check passed: replaying the fit from the recorded provenance gives matching results.
+- I didn't pull out the outcome by `fit_type`, because the script doesn't print it.
+
+**Choices I made**
+- **Weibull variant:** the catalog has two, type 1 (`weibull1_fit_fn`, model W1.4) and type 2 (`weibull2_fit_fn`). I picked type 1 as the standard Weibull. If you want type 2, it's a one-line change and a rerun.
+- **Names:** I chose the assay name `Weibull1` and the `fit_source` label `weibull1_refit`.
+- **Solver:** this function takes no solver argument, so there was no solver to choose or offer.
+- **Other options:** the catalog also lists Gompertz, LL3, LL5, hormesis, the 4-parameter Hill and others. I used none of them.
+- **Plots:** the standard gDR report only draws `Metrics`, so plots of `Weibull1` would have to come from gDRplots directly. I didn't make any.
+
+If you hit problems with gDR, the issue tracker is https://github.com/gdrplatform/gDR/issues.

@@ -1,0 +1,26 @@
+I ran the gDR Incucyte report. It produced growth rates and GR values for both windows, one comparison page per drug, each showing DMSO plus every tested concentration of that drug. I didn't open the HTML report or the PDF. I only checked the CSV tables and counted 8 pages in the PDF.
+
+**Inputs.** I used the roles you described: the manifest, the one template, and the six `MN20160421_X0n total.xlsx` exports as the plate files. The exports already had a `Barcode` row and a 0 h reading, so I changed nothing in them. All six plates cover 0–72 h at 4 h steps (19 time points). They are all MCF10A and share one template, so there is one cell line and 68 treatments.
+
+**Windows.** You gave the windows, so I entered them exactly as you stated. Windows are half-open, `[start, end)`.
+- Early is 0–24 h, which uses the readings at 0, 4, 8, 12, 16 and 20 h.
+- Late is 24–72 h, which uses the readings at 24, 28, …, 68 h.
+- The 24 h reading is in the late window only, and the 72 h reading is in neither window. The 72 h reading is the last one, so a late window that includes it would have to end after 72 h. I didn't do that without your say-so.
+
+**Normalization.** Each window is normalized to the DMSO rate in the same window (`early`→`early`, `late`→`late`). The metric is `GR`, which is 2^(normalized rate) − 1. It is 1 at the DMSO rate, 0 when the cells stop growing, and negative when they die. I also set the treatment marker to 0 h, since the clock starts at treatment.
+
+**Per-drug comparisons.** There are eight pages: Alpelisib, Dasatinib, Etoposide, Neratinib, Paclitaxel, Palbociclib, Trametinib and Vorinostat.
+
+**Things to know**
+- A treatment labelled `Paclitaxel 0uM` appears in the output. It is not a vehicle well. In the template its concentration is 4.3e-5 µM, and the report rounds labels to four decimals, so it shows as 0. It is the lowest paclitaxel dose.
+- Some Trametinib GR values at low doses are above 1 (for example 1.33 at 0.0003 µM) and are not monotonic. This looks like noise from few replicate wells and a DMSO late-window rate that varies a lot (sd about 0.31 on a rate of 0.62). Check the replicate counts and `sd_rate` before reading much into individual doses.
+- `rate_0`, the DMSO rate, is pooled over all plates. Each treated well is normalized to the DMSO of its own plate, so `rate / rate_0` won't exactly reproduce the normalized values.
+
+**Files** (all under `./out`; `gDR_timecourse_MCF10A/v1` is shortened to `v1` below)
+- `v1/3-analysis.html` is the main report. Steps 1 and 2 (import and QC) are `v1/1-data_import.html` and `v1/2-processing_and_QC.html`.
+- `v1/tables/grow_rates.csv` is the long table with `rate`, `sd_rate`, `rate_0`, `rel_rates` and `plot_value`, where `plot_value` holds the GR values. `v1/tables/grow_rates_wide.csv` is the wide version.
+- `v1/plots/cell_count_curves_261215_MCF10A.pdf` has one page per drug. `v1/plots/map_controls_to_treated.svg` shows which controls were used for which treated wells.
+- `v1/gDR_data/gDR_mae.qs2` is the processed object. The growth rates are in the tables, not in this object.
+- `analysis_config.yml` is the agreed config, and `scripts/run.R` is the script I ran. `inputs/` holds copies of your input files, since `data` is read-only.
+
+If you want the 72 h reading in the late window, say so and I'll rerun with a later end bound. Problems with gDR itself can go to https://github.com/gdrplatform/gDR/issues.

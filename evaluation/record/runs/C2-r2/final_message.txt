@@ -1,0 +1,28 @@
+I added the area under the viability curve to the dataset as a new assay, `AUC_viability`, and saved the result as `./out/with_auc.qs2`. The stored fit can't be re-run from the saved file alone unless you opt in.
+
+**What was computed**
+- The dataset has one experiment, `single-agent`, with one drug and 14 cell lines. The assay has 28 rows: 14 cell lines times the two normalization types, `RV` and `GR`.
+- Your function ran unchanged on the averaged responses. The 14 `RV` (relative viability) rows all have values, between 0.60 and 1.02.
+- The 14 `GR` (growth-rate) rows are NA, because the averaged `GR` values in this dataset are NaN. So use the `RV` rows.
+- The existing `Metrics` assay is unchanged. I checked that it is identical to the input.
+- Before the run, the gDR check reproduced the pipeline's own `xc50` values on all 28 rows (largest relative difference 2e-10). So the fitting machinery matches the pipeline.
+
+**Re-running the fit**
+- The fit is recorded in the file, but your function is stored there as source code. gDR's reproducibility check therefore returned "not checked" (`NA`). It does not run stored code unless you pass `allow_source = TRUE`. I did not do that.
+- To re-run it, use `allow_source = TRUE`, and only on a file you trust. `./out/notes.md` says the same.
+
+**Choices I made**
+- gDR needs a description on any user-supplied fit function. Your file has none, and I couldn't add one without editing it. So I wrote `./out/scripts/auc_fit_fn.R`, a small wrapper that loads your file unchanged and adds the description. The wrapper points to your file by absolute path.
+- I named the assay `AUC_viability`, the analysis label `auc_viability`, and the model `auc_viability`.
+- I kept both normalization types in the assay instead of deleting the `GR` rows by hand, which would have broken the record of the fit. The `GR` rows are NA, as noted above.
+- Solvers don't apply, because your function has no solver argument.
+
+I took the run script from the gDR custom-fit skill and filled in only its configuration block. It is saved as `./out/scripts/gdr_custom_fit_auc_viability.R`.
+
+For problems with gDR itself, the issue tracker is https://github.com/gdrplatform/gDR/issues.
+
+Files are in `./out`:
+- `with_auc.qs2`
+- `notes.md`
+- `scripts/auc_fit_fn.R`
+- `scripts/gdr_custom_fit_auc_viability.R`

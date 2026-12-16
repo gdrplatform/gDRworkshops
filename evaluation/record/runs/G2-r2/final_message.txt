@@ -1,0 +1,27 @@
+I rendered gDR's analysis report on `SmallDrugCombo_mae.qs2`. It finished and wrote the HTML report, 102 PNG plots and 38 table files, all inside `./out`. I haven't opened the plots or the report.
+
+**What the data holds**
+- The single-agent experiment has 3 drugs. The combination experiment has 2 pairs, Everolimus + Giredestrant and Inavolisib + Giredestrant, both in matrix layout.
+- There are 4 cell lines: CAMA-1, EFM-19, MCF-7 and T-47D.
+- It has both RV and GR values, so both are drawn.
+
+**Choices I made**
+- I drew every section the data supports, with all metrics and scores (HSA and Bliss, RV and GR).
+- I turned on `verbose_mode`, which adds per-cell-line curves and a synergy panel for each cell line and drug pair. The dataset is small enough that this stays manageable.
+- I used PNG instead of SVG, and wrote the tables as both xlsx and csv.
+- I didn't count the plots in advance, because nobody could confirm the numbers.
+
+**Where things are**
+- **Report (open in a browser):** `out/gDR_analysis_SmallDrugCombo/v1_verbose/3-analysis.html`
+- **Plots:** `out/gDR_analysis_SmallDrugCombo/v1_verbose/plots/`
+  - Synergy files are named `combo_fit_*`. They cover the HSA and Bliss heatmaps and boxplots, plus per-cell-line panels and curves.
+  - Single-agent files are named `sa_fit_*`.
+- **Tables:** `out/gDR_analysis_SmallDrugCombo/v1_verbose/tables/`
+  - The synergy scores are in `combination-assay-data.xlsx` and in `combination-assay-data__scores.csv`.
+  - The same folder holds the `__excess`, `__isobolograms` and `__Metrics` CSVs for the combination data, and the single-agent metrics.
+  - `data__combo_fit_*` files hold the data behind each synergy heatmap.
+- **Script:** `out/gdr_generate_plots_and_tables_SmallDrugCombo.R` re-runs the whole thing.
+
+gDR printed two warnings from `.set_SE_metadata` while loading the data. The run finished normally. The `current_verbose` shortcut in `out/gDR_analysis_SmallDrugCombo/` is an absolute-path symlink, so it will break if you move the folder. Use `v1_verbose` directly.
+
+For questions or problems with gDR, the tracker is https://github.com/gdrplatform/gDR/issues.

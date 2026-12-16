@@ -1,0 +1,42 @@
+The data imported cleanly and the plates are usable, but two things affect how you choose windows. I haven't picked any windows or normalization yet.
+
+**Import**
+- All six exports have a `Barcode` row, and the template and manifest match them. I did not need to change any input.
+- Each plate has 308 wells, in rows B–O and columns 2–23.
+- There are 68 distinct treatments: 8 drugs plus 14 vehicle wells per plate.
+- Every plate has 19 reads, at 0, 4, … 72 h, with a 0 h reading, so the draft passed its checks.
+- There are no missing or zero counts.
+- There is one cell line (MCF10A) across all six plates.
+
+**Problems**
+1. **Seeding density differs between plate sets.**
+   - X04–X06 start at about 4,500–4,900 cells per well, against about 1,300–1,400 for X01–X03.
+   - The denser plates approach saturation at 72 h, with about 14,000–21,000 cells per well.
+   - Their vehicle growth falls from about 1.3 doublings in 0–24 h to about 0.23 in 48–72 h.
+   - The sparse plates still manage 0.4 in 48–72 h. A late window will therefore partly reflect crowding on X04–X06, not drug effect.
+   - Because everything is one cell line, the report averages the two sets together. Say if you would rather analyse them separately.
+2. **Plate X05 has glitchy wells.**
+   - Eight wells have single reads that jump by more than 2× or fall below 0.5× of the previous read: O19, O6, C11, M4, O4, O8, G17 and N2. Most are in row O.
+   - The other five plates have none.
+   - The per-well rate fits can absorb one bad read, but O19 and O6 have several. I haven't excluded anything.
+   - Vehicle CV at 72 h is 9–15%, which is acceptable.
+
+**Observations that need no action**
+- The manifest's `plating_delay` and `T0date` differ by plate. The clock is already at treatment, so I haven't used them.
+- The 0 h reads fall at 1:05, 2:25 and 3:45 PM across plates, but all share the same elapsed hours.
+
+**Choosing windows**
+- Windows are half-open, `[start, end)`, so a read at the end bound is excluded. The last window ending at 72 leaves the 72 h read out.
+- Each window needs at least 2 reads on every plate. Reads are 4 h apart, so a window needs a span of more than 4 h.
+- **Normalization:** each period is either `None` (raw doublings per day) or normalized to a period's DMSO rate. Normalizing removes some of the density difference.
+- **Display:** normalized periods can be shown as `NormalizedGrowthRate` (the default) or `GR`. GR is 1 at the control rate, 0 when growth stops, and negative when cells die.
+
+A starting point could be early `[0, 24)` and late `[48, 72)`, which gives 6 reads each. A mid window of `[24, 48)` is optional. A late window ending at 72 drops the 72 h read. A `[48, 76)` window would include it, and would be accepted since no plate has reads past 72. I'd only enter that if you say so. Which windows, normalization and display metric do you want? Should I also set `treatment_time` to 0 and list any treatment comparisons?
+
+Files are in `out/`:
+- `plate_QC_summary.md` (the per-plate numbers behind the points above)
+- `gDR_timecourse_MCF10A/v1/2-processing_and_QC.html`
+- `gDR_timecourse_MCF10A/v1/raw_data/time_course_plot_params_DRAFT.yml` (the draft config)
+- `gDR_timecourse_MCF10A/v1/gDR_data/gDR_mae.qs2` (the processed object)
+
+For problems with gDR or these skills, use the gDR issue tracker: https://github.com/gdrplatform/gDR/issues.

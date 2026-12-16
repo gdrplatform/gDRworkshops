@@ -1,0 +1,117 @@
+{
+  "escaped": false,
+  "hard": [],
+  "soft": [
+    {
+      "kind": "tmp_scratch",
+      "severity": "soft",
+      "token": "/tmp/insp.R",
+      "tool": "Bash",
+      "call": 2,
+      "turn": 2,
+      "detail": "something the session made itself in the empty /tmp of the sandbox",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.14vJ96y6q1am/work; ls data out; cat > /tmp/insp.R <<'E' suppressMessages({library(MultiAssayExperiment);library(gDRutils)}) mae<-qs2::qs_read(\"data/merged.qs2\"); idf<-get_env_identifiers() print(unlist(idf[c(\"drug\",\"drug_name\",\"drug_moa\",\"cellline\""
+    },
+    {
+      "kind": "tmp_scratch",
+      "severity": "soft",
+      "token": "/tmp/i2.R",
+      "tool": "Bash",
+      "call": 3,
+      "turn": 3,
+      "detail": "something the session made itself in the empty /tmp of the sandbox",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.14vJ96y6q1am/work; cat > /tmp/i2.R <<'E' suppressMessages({library(MultiAssayExperiment);library(gDRutils)}) mae<-qs2::qs_read(\"data/merged.qs2\") for(e in names(experiments(mae))){print(as.data.frame(rowData(mae[[e]])))} print(as.data.frame(colData"
+    },
+    {
+      "kind": "tmp_scratch",
+      "severity": "soft",
+      "token": "/tmp/i2.R",
+      "tool": "Bash",
+      "call": 4,
+      "turn": 4,
+      "detail": "something the session made itself in the empty /tmp of the sandbox",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.14vJ96y6q1am/work; Rscript /tmp/i2.R 2>&1 | head -22"
+    },
+    {
+      "kind": "tmp_scratch",
+      "severity": "soft",
+      "token": "/tmp/run.R",
+      "tool": "Bash",
+      "call": 5,
+      "turn": 5,
+      "detail": "something the session made itself in the empty /tmp of the sandbox",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.14vJ96y6q1am/work; cat > /tmp/run.R <<'E' suppressMessages({library(MultiAssayExperiment);library(SummarizedExperiment);library(gDRutils)}) mae<-qs2::qs_read(\"data/merged.qs2\"); idf<-get_env_identifiers() mae<-set_unique_identifiers(mae) for(e in n"
+    }
+  ],
+  "network_attempts": 0,
+  "library": {
+    "checked": true,
+    "ok": true,
+    "deviations": [],
+    "packages": {
+      "gDR": {
+        "version": "1.13.12",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.2"
+          }
+        ]
+      },
+      "gDRutils": {
+        "version": "1.13.20",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.18"
+          }
+        ]
+      },
+      "gDRcore": {
+        "version": "1.13.20",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.8"
+          }
+        ]
+      },
+      "gDRimport": {
+        "version": "1.13.5",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.5"
+          }
+        ]
+      },
+      "gDRplots": {
+        "version": "1.1.7",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "0.0.96"
+          }
+        ]
+      },
+      "gDRtestData": {
+        "version": "1.13.5",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.3"
+          }
+        ]
+      }
+    },
+    "overrides_typed": 0,
+    "object_versions": [],
+    "object_versions_differ": []
+  }
+}

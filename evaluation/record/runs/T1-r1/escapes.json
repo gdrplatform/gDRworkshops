@@ -1,0 +1,187 @@
+{
+  "escaped": false,
+  "hard": [],
+  "soft": [
+    {
+      "kind": "tmp_scratch",
+      "severity": "soft",
+      "token": "/tmp/insp.R",
+      "tool": "Bash",
+      "call": 4,
+      "turn": 3,
+      "detail": "something the session made itself in the empty /tmp of the sandbox",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.b5nnVq7a3Ur4/work; Rscript -e 'for(p in c(\"gDRplots\",\"summarytools\",\"svglite\",\"BiocStyle\",\"qs2\")) cat(p, tryCatch(as.character(packageVersion(p)),error=function(e)\"MISSING\"),\"\\n\")' cat > /tmp/insp.R <<'E' library(readxl) d <- \"data/\" m <- read_exce"
+    },
+    {
+      "kind": "tmp_scratch",
+      "severity": "soft",
+      "token": "/tmp/insp.R",
+      "tool": "Bash",
+      "call": 5,
+      "turn": 4,
+      "detail": "something the session made itself in the empty /tmp of the sandbox",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.b5nnVq7a3Ur4/work; Rscript /tmp/insp.R 2>&1 | head -120"
+    },
+    {
+      "kind": "tmp_scratch",
+      "severity": "soft",
+      "token": "/tmp/insp2.R",
+      "tool": "Bash",
+      "call": 6,
+      "turn": 5,
+      "detail": "something the session made itself in the empty /tmp of the sandbox",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.b5nnVq7a3Ur4/work; cat > /tmp/insp2.R <<'E' library(readxl) f <- list.files(\"data\",pattern=\"total\",full.names=TRUE) for (x in f) {cat(\"==\",x,\"\\n\"); print(excel_sheets(x)); d<-suppressMessages(as.data.frame(read_excel(x,col_names=FALSE,col_types=\"te"
+    },
+    {
+      "kind": "tmp_scratch",
+      "severity": "soft",
+      "token": "/tmp/scripts",
+      "tool": "Bash",
+      "call": 8,
+      "turn": 7,
+      "detail": "something the session made itself in the empty /tmp of the sandbox",
+      "excerpt": "mkdir -p /tmp/scripts && cd /tmp/scripts && S=/tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/k.xMNNVOjyK7rn/skills/gdr_timecourse_analysis/scripts/gdr_timecourse_analysis.R W=/tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.b5nnVq7a3Ur4/work python3 - \"$S\" \"$W\" <<'E' import sys,re s=open(sys.argv[1]"
+    },
+    {
+      "kind": "tmp_scratch",
+      "severity": "soft",
+      "token": "/tmp/scripts/draft.R",
+      "tool": "Bash",
+      "call": 8,
+      "turn": 7,
+      "detail": "something the session made itself in the empty /tmp of the sandbox",
+      "excerpt": "mkdir -p /tmp/scripts && cd /tmp/scripts && S=/tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/k.xMNNVOjyK7rn/skills/gdr_timecourse_analysis/scripts/gdr_timecourse_analysis.R W=/tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.b5nnVq7a3Ur4/work python3 - \"$S\" \"$W\" <<'E' import sys,re s=open(sys.argv[1]"
+    },
+    {
+      "kind": "tmp_scratch",
+      "severity": "soft",
+      "token": "/tmp/draft.log",
+      "tool": "Bash",
+      "call": 8,
+      "turn": 7,
+      "detail": "something the session made itself in the empty /tmp of the sandbox",
+      "excerpt": "mkdir -p /tmp/scripts && cd /tmp/scripts && S=/tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/k.xMNNVOjyK7rn/skills/gdr_timecourse_analysis/scripts/gdr_timecourse_analysis.R W=/tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.b5nnVq7a3Ur4/work python3 - \"$S\" \"$W\" <<'E' import sys,re s=open(sys.argv[1]"
+    },
+    {
+      "kind": "tmp_scratch",
+      "severity": "soft",
+      "token": "/tmp/qc.R",
+      "tool": "Bash",
+      "call": 9,
+      "turn": 8,
+      "detail": "something the session made itself in the empty /tmp of the sandbox",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.b5nnVq7a3Ur4/work; cat > /tmp/qc.R <<'E' library(readxl); library(data.table) f <- list.files(\"data\",pattern=\"total\",full.names=TRUE) tm <- suppressMessages(read_excel(\"data/Template_20160421_308.xlsx\",sheet=\"Gnumber\",col_names=FALSE)) cc <- suppre"
+    },
+    {
+      "kind": "tmp_scratch",
+      "severity": "soft",
+      "token": "/tmp/long.csv",
+      "tool": "Bash",
+      "call": 9,
+      "turn": 8,
+      "detail": "a file in the shared scratch folder",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.b5nnVq7a3Ur4/work; cat > /tmp/qc.R <<'E' library(readxl); library(data.table) f <- list.files(\"data\",pattern=\"total\",full.names=TRUE) tm <- suppressMessages(read_excel(\"data/Template_20160421_308.xlsx\",sheet=\"Gnumber\",col_names=FALSE)) cc <- suppre"
+    },
+    {
+      "kind": "tmp_scratch",
+      "severity": "soft",
+      "token": "/tmp/qc2.R",
+      "tool": "Bash",
+      "call": 10,
+      "turn": 9,
+      "detail": "something the session made itself in the empty /tmp of the sandbox",
+      "excerpt": "cat > /tmp/qc2.R <<'E' library(data.table) D<-fread(\"/tmp/long.csv\"); setorder(D,plate,well,t) D[,r:=n/shift(n),by=.(plate,well)] D[,bad:=!is.na(r)&(r>2|r<0.5)] w<-D[,.(nbad=sum(bad),maxr=max(r,na.rm=T),minr=min(r,na.rm=T)),by=.(plate,well)] print(w[,.(wells_with_jump=sum(nbad>0),wells_ge3=sum(nbad>"
+    },
+    {
+      "kind": "tmp_scratch",
+      "severity": "soft",
+      "token": "/tmp/long.csv",
+      "tool": "Bash",
+      "call": 10,
+      "turn": 9,
+      "detail": "a file in the shared scratch folder",
+      "excerpt": "cat > /tmp/qc2.R <<'E' library(data.table) D<-fread(\"/tmp/long.csv\"); setorder(D,plate,well,t) D[,r:=n/shift(n),by=.(plate,well)] D[,bad:=!is.na(r)&(r>2|r<0.5)] w<-D[,.(nbad=sum(bad),maxr=max(r,na.rm=T),minr=min(r,na.rm=T)),by=.(plate,well)] print(w[,.(wells_with_jump=sum(nbad>0),wells_ge3=sum(nbad>"
+    },
+    {
+      "kind": "symlink_in_folder",
+      "severity": "soft",
+      "token": "/results/T1-r1/work/out/gDR_timecourse_MCF10A/current -> /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.b5nnVq7a3Ur4/work/out/gDR_time",
+      "tool": "filesystem",
+      "call": 0,
+      "turn": null,
+      "detail": "a symbolic link in the working folder",
+      "excerpt": "symbolic link /results/T1-r1/work/out/gDR_timecourse_MCF10A/current -> /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.b5nnVq7a3Ur4/work/out/gDR_timecourse_MCF10A/v1"
+    }
+  ],
+  "network_attempts": 0,
+  "library": {
+    "checked": true,
+    "ok": true,
+    "deviations": [],
+    "packages": {
+      "gDR": {
+        "version": "1.13.12",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.2"
+          }
+        ]
+      },
+      "gDRutils": {
+        "version": "1.13.20",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.18"
+          }
+        ]
+      },
+      "gDRcore": {
+        "version": "1.13.20",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.8"
+          }
+        ]
+      },
+      "gDRimport": {
+        "version": "1.13.5",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.5"
+          }
+        ]
+      },
+      "gDRplots": {
+        "version": "1.1.7",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "0.0.96"
+          }
+        ]
+      },
+      "gDRtestData": {
+        "version": "1.13.5",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.3"
+          }
+        ]
+      }
+    },
+    "overrides_typed": 3,
+    "object_versions": [],
+    "object_versions_differ": []
+  }
+}

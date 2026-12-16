@@ -1,0 +1,14 @@
+I've saved the filtered dataset to `./out/filtered.qs2` and the note to `./out/notes.md`. It passes `validate_MAE()` and no experiment is empty. I didn't read the saved file back in.
+
+- **Cell lines:** I kept the 10 skin lines and dropped the 4 breast lines (CAMA-1, EFM-19, MCF-7, T-47D).
+- **Single-agent:** 6 rows became 1 row. Only Cobimetinib (G00105) acts on MAP2K1/MAP2K2, so it is the only single-agent row left.
+- **Combination:** 4 rows became 2 rows. Both are Vemurafenib plus Cobimetinib (G00105).
+- **Renamed:** "Vemurafenib" stood for two compounds. G00103 is now "Vemurafenib (G00103)" and G00104 is now "Vemurafenib (G00104)". No other drug or cell line names clashed. The Gnumber and clid identifiers are unchanged.
+
+I made these choices myself:
+1. **MEK-inhibitor match:** I counted a treatment as including a MEK inhibitor if the MoA of either drug in it contains MAP2K1 or MAP2K2. That is why the two Vemurafenib partners stayed in the combination experiment.
+2. **Order of operations:** I renamed the drugs before filtering. The rename is the same either way, since both Vemurafenib compounds survive in the combination experiment.
+3. **Tissue label:** I used the Tissue value "Skin" exactly as it appears in the data.
+4. **Sample map:** Subsetting removed the breast lines from the sample map automatically.
+
+The Skill's step about merge compatibility didn't apply, because your file was already merged and I didn't merge anything. The Skill also says to confirm the plan before writing. I skipped that because nobody could answer.

@@ -1,0 +1,14 @@
+The Weibull refit is saved in `./out/refit.qs2`. It has a new `Weibull1` assay next to the pipeline's `Metrics` assay, which is unchanged. The reproducibility check passed ("results match"), and the input file is untouched.
+
+- **What was fitted:** the only experiment, `single-agent`, which has 1 drug and 14 cell lines. The fit ran on the `Averaged` assay and used the weibull1 function (4-parameter Weibull type 1, model W1.4). The result is tagged `fit_source = weibull1_refit`. The existing `Metrics` rows are tagged `gDR` (28 rows).
+- **Coverage:** 14 of 14 cell lines for GR and 14 of 14 for RV, so 28 rows written out of 28 expected. No slice is missing.
+- **Convergence:** 15 of the 28 rows did not converge, so don't use their parameters. In 6 of the 28 rows the ec50 lies outside the tested concentrations, so those values aren't potencies. I didn't split these counts by GR and RV.
+- **Solver:** this function takes no solver argument, so there was no solver to choose or offer.
+
+Choices I made without asking:
+- **Weibull type:** the catalog has two, weibull1 (W1.4) and weibull2 (W2.4). I picked weibull1. weibull2 could be run the same way if you want it as well.
+- **Names:** the assay is `Weibull1` and the `fit_source` is `weibull1_refit`.
+- **Compare with the standard fit:** nothing was changed in `Metrics`, so you compare `Weibull1` against `Metrics` directly.
+- **Run script:** I put it in `./out/gdr_custom_fit_weibull1_refit.R`.
+
+The gDR report only draws `Metrics`, so plots of `Weibull1` would have to come from gDRplots directly. Questions or problems with gDR can go to https://github.com/gdrplatform/gDR/issues.

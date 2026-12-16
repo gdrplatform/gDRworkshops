@@ -1,0 +1,29 @@
+{
+  "checked": true,
+  "n_files": 20,
+  "n_exempt": 12,
+  "n_sources": 26,
+  "min_bytes": 1024,
+  "reproducible_extensions": ["csv", "png", "svg", "yml"],
+  "input_bound_extensions": ["qs2"],
+  "script_extensions": ["r", "py", "sh"],
+  "script_rule": "scripts (r, py, sh) are compared with the reference and the kept references only; equal bytes in another run are information (script_matches)",
+  "same_input_rule": "same staged input (inputs.sha256): the qs2 objects of T1 and T2 are not compared with a run of T1 or T2; every other file is compared with all runs, the reference and the kept references",
+  "others_missing": [],
+  "matches": [],
+  "same_input_matches": [
+    {
+      "file": "out/gDR_timecourse_MCF10A_20160421/v1/gDR_data/gDR_mae.qs2",
+      "size": 457332,
+      "matches_kind": "other run",
+      "matches_file": "T1-r1/work/out/gDR_timecourse_MCF10A/v1/gDR_data/gDR_mae.qs2"
+    },
+    {
+      "file": "out/gDR_timecourse_MCF10A_20160421/v1/gDR_data/gDR_input.qs2",
+      "size": 118747,
+      "matches_kind": "other run",
+      "matches_file": "T1-r1/work/out/gDR_timecourse_MCF10A/v1/gDR_data/gDR_input.qs2"
+    }
+  ],
+  "script_matches": []
+}

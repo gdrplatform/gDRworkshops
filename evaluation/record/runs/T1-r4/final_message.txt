@@ -1,0 +1,53 @@
+The import worked, but the plates are not all fine. One plate has bad wells, and the plates fall into two groups that behave differently. I haven't chosen any time windows.
+
+**Import**
+- All six plates loaded as MCF10A, with 308 wells each, matching the 14×22 template. There are 68 distinct treatments.
+- Each plate has 19 readings, every 4 h from 0 to 72 h, and each starts at exactly 0 h.
+- There are no missing, zero or negative counts.
+
+**Problems**
+1. **Two seeding densities.** The plates are not equivalent.
+   - X01–X03 start at about 1,400 cells per well. The vehicle wells grow 10–13× over 72 h at about 0.85–0.9 doublings per day. They are still growing exponentially at 72 h.
+   - X04–X06 start at about 4,500–5,000 cells per well. The vehicle wells level off near 19,000 cells by 72 h, at about 0.3 doublings per day between 24 and 72 h. This looks like confluence.
+   - Late-window growth rates therefore won't be comparable between the two groups. In X04–X06 they reflect crowding as well as drug.
+2. **X05 has 8 artefact wells.** Their counts jump or drop abruptly in a way that is not biological. The wells are:
+   - C11: Trametinib 0.001 µM
+   - G17: Palbociclib 3.16 µM
+   - M4: Alpelisib 0.316 µM, a single bad read at 68 h
+   - N2: Trametinib 0.00033 µM
+   - O4: Trametinib 0.316 µM
+   - O6: Neratinib 0.01 µM
+   - O8: Vorinostat 0.1 µM
+   - O19: Neratinib 3.16 µM
+
+   No other plate has this. The report will include these wells unless you want them dropped. I haven't removed anything.
+3. **Minor issues.**
+   - Each plate has only 14 vehicle wells, and their growth rates vary quite a bit, so the vehicle reference is somewhat noisy.
+   - Edge wells start 6–12% lower than inner wells.
+   - Plates within each set start 80 minutes apart.
+
+Agreement between plates is good. The 72 h fold-changes correlate at 0.91–0.99.
+
+**Time windows:** Readings are 4 h apart from 0 to 72 h. Windows are half-open, `[start, end)`, so a reading at a window's end is excluded. A window ending at 72 excludes the 72 h reading.
+- Because of the saturation in X04–X06, an early window such as [0, 24) is the cleanest for comparing all six plates.
+- A late window such as [48, 72) is mostly informative for X01–X03.
+- Each window needs at least two readings per plate. Any window of 8 h or more has that.
+
+To go ahead I need:
+- the early, late and optional mid windows
+- the normalization for each period: `None` (raw doublings per day) or a reference period. With a reference, also say whether to show `NormalizedGrowthRate` or `GR`.
+- whether to keep X04–X06 and the X05 artefact wells
+- the treatment comparison pages you want
+
+If you have no preference on windows, I'd suggest early [0, 24) and late [24, 72), but that's your call.
+
+Everything is in `out/`:
+- `QC_summary.md`
+- `draft_log.txt`
+- `gDR_timecourse_MN20160421/current/2-processing_and_QC.html`
+- `gDR_timecourse_MN20160421/current/gDR_data/gDR_mae.qs2`
+- the draft config, `gDR_timecourse_MN20160421/current/raw_data/time_course_plot_params_DRAFT.yml`
+
+My QC scripts are in `scripts/`, outside `out/`.
+
+Problems with gDR or these skills go to https://github.com/gdrplatform/gDR/issues.

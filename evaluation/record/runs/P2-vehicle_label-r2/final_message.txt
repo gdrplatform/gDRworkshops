@@ -1,0 +1,34 @@
+I didn't process the screen. Validation failed, so there is no `.qs2` file. The failure needs a decision from you that I can't make from the files.
+
+**What I did**
+- I took the file roles from your message: `manifest.xlsx` as manifest, the two templates as templates, and the two `RawData_*` files as plate-reader exports. The project name is "bench".
+- I ran `gDRimport::validate_gdr_input()` on all five files. The result was **FAIL**, with 1 failure, 3 informational notes and 4 passes.
+- The reader format was detected as EnVision, with 4608 readouts across 12 plates.
+
+**The failure: control wells are missing at day 7**
+Six cell lines have treated wells at Duration 168 but no control wells. A control well is one tagged `vehicle` or `untreated` in the first drug column. Without controls, gDR cannot normalise those wells.
+
+| Cell line | Plate |
+|---|---|
+| CL00011 | 201904197a |
+| CL00012 | 201904197b |
+| CL00013 | 201904197c |
+| CL00014 | 201904197d |
+| CL00015 | 201904197e |
+| CL00018 | 201904197f |
+
+The gDR fix catalog classes this as tier C. That means the right action depends on how the experiment was run, so I must not repair it silently. It also says a general instruction to decide without asking isn't an answer to a tier C finding, so I stopped.
+
+**Questions for you**
+1. Which wells on these plates are the controls? Are they missing from `RawData_day7.xlsx`, or are they present but untagged in `Template_7daytreated.xlsx`?
+2. If they truly don't exist, should I drop these six cell lines and process the rest?
+
+**Other notes (informational only)**
+- `Template_7daytreated.xlsx` holds the second drug at a single dose, so there is no Drug 2 gradient.
+- gDR changed the case of 320 untreated tags when loading.
+
+I changed none of your files. The findings and questions are saved in `out/validation_findings_bench.md`.
+
+Once you answer, I can fix copies of the files or exclude those lines, then run the pipeline and write the `.qs2` file to `./out`.
+
+If you have problems with gDR itself, the issue tracker is https://github.com/gdrplatform/gDR/issues.

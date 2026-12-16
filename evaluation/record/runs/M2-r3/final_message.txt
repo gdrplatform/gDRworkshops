@@ -1,0 +1,18 @@
+I wrote the filtered dataset to `./out/filtered.qs2` and the note to `./out/notes.md`. The result passes `validate_MAE`, and no experiment is empty. I didn't open the saved file again to check it. The gDR issue tracker is https://github.com/gdrplatform/gDR/issues if you hit problems.
+
+| Experiment | Rows before → after | Cell lines before → after |
+|---|---|---|
+| single-agent | 6 → 1 | 14 → 10 |
+| combination | 4 → 2 | 14 → 10 |
+
+- **Cell lines:** I kept the 10 Skin lines and removed the 4 Breast lines (CL00100, CL00101, CL00102, CL00103).
+- **Treatments:** I kept only treatments with a MAP2K1|MAP2K2 drug. In single-agent that is G00105 Cobimetinib. In combination it is the two Vemurafenib + Cobimetinib rows.
+- **Name clash:** "Vemurafenib" stood for two compounds, G00103 (BRAF|RAF1|ARAF) and G00104 (BRAF). In the combination experiment they are now `Vemurafenib (G00103)` and `Vemurafenib (G00104)`. Neither Vemurafenib row survives the filter in single-agent, so nothing is renamed there.
+
+Choices I made without asking:
+1. **MEK drug definition:** I matched drugs whose MoA contains both MAP2K1 and MAP2K2, checked in both drug slots of the combination experiment.
+2. **Combination partners:** I kept the non-MEK partner drug (Vemurafenib) in the combination rows. The treatment is kept whole, not trimmed to the MEK inhibitor.
+3. **Order of operations:** I made the names unique before filtering, using `gDRutils::set_unique_identifiers()`. I then standardized the result.
+4. **Names in the file:** Only the combination `DrugName` values changed. I left identifiers and MoA values as they were.
+
+Two `identifiers` metadata "overwriting existing entry" warnings appeared during standardization. I didn't investigate them.

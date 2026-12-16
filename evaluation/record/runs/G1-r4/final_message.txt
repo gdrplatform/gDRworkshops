@@ -1,0 +1,13 @@
+I ran gDR's analysis report on the dataset. It has one compound (GDC-8025) in 14 cell lines. It also holds GR values, but only RV (relative viability) plots and tables came out. The report wrote 31 plots (PNG), 13 table files and an HTML report.
+
+I chose verbose mode, so there is a curve plot for each cell line. The default for an unrestricted run would have replaced those with a heatmap summary. I didn't subset anything. I estimated 40–60 plots and got 31. I didn't check why GR output is missing, so I can't say whether it was skipped or not drawn.
+
+Everything is in `./out/gDR_analysis_PRISM/v1_verbose/`:
+- **Report:** open `3-analysis.html` in a browser.
+- **Dose-response curves:** `plots/sa_fit_curv_d_RV__<cell line>.png` has one file per cell line (14 in all). `plots/sa_fit_curv_cl_RV__GDC-8025.png` shows all cell lines together.
+- **IC50 heatmap:** `plots/sa_fit_heat_RV__log10(IC50).png`. Heatmaps for E_Max, RV_Mean and the two AOC (area over the curve) metrics are beside it. The boxplots are `sa_fit_box_*`.
+- **Fitted-metrics table:** `tables/single-agent-assay-data__Metrics.csv`, and the same data as a workbook in `tables/single-agent-assay-data.xlsx`. It has one row per cell line, with xc50 (the IC50), ec50, E_Max, Hill slope, r2 and the fit type. The folder also holds the Averaged table and the data behind each heatmap.
+
+In the `Metrics` table, the A253 row has an xc50 of `Inf`. That means the IC50 was never reached within the tested range, so that cell line is likely to be capped or blank in the IC50 heatmap.
+
+The parameterized script `out/gdr_generate_plots_and_tables_PRISM.R` is saved so the run can be repeated. For problems with gDR, the tracker is https://github.com/gdrplatform/gDR/issues.

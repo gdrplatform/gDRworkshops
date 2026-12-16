@@ -1,0 +1,18 @@
+I added the AUC as a new assay, `AUC_viability`, to the `single-agent` experiment, which is the only experiment in the dataset. The result is in `./out/with_auc.qs2` and the note is in `./out/notes.md`.
+
+- **Function unchanged:** your `auc_viability.R` is used as it is. I added a small wrapper, `scripts/auc_wrapper.R`, that loads it and attaches the model name and description gDR needs for its provenance record.
+- **Existing assays:** `Metrics` and the other assays are untouched. The input file is unchanged.
+- **Check run first:** the reference Hill fit through the same machinery reproduced the pipeline's `xc50` on all 28 rows (max relative difference 2e-10). That checks the framework, not your AUC function.
+- **Coverage:** the dataset has 1 drug and 14 cell lines. The assay has 28 rows, 14 for each normalization type (RV and GR).
+  - **RV (relative viability):** all 14 have a value, from 0.60 to 1.02.
+  - **GR (growth rate):** all 14 are NA, because the averaged GR responses in the input are NaN.
+- **Re-running the fit:** the note says it can't be re-run from the saved file alone. The fit function is stored as source code, so the reproducibility check returns NA ("set `allow_source = TRUE`"). It can be re-run from `data/auc_viability.R` plus the input file, or from the saved file if you trust it and pass `allow_source = TRUE`.
+
+Choices I made without asking:
+- **Normalization types:** I fitted both RV and GR instead of RV only, so the assay follows gDR's usual layout. If you only want viability, use the RV rows.
+- **Names:** I named the assay `AUC_viability` and the fit label `auc_viability`.
+- **Fit function:** I used your function through the framework's custom-fit route, `apply_fit`, as the gDR custom-fit skill describes. That is why the wrapper exists and why the fit is recorded in provenance.
+
+If you hit problems with gDR itself, the gDR issue tracker is https://github.com/gdrplatform/gDR/issues.
+
+The scripts are in `./scripts/` (the run script is `gdr_custom_fit_auc_viability.R`). I put them there rather than in `./out` because they aren't deliverables.

@@ -1,0 +1,23 @@
+The growth-rate report ran for MCF10A on all six plates. It gives one comparison per drug, 8 in all, each showing DMSO and that drug's tested concentrations. The report has 8 pages and no warnings.
+
+The report folder is `out/gDR_timecourse_MCF10A/v1/`. The files you asked for are:
+- **Plots:** `plots/cell_count_curves_261215_MCF10A.pdf`, one page per drug. The same folder has `map_controls_to_treated.svg`, and `3-analysis.html` has the plots and tables on one page.
+- **Growth-rate tables:** `tables/grow_rates.csv` (long) and `tables/grow_rates_wide.csv`. Each has 136 rows: 68 treatments × 2 windows.
+- **Other:** the QC page `2-processing_and_QC.html` and the data object `gDR_data/gDR_mae.qs2`. The growth rates are in the tables, not in that object.
+
+**Settings used**
+- **Inputs:** I took the manifest, template and six exports as you described them. The exports already had a `Barcode` row and a 0 h reading on every plate, so I didn't change them.
+- **Windows:** early is 0–24 h and late is 24–72 h. Windows are half-open, `[start, end)`.
+- **Normalization:** each window is divided by the DMSO rate in the same window.
+- **GR values:** I used `growth_metric: GR`, so 1 means DMSO-like growth, 0 means growth has stopped, and negative values mean cell death. The `plot_value` column holds these values.
+- **Plots:** the treatment marker is drawn at 0 h, since the clock is already rebased.
+
+**Things to know**
+- **Readings outside the windows:** the 24 h reading is the first point of the late window, so it is in. The 72 h reading is outside both windows. Each window still has at least two readings on every plate (6 and 12). A late window of 24–76 h or later would use the 72 h reading, but I didn't enter it without your answer.
+- **Paclitaxel 0 µM:** the template has Paclitaxel wells at 0 µM. I left that label out of the paclitaxel comparison, because zero dose isn't a tested concentration. It is still in the tables. Its late GR is 1.02, so it behaves like a control. Tell me if you want it plotted.
+- **Plate delays:** the manifest has `plating_delay` and `T0date` columns. I didn't use them, since you said the time axis already starts at treatment. I didn't check whether the plate delays affect that.
+- **Annotations:** there were no annotation files, so labels are the template's drug names, and the cell line is MCF10A.
+
+I also saved the scripts I ran (`scripts/draft.R`, `scripts/analysis.R`, `scripts/make_config.R`), the config (`analysis_config.yml`) and the run logs in `out/`.
+
+If you have problems with gDR itself, the issue tracker is https://github.com/gdrplatform/gDR/issues.
