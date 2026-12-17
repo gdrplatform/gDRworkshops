@@ -36,9 +36,10 @@ jobs:
           git ls-files -z 'evaluation/*.pl' | xargs -0 -n 1 perl -c
           git ls-files -z 'evaluation/*.py' | xargs -0 python3 -I -c 'import ast, sys; [ast.parse(open(f).read(), f) for f in sys.argv[1:]]'
 
-      # evaluation/record holds recorded data (the words of the agents as they were written) and is checked
-      # by evaluation/driver/export_record.sh --check instead. A repository secret may list further
-      # terms to refuse, one extended regular expression per line; the output names file and line only.
+      # evaluation/record holds recorded data (the words of the agents as they were written): the pattern
+      # scans leave it out and evaluation/driver/export_record.sh --check covers it instead. A repository
+      # secret may list further terms to refuse, one extended regular expression per line; they are searched
+      # in the whole of evaluation/, the record included, and the output names file and line only.
       - name: Scan the text
         env:
           EXTRA_TERMS: ${{ secrets.EVALUATION_SCAN_TERMS }}
@@ -59,11 +60,11 @@ jobs:
           scan 'ticket key' '\b(?!(?:SHA|UTF|PDF|CAMA)-)(?!GDC-8025\b)[A-Z]{2,6}-[0-9]{1,6}\b'
           scan 'e-mail address' '[A-Za-z0-9._%+-]+@(?!example\.(?:org|com|net|invalid)\b)[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
           scan 'host name' '(?i)(?<![\w.])(?!(?:github\.com|example\.org|example\.invalid|www\.w3\.org|opensource\.org|api\.anthropic\.com)\b)[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)*\.(?:com|net|org|edu|gov|io|science|internal)\b'
-          scan 'IP address' '(?<![\d.])(?!127\.0\.0\.1\b)\d{1,3}(?:\.\d{1,3}){3}(?![\d.])'
+          scan 'IP address' '(?<![\d.])(?!(?:127\.0\.0\.1|0\.0\.0\.0|192\.0\.2\.\d{1,3})\b)\d{1,3}(?:\.\d{1,3}){3}(?![\d.])'
           if [ -n "$EXTRA_TERMS" ]; then
             printf '%s\n' "$EXTRA_TERMS" > "$RUNNER_TEMP/terms.txt"
             rc=0
-            git grep -n -I -i -E -f "$RUNNER_TEMP/terms.txt" -- evaluation ':(exclude)evaluation/record' > "$RUNNER_TEMP/hits.txt" || rc=$?
+            git grep -n -I -i -E -f "$RUNNER_TEMP/terms.txt" -- evaluation > "$RUNNER_TEMP/hits.txt" || rc=$?
             case $rc in
               0) cut -d: -f1,2 "$RUNNER_TEMP/hits.txt"; echo "::error::scan 'listed terms' found the lines above"; status=1 ;;
               1) ;;
@@ -112,13 +113,22 @@ jobs:
           python3 -I driver/lib/test_seccomp.py || { echo "::error::test_seccomp.py failed"; status=1; }
           echo "== driver/test_export_record.sh"
           bash driver/test_export_record.sh || { echo "::error::test_export_record.sh failed"; status=1; }
+          echo "== driver/test_sandbox.sh"
+          bash driver/test_sandbox.sh || { echo "::error::test_sandbox.sh failed"; status=1; }
           exit $status
 
       # The record states the digest of the grading code that graded it; the tools report a difference
-      # as a warning, which is an error here.
+      # as a warning, which is an error here. A record folder without its manifest fails the step.
       - name: Record of the evaluation
-        if: ${{ hashFiles('evaluation/record/MANIFEST.sha256') != '' }}
         run: |
+          if [ ! -d evaluation/record ]; then
+            echo "::notice::evaluation/record does not exist; the record was not checked"
+            exit 0
+          fi
+          if [ ! -f evaluation/record/MANIFEST.sha256 ]; then
+            echo "::error::evaluation/record has no MANIFEST.sha256"
+            exit 1
+          fi
           status=0
           (cd evaluation/record && sha256sum -c --quiet MANIFEST.sha256) || status=1
           for cmd in "evaluation/driver/export_record.sh --check evaluation/record" \

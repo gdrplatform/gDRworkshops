@@ -33,7 +33,10 @@
 #                           EVAL_SANDBOX_SYSTEM or in full mode; the results folder, the harness, the data folder and the base folder of the
 #                           cells (when EVAL_SANDBOX_DIR is set) are added, in full mode also the home folder; per-user scratch or project
 #                           folders of a site are named here). The commands of EVAL_SANDBOX_DISABLE below a hidden folder are not replaced again
-#   EVAL_SANDBOX_CREDENTIAL_DIRS  folders of the XDG_DATA_HOME (of EVAL_AGENT_ENV) that are copied for the session (default: those below 1 MiB)
+#   EVAL_SANDBOX_CREDENTIAL_DIRS  folders of the XDG_DATA_HOME (of EVAL_AGENT_ENV) that are copied for the session: blank-separated names; helper
+#                           (the default): the folder named after the credential helper of the settings file, that is the base name of its program
+#                           with and without its extension; all-small: every folder below 1 MiB (the folders of other programs, such as a keyring, are
+#                           then copied too)
 #   EVAL_SANDBOX_DISABLE_DIRS  extra blank-separated folders searched for the commands to disable (besides /usr/bin, /usr/sbin, the
 #                           folders of PATH and the PATH of R); a site that keeps a scheduler client, or a copy of a credential tool
 #                           (a conda or module environment), elsewhere names the folder here. One folder is one search: a tree with many
@@ -114,6 +117,11 @@ ev_sandbox_seccomp_ok() {
 # ev_sandbox_why_not: one line that says why a sandbox run cannot start here (for the messages of the drivers)
 ev_sandbox_why_not() {
   local m
+  m="$(ev_sandbox_paths_problem)"
+  if [ -n "$m" ]; then
+    echo "the path in $m holds a blank, a tab or a line feed, so the barrier could not hide it (EVAL_SANDBOX_ROOT=${EVAL_SANDBOX_ROOT:-minimal}); use a path without them"
+    return
+  fi
   if ! ev_bwrap_works; then echo "the bwrap command does not work here (EVAL_SANDBOX=$(ev_sandbox_kind))"; return; fi
   if ! ev_sandbox_seccomp_ok; then
     m="$(perl "$EV_LIB_DIR/seccomp_filter.pl" --describe 2>&1 >/dev/null | head -n 1)"
@@ -163,19 +171,43 @@ ev_sandbox_seccomp_selfcheck() {
   return $rc
 }
 
+# ev_sb_real <path>: absolute path with symlinks resolved (empty when the path does not exist)
+ev_sb_real() { readlink -f "$1" 2>/dev/null; }
+
+# ev_sandbox_paths_problem: prints the name of the first variable whose path the barrier has to hide and could not hide, and nothing otherwise.
+# The paths are put in a list that is split at blanks, so a path with a blank, a tab or a line feed would hide nothing: in full mode the results
+# folder, the harness, the data folder, the sandbox folder and the home folder (the folders that the session must not see); in minimal mode the
+# same when the path lies in a system folder (the only place where it would be visible). The path and its target are both looked at.
+ev_sandbox_paths_problem() {
+  local root="${EVAL_SANDBOX_ROOT:-minimal}" names="EVAL_OUT EV_ROOT EVAL_DATA_DIR EVAL_SANDBOX_DIR" name p q d nl='
+'
+  local system_dirs="${EVAL_SANDBOX_SYSTEM:-$EV_SANDBOX_SYSTEM_DEFAULT}"
+  [ "$root" = "full" ] && names="$names HOME"
+  for name in $names; do
+    p="${!name-}"
+    [ -n "$p" ] || continue
+    for q in "$p" "$(ev_sb_real "$p")"; do
+      case "$q" in *[[:blank:]]*|*"$nl"*) ;; *) continue ;; esac
+      if [ "$root" = "full" ]; then echo "$name"; return 0; fi
+      for d in $system_dirs; do
+        case "$q" in "$d"|"$d"/*) echo "$name"; return 0 ;; esac
+      done
+    done
+  done
+  return 0
+}
+ev_sandbox_paths_ok() { [ -z "$(ev_sandbox_paths_problem)" ]; }
+
 # ev_sandbox_required_ok: 0 when a real run may start (a sandbox works, or the run without one is allowed explicitly)
 ev_sandbox_required_ok() {
   local k
   k="$(ev_sandbox_kind)"
   case "$k" in
-    bwrap) ev_bwrap_works && ev_sandbox_seccomp_ok ;;
+    bwrap) ev_bwrap_works && ev_sandbox_seccomp_ok && ev_sandbox_paths_ok ;;
     none) [ "${EVAL_ALLOW_NO_SANDBOX:-0}" = "1" ] ;;
     *) return 1 ;;
   esac
 }
-
-# ev_sb_real <path>: absolute path with symlinks resolved (empty when the path does not exist)
-ev_sb_real() { readlink -f "$1" 2>/dev/null; }
 
 # the program of the credential helper named in a settings file (an absolute path, possibly in quotes)
 ev_sb_helper_program() {
@@ -190,30 +222,43 @@ ev_sb_helper_program() {
 }
 
 # ev_sandbox_credential_copy <cfg>: copies the credential files of the connection helper into <cfg>/xdg and sets SB_XDG_COPY to it
-# (empty when there is nothing to copy). The source is the XDG_DATA_HOME named in EVAL_AGENT_ENV. Copied are the folders named in
-# EVAL_SANDBOX_CREDENTIAL_DIRS or, when that is unset, every folder directly below it that holds less than 1 MiB (the credential and
-# keyring files; not the program files). The caller replaces XDG_DATA_HOME in the session by SB_XDG_COPY.
+# (empty when there is nothing to copy). The source is the XDG_DATA_HOME named in EVAL_AGENT_ENV. Which folders directly below it are copied
+# is decided by EVAL_SANDBOX_CREDENTIAL_DIRS: the names that it lists; "all-small" for every folder that holds less than 1 MiB; "helper", or
+# unset, for the folder named after the credential helper of <cfg>/settings.json (the base name of its program, with and without its
+# extension), because the helper is the one program of the session that needs the folder and a folder of another program, such as a keyring,
+# has no use in the session. When no folder matches, nothing is copied and the message says how to name the folders. The caller replaces
+# XDG_DATA_HOME in the session by SB_XDG_COPY.
 SB_XDG_COPY=""
 ev_sandbox_credential_copy() {
-  local cfg="$1" item xdg="" d name kb
+  local cfg="$1" item xdg="" d name kb want="" prog base n=0 mode="${EVAL_SANDBOX_CREDENTIAL_DIRS:-helper}"
   SB_XDG_COPY=""
   for item in ${EVAL_AGENT_ENV:-}; do
     case "$item" in XDG_DATA_HOME=*) xdg="${item#XDG_DATA_HOME=}" ;; esac
   done
   [ -n "$xdg" ] && [ -d "$xdg" ] || return 0
   mkdir -p "$cfg/xdg" && chmod 700 "$cfg/xdg" || return 0
+  if [ "$mode" = "helper" ]; then
+    prog="$(ev_sb_helper_program "$cfg/settings.json")"
+    base="$(basename "${prog:-/}")"
+    [ "$base" = "/" ] || want="$base ${base%.*}"
+  fi
   for d in "$xdg"/*/; do
     [ -d "$d" ] || continue
     name="$(basename "$d")"
-    if [ -n "${EVAL_SANDBOX_CREDENTIAL_DIRS:-}" ]; then
-      case " $EVAL_SANDBOX_CREDENTIAL_DIRS " in *" $name "*) ;; *) continue ;; esac
-    else
-      kb="$(du -sk "$d" 2>/dev/null | cut -f1)"
-      [ -n "$kb" ] && [ "$kb" -lt 1024 ] || continue
-    fi
-    cp -R "$d" "$cfg/xdg/" 2>/dev/null
+    case "$mode" in
+      all-small)
+        kb="$(du -sk "$d" 2>/dev/null | cut -f1)"
+        [ -n "$kb" ] && [ "$kb" -lt 1024 ] || continue ;;
+      helper) case " $want " in *" $name "*) ;; *) continue ;; esac ;;
+      *) case " $mode " in *" $name "*) ;; *) continue ;; esac ;;
+    esac
+    if cp -R "${d%/}" "$cfg/xdg/" 2>/dev/null; then n=$((n + 1)); fi
   done
   SB_XDG_COPY="$cfg/xdg"
+  if [ "$n" = "0" ]; then
+    ev_err "ev_sandbox_credential_copy: no folder of the credential folder of EVAL_AGENT_ENV was copied (EVAL_SANDBOX_CREDENTIAL_DIRS=$mode); name the folders of the credential helper in EVAL_SANDBOX_CREDENTIAL_DIRS, or set it to all-small"
+  fi
+  return 0
 }
 
 # ev_sandbox_build <cell> <cfg> <work> [<extra read-only path>...]
@@ -226,6 +271,10 @@ ev_sandbox_build() {
   local home="${HOME:-/nonexistent}" p r sysdir link t b root="${EVAL_SANDBOX_ROOT:-minimal}"
   local ro_list="" rw_list="" hide_list="" lib helper xdg item d ok
   local system_dirs="${EVAL_SANDBOX_SYSTEM:-$EV_SANDBOX_SYSTEM_DEFAULT}"
+  if ! ev_sandbox_paths_ok; then
+    ev_err "ev_sandbox_build: $(ev_sandbox_why_not)"
+    return 1
+  fi
   SB_ARGS=( --die-with-parent --new-session --unshare-pid --unshare-ipc --unshare-cgroup-try )
   # the filter is read from descriptor 9, which the launcher (lib/sandbox_launch.pl) opens; bubblewrap loads it just before the session starts
   [ -n "${SB_SECCOMP_FILE:-}" ] && SB_ARGS+=( --seccomp 9 )

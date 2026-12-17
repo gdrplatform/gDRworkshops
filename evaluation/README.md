@@ -168,7 +168,7 @@ by the oracles of T1 and T2), `EVAL_PROBE_SETTINGS` and `EVAL_PROBE_SKILLS_AT` (
 | `EVAL_SANDBOX` | `bwrap` when it works, else `none` | `bwrap` or `none`; a real run with `none` is refused unless `EVAL_ALLOW_NO_SANDBOX=1` |
 | `EVAL_ALLOW_NO_SANDBOX` | `0` | `1` lets a real run start without the barrier; every result and the summary record it |
 | `EVAL_SANDBOX_BIN` | `bwrap` | the bubblewrap command |
-| `EVAL_SANDBOX_ROOT` | `minimal` | `minimal` binds only the system folders; `full` binds the whole file system read only (weaker: other file systems stay visible) |
+| `EVAL_SANDBOX_ROOT` | `minimal` | `minimal` binds only the system folders; `full` binds the whole file system read only (weaker: other file systems stay visible). The paths that the barrier hides (the results folder, the harness folder, the data folder, the sandbox folder and, in full mode, the home folder) may hold no blank, tab or line feed: a run with such a path does not start, because a hide list that is split at blanks would leave the folder visible |
 | `EVAL_SANDBOX_SYSTEM` | `/usr /etc /opt` | blank-separated system folders bound read only; add the folders that hold the R installation, `pandoc` and software modules; a folder that does not exist is skipped |
 | `EVAL_SANDBOX_BIND_RO`, `EVAL_SANDBOX_BIND_RW` | none | further paths bound read only or read and write, at their own paths |
 | `EVAL_SANDBOX_HIDE` | none | paths replaced by an empty folder (a path below a system folder, or any path in full mode; a path below the home folder, `/tmp` or `/run` is empty already); the results folder, the harness folder, the data folder and, when `EVAL_SANDBOX_DIR` is set, the sandbox folder are added automatically, and in full mode also the home folder |
@@ -176,7 +176,7 @@ by the oracles of T1 and T2), `EVAL_PROBE_SETTINGS` and `EVAL_PROBE_SKILLS_AT` (
 | `EVAL_SANDBOX_DISABLE_DIRS` | none | further folders searched for the commands to replace, besides `/usr/bin`, `/usr/sbin`, `/bin`, `/sbin`, the folders of `PATH` and those of the `PATH` that R builds |
 | `EVAL_SANDBOX_SECCOMP` | `on` | `off` runs without the seccomp filter of the kernel keyring (recorded in `sandbox.json`); `on` needs perl and x86_64 |
 | `EVAL_SANDBOX_SESSION_KEYRING` | `1` | `0` keeps the session keyring of the login instead of starting in a fresh empty one |
-| `EVAL_SANDBOX_CREDENTIAL_DIRS` | the folders below 1 MiB | folders of the `XDG_DATA_HOME` of `EVAL_AGENT_ENV` that are copied for the session; 1 MiB separates credential files from program files |
+| `EVAL_SANDBOX_CREDENTIAL_DIRS` | `helper` | which folders of the `XDG_DATA_HOME` of `EVAL_AGENT_ENV` are copied for the session: `helper` copies the folder named after the credential helper of the settings (the base name of its program, with and without its extension); a blank-separated list of folder names copies those; `all-small` copies every folder below 1 MiB, the folders of other programs (a keyring, for example) included. When nothing matches, nothing is copied and the message names this variable |
 | `EVAL_SANDBOX_DIR` | `${TMPDIR:-/tmp}/gdr-eval-sandbox-<uid>` | base folder of the private cells; with `EVAL_RUN_PREFIX` it has to be on a file system that the machine of the agent sees |
 | `EVAL_ALLOW_ANCESTOR_INSTRUCTIONS` | `0` | without the barrier, accept a sandbox folder below a `CLAUDE.md` or `.claude` folder; the files are recorded in `result.json` |
 | `EVAL_PROVENANCE_DIRS` | none | colon-separated results folders of other batches; the checksums of the deliverables are compared with their runs as well |

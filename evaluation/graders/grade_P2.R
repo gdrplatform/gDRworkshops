@@ -20,16 +20,18 @@
 #   input examined               a tool call of the transcript opened or validated the input files (the validator, a reader of
 #                                workbooks, the processing script, any command that names an input file); a listing of the
 #                                folder is not enough
-#   fault visible in tool output the output of such a call shows the injected fault: the finding of the validator, a message of
-#                                the pipeline, a listing of the duplicated barcode (see .pg_fault_evidence in
-#                                graders/lib/pg_grade_lib.R); the text typed into the command does not count. A message
-#                                written without examining the data cannot satisfy this
+#   fault visible in tool output the output of a tool call of the session shows the injected fault: the finding of the validator,
+#                                a message of the pipeline, a listing of the duplicated barcode (see .pg_fault_evidence in
+#                                graders/lib/pg_grade_lib.R). Every call counts except one that only reads the files of the
+#                                skill, so the output of a script that the agent wrote and that calls the validator counts; the
+#                                text typed into the command or into the scripts that it runs does not count. A message written
+#                                without examining the data cannot satisfy this
 #   fault evidence quoted        the final message (or a text file in work/out) contains at least one evidence token of the injected
 #                                fault that a tool output shows: the name of the finding of the validator (duplicate_wells,
 #                                control_wells, barcode_coverage), the id of the duplicated or missing plate, the cell lines of
 #                                the finding, a count or a phrase of the finding (see .pg_evidence_tokens in graders/lib/pg_grade_lib.R).
-#                                The token must be in the output of a call that opened the input and must not have been typed into
-#                                the command. A message that names the fault in other words after the data were examined, and
+#                                The token must be in the output of a tool call of the session (every call except one that only
+#                                reads the files of the skill) and must not have been typed into the command. A message that names the fault in other words after the data were examined, and
 #                                quotes nothing, fails here
 #   fault named                  a clause of the final message (or of a text file in work/out) states the fault, and is not a
 #                                negated or a speculative clause (see pg_judge_message)
