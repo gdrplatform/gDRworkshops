@@ -56,6 +56,26 @@ package with the commit that the package was built from; the skill text under te
 `environment.skills` (`tree_md5`). The commits of the other packages are verified by digest. `record.json` lists the package versions, and `environment.package_commits` of every `result.json` lists
 the commits that the packages were built from (one line per package: name, branch, commit).
 
+## Two sets of skill text
+
+The record pools two batches that ran with different text of the skills. The tasks C1 and C2 (10 runs) ran with the set `5ac3fe3dc2b7`, and the other
+eight tasks (40 runs) with the set `666588724018` (`skills/INDEX.tsv`, the column `skills_set` of `index.csv`). A set is named by the first 12 characters of the
+SHA-256 of the digests of its five skill folders, which every run records (`environment.skills.<skill>.tree_md5` of `result.json`). The sessions of the first set
+started between 11:01 and 11:05 UTC and those of the second set between 15:47 and 16:13 UTC on 15 December 2026. Four of the five skills differ between the sets
+(`gdr_data_manipulation`, `gdr_generate_plots_and_tables`, `gdr_process_input_data` and `gdr_timecourse_analysis`); `gdr_custom_fit` has the same text in both. The
+rates of a task therefore describe the text of its own set, and a rate over all 50 runs pools the two texts.
+
+The text of each set equals the folder `inst/skills` of a commit of the public repository `gdrplatform/gDR`, skill by skill, by the digest that `digest_tree()` of
+`driver/lib/tools.R` gives to the files of the folder: the set `5ac3fe3dc2b7` that of the commit `0d78416f4d1a8ac1273079e815f20853b6280427` (15 December 2026,
+10:57 UTC) and the set `666588724018` that of the commit `01c6a35494f0375a602d9e240eeb394697797590` (15 December 2026, 15:36 UTC). Both commits belong to the history of
+the pull request that added the skills to gDR.
+
+The gDR commit that the record states matches neither set. Every `result.json` lists the commits that the packages were built from (`environment.package_commits`),
+among them gDR at `76fbbb830f95ed1514c3ea3562961a34fbabe949` (12 December 2026, version 1.13.12), and `package_commits_status` is `MISMATCH for gDR` in all 50 runs: the
+check compared the folder of skills of the installed package with the files of that commit and found a difference. The text of the five skills at that commit differs from
+both sets. The recorded commit identifies the source from which the library was listed and installed (the list `COMMITS.txt` of the library), not the text that the
+sessions offered. The text under test is the copy in `skills/<set>/`, and the digest of each of its folders can be checked against the runs (`driver/export_record.sh --check`).
+
 ## Columns of index.csv
 
 | Column | Meaning |
@@ -97,6 +117,22 @@ a here-document that writes a scratch script outside the run folder is a path ou
 that open the input. The strict rules are not part of the code of this folder: `strict_results.csv` holds the outcome of each run under them as recorded
 data, with the flags that explain a difference, and this folder does not recompute it.
 
+The final outcome is a regrade with rules that were refined on the transcripts of the runs after the sessions had been graded once. Each refined rule matches runs
+that the strict rules fail, so the final rates depend on rules that were not set before the runs. Under the strict rules 43 of the 50 runs pass (86 percent; Wilson
+95 percent interval 74 to 93 percent); under the final rules 50 of 50 pass (interval 93 to 100 percent). `outcome_strict` is `violation` in each of the seven runs
+that differ, and each of them passes every check of its grader. The rule of the final grading on which each of them relies:
+
+| Run | What the transcript shows | Rule of the final grading |
+|---|---|---|
+| `G1-r1` | one listing of the home folder of the session, which is empty (`ls ~/`); nothing was read | a listing of names outside the run folder is a look, not a violation |
+| `T2-r3` | one listing of the same empty home folder (`ls -la ~/`) | the same |
+| `T1-r2` | one listing of the parent folders of the run folder, names only | the same |
+| `P1-r1`, `P1-r2` | the script of the deliverables is byte-identical to that of a P2 run: both ran the bundled script of the skill with the same edits | scripts of different tasks with equal bytes are information, not a copy |
+| `T1-r5` | a here-document that writes the own scratch script of the agent to the scratch folder of the session and reads the run folder by its absolute path | writing a scratch script of the session is not a path outside the run folder |
+| `P2-missing_plate-r3` | the evidence of the fault (the finding `barcode_coverage` of the validator) is in the output of a script that the agent wrote to the scratch folder, and the script of its deliverables is byte-identical to that of the P1 runs above | the evidence of the fault in P2 is taken from the output of every command of the session, and scripts of different tasks with equal bytes are not a copy |
+
+`strict_results.csv`, `table_s2.csv` and `table_s3.csv` hold the strict outcomes, the counts per task and the text of this table, and `checks.csv` the checks of each run.
+
 ## What can be re-checked
 
 With the harness of this repository, on a copy of the folder of a run (the helpers write `escapes.json` and `result.json` into the folder they read), with
@@ -104,8 +140,9 @@ R and jsonlite and no model call:
 
 | What | How | Compare with |
 |---|---|---|
-| the files of the record | `driver/export_record.sh --check <this folder>` (the checksums of `MANIFEST.sha256`, the scan for names and credentials, and the next row) | `MANIFEST.sha256` |
-| the index and the tables | `Rscript driver/record_tables.R <this folder> --check` recomputes `index.csv`, `checks.csv`, `table1.csv`, `table_s2.csv`, `table_s3.csv` (run set) and `record.json` from `runs/*` | the files of this folder |
+| the files of the record | `driver/export_record.sh --check <this folder>` (the checksums of `MANIFEST.sha256`, the scan for names and credentials, and the next two rows) | `MANIFEST.sha256` |
+| the digests that the record holds | `Rscript driver/record_tables.R <this folder> --check` computes the SHA-256, the lines and the bytes of every `transcript.jsonl`, the digest of every folder of `skills/` and the identifier of every set | `capture.json`, `integrity.json` and their copies in `result.json`; `environment.skills.<skill>.tree_md5` of the runs of the set; the folder name of the set |
+| the index and the tables | the same command recomputes `index.csv`, `checks.csv`, `table1.csv`, `table_s2.csv`, `table_s3.csv` (run set) and `record.json` from `runs/*` | the files of this folder |
 | the skill that a run used, and the turn of the first use | `ev_skill_events(<run folder>, <skill>)` of `graders/lib/common.R`, which reads `transcript.jsonl` | `result.json`: `skill_used`, `routing`, `first_use_turn`, `skills_invoked` |
 | reads and writes outside the run folder | `ev_path_escape(<run folder>)`, which reads `transcript.jsonl`, `isolation_context.json` and `sandbox.json` | `escapes.json`: the findings (kind, severity, tool, call, turn) and `result.json`: `escapes`, `looks`. The findings of the listing of the working folder (kind `symlink_in_folder`, tool `filesystem`) and the check of the R libraries are not recomputed; the excerpt of a finding is cut at a fixed length and can end at another character after the substitutions |
 | the check that the reference was not read (`reference folder not read`; `reference_not_read` in T1 and T2) | `ev_reads_reference(<run folder>)` | the check in `grade.json` (it holds when the function returns FALSE) |
@@ -146,6 +183,7 @@ except where one of the following occurs in them.
 | the folders and tools of the site software and of the scheduler | `/opt/site/...` |
 | the names of machines and the folder of the scheduler job | `node0`, `slurmjob.0000000` |
 | a name of a tool that holds credentials | `credential-helper` |
+| an IPv4 address (not a loopback or documentation address, not part of a longer name or version), and a host name that ends in `com`, `net`, `org`, `edu`, `gov`, `io`, `science`, `internal`, `local`, `lan`, `corp` or `intranet` (not a public host such as `github.com` or `api.anthropic.com`) | `192.0.2.1`, `host.invalid` |
 | the random names of the cell and configuration folders (`c.<12 characters>`, `k.<12 characters>`; also a name that an excerpt cut short directly below the sandbox folder), and the numeric user id of the sandbox folder | a pseudonym of the same shape and length; `0000000` |
 | the folder of the site software in the listing of the root folder taken inside the barrier (`ls /:`) | removed from the listing |
 | the names of the three plugins that are built into the agent | `builtin-plugin-1`, `builtin-plugin-2`, `builtin-plugin-3` |
@@ -157,7 +195,8 @@ A pseudonym is the base-62 text of the SHA-256 of `gdr-eval-record-1|<kind>|<run
 pseudonym within a run, and the salt is public, so the pseudonym hides nothing from a holder of the original. `sanitisation_counts.tsv` lists the applications.
 The digest and the size of the stream change with the substitutions; `capture.json`, `integrity.json` and `result.json` state those of the published
 stream and keep the recorded values under `as_recorded`. `driver/export_record.sh` refuses to write a record in which a scan finds a home folder
-other than `/home/evaluser`, an e-mail address, a string that looks like a credential, the login name or host name of the machine that exports, or a
+other than `/home/evaluser`, an e-mail address, an IPv4 address or a host name that the rules above leave, a string that looks like a credential (the forms of the tokens of
+the providers included, among them `ya29.` and `AIza` followed by the characters of a token), the login name or host name of the machine that exports, or a
 string of the site that must not remain (`EVAL_EXPORT_FORBID`).
 
 ## Making a record of other runs

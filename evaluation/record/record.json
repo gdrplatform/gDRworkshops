@@ -174,10 +174,10 @@
     "driver/run_one.sh",
     "driver/aggregate.R"
   ],
-  "grading_code_sha256": "de8aa2354e60764b23d6729cc8e5427fb4fb26d6a653c9c32da238b94274f679",
+  "grading_code_sha256": "8a40791f7548d4f54f315543e6104b829d2ce1c7484a5103f0cbddd0834ac1c0",
   "date_range": {
     "first": "2026-12-15T11:01:57Z",
     "last": "2026-12-15T16:13:47Z"
   },
-  "sanitisation_version": 1
+  "sanitisation_version": 2
 }
