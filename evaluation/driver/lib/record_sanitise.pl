@@ -16,6 +16,10 @@
 #          provider_id  message, request and tool identifiers of the model provider (msg_, req_ and toolu_ with the prefix of the route)
 #          task_key     the values of "task_id" and "run_id"
 #          signature    the value of "signature" (opaque token of a thinking block)
+#          ip_address   an IPv4 address (four numbers from 0 to 255 separated by dots, not part of a longer name, path or version) other than a
+#                       loopback address, 0.0.0.0 and the addresses reserved for documentation, replaced by 192.0.2.1
+#          host_name    a host name (two or more labels that end in com, net, org, edu, gov, io, science, internal, local, lan, corp or intranet)
+#                       other than a public host of the list HOST_ALLOWED below, replaced by host.invalid
 #        A replacement made by cell, uuid, provider_id and task_key is a pseudonym: base 62 (hexadecimal for a UUID) of the SHA-256 of the
 #        string "gdr-eval-record-1|<kind>|<run>|<original>", cut to the length of the original. The same original gives the same pseudonym in
 #        every file of one run, two originals do not give one pseudonym (a collision of 12 or more characters has no practical probability),
@@ -25,7 +29,8 @@
 #
 # scan   Searches every file below DIR (content and relative path) for what must not be published, and prints one line
 #        "export_record: forbidden pattern <id> in <relative file>:<line>" per finding (never the matched text; no more than 20 lines). The
-#        patterns: a home folder other than /home/evaluser, /Users/, /root/, /scratch/, an e-mail address, a key or token of a known shape,
+#        patterns: a home folder other than /home/evaluser, /Users/, /root/, /scratch/, an e-mail address, an IPv4 address or a host name of the
+#        shapes above, a key or token of a known shape (among them the forms ya29.<characters> and AIza<characters>),
 #        a private key block, an Authorization or Bearer header, a value of 8 or more characters assigned to a name that ends in _token,
 #        _api_key, _secret or _password (also "name": "value" in JSON), a NUL byte, text that is not UTF-8, a file larger than --max-bytes
 #        (default 1048576: a record of text logs holds no larger file), and the strings the caller names: --forbid (a Perl regular
@@ -71,6 +76,17 @@ sub pseudo_uuid {
   my $h = sha256_hex("gdr-eval-record-1|uuid|$run|$token");
   return substr($h, 0, 8) . '-' . substr($h, 8, 4) . '-4' . substr($h, 13, 3) . '-8' . substr($h, 17, 3) . '-' . substr($h, 20, 12);
 }
+
+# Shapes of an IPv4 address and of a host name (no name of a site is held here). An address that stands inside a longer name, path or version
+# (a letter, digit, underscore, dot, slash or hyphen directly before it, or a letter, digit, underscore or hyphen, or a dot and a digit, after
+# it) is not one.
+my $OCTET = qr/(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])/;
+my $IP_RE = qr/(?<![A-Za-z0-9_.\/-])($OCTET(?:\.$OCTET){3})(?![A-Za-z0-9_-]|\.[0-9])/;
+my $HOST_RE = qr/(?<![A-Za-z0-9_.-])((?:[A-Za-z0-9][A-Za-z0-9-]*\.)+(?:com|net|org|edu|gov|io|science|internal|local|lan|corp|intranet))(?![A-Za-z0-9_-])/i;
+# public hosts that a record may name (a host or any host below it)
+my $HOST_ALLOWED = qr/(?:^|\.)(?:github\.com|github\.io|githubusercontent\.com|anthropic\.com|r-project\.org|bioconductor\.org|w3\.org|opensource\.org|example\.(?:com|org|net)|invalid)$/;
+sub ip_allowed { my ($ip) = @_; return ($ip =~ /^127\./ || $ip eq '0.0.0.0' || $ip =~ /^(?:192\.0\.2|198\.51\.100|203\.0\.113)\./) ? 1 : 0; }
+sub host_allowed { my ($h) = @_; return (lc($h) =~ $HOST_ALLOWED) ? 1 : 0; }
 
 sub read_rules {
   my ($file) = @_;
@@ -155,6 +171,13 @@ sub text_mode {
   $count{task_key} += $n if $n;
   $n = ($t =~ s/("signature":\s*")[^"]*(")/$1$2/g);
   $count{signature} += $n if $n;
+  # addresses and host names of machines (shapes only)
+  $n = 0;
+  $t =~ s/$IP_RE/ ip_allowed($1) ? $1 : do { $n++; '192.0.2.1' } /ge;
+  $count{ip_address} += $n if $n;
+  $n = 0;
+  $t =~ s/$HOST_RE/ host_allowed($1) ? $1 : do { $n++; 'host.invalid' } /ge;
+  $count{host_name} += $n if $n;
 
   print $t;
   if (defined $counts && %count) {
@@ -172,10 +195,15 @@ my @SCAN = (
   ['root_home',        qr#/root/#],
   ['scratch',          qr#/scratch/#],
   ['email',            qr#[A-Za-z0-9._%+-]+\@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}#],
-  ['credential_shape', qr#(?:^|[^A-Za-z0-9])(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|glpat-[A-Za-z0-9_-]{16,}|sk-[A-Za-z0-9_-]{20,}|xox[abprs]-[A-Za-z0-9-]{10,}|(?:AKIA|ASIA)[0-9A-Z]{16})|-----BEGIN [A-Z ]*PRIVATE KEY-----|[Aa]uthorization:\s*(?:[Bb]earer|[Bb]asic|[Tt]oken|[Dd]igest)\s+[A-Za-z0-9._~+/=-]{8,}|[Bb]earer\s+[A-Za-z0-9._~+/=-]{20,}#],
+  ['credential_shape', qr#(?:^|[^A-Za-z0-9])(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|glpat-[A-Za-z0-9_-]{16,}|sk-[A-Za-z0-9_-]{20,}|xox[abprs]-[A-Za-z0-9-]{10,}|(?:AKIA|ASIA)[0-9A-Z]{16}|ya29\.[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{35})|-----BEGIN [A-Z ]*PRIVATE KEY-----|[Aa]uthorization:\s*(?:[Bb]earer|[Bb]asic|[Tt]oken|[Dd]igest)\s+[A-Za-z0-9._~+/=-]{8,}|[Bb]earer\s+[A-Za-z0-9._~+/=-]{20,}#],
+  ['ip_address',       sub { my $l = shift; while ($l =~ /$IP_RE/g) { return 1 unless ip_allowed($1); } return 0; }],
+  ['host_name',        sub { my $l = shift; while ($l =~ /$HOST_RE/g) { return 1 unless host_allowed($1); } return 0; }],
   # a bare "token" is no secret name: it is a key of the findings of the escape search
   ['credential_name',  qr#(?i:(?:(?:[a-z0-9]+_)?(?:api_?key|secret(?:_key)?|passw(?:or)?d|access_key)|[a-z0-9]+_token)["']?\s*=\s*["']?[a-z0-9+/_.~-]{8,}(?:["' ;,)}]|$))|(?i:["'](?:(?:[a-z0-9]+_)?(?:api_?key|secret(?:_key)?|passw(?:or)?d|access_key)|[a-z0-9]+_token)["']\s*:\s*"[a-z0-9+/_.~-]{8,}")#],
 );
+
+# does the pattern of the scan (a regular expression or a function) match the text?
+sub scan_hit { my ($pat, $text) = @_; return ref($pat) eq 'CODE' ? $pat->($text) : ($text =~ $pat); }
 
 sub scan_mode {
   my @args = @_;
@@ -213,7 +241,7 @@ sub scan_mode {
   };
   for my $p (@files) {
     (my $rel = $p) =~ s{^\Q$dir\E/}{};
-    for my $s (@SCAN, @named) { if ($rel =~ $s->[1]) { $report->($s->[0], $rel, undef); last; } }
+    for my $s (@SCAN, @named) { if (scan_hit($s->[1], $rel)) { $report->($s->[0], $rel, undef); last; } }
     if (-l $p) { $report->('symbolic_link', $rel, undef); next; }
     my $size = -s $p;
     $report->('file_too_large', $rel, undef) if $size > $max_bytes;
@@ -228,7 +256,7 @@ sub scan_mode {
     my $ln = 0;
     for my $l (split /\n/, $raw, -1) {
       $ln++;
-      for my $s (@SCAN, @named) { if ($l =~ $s->[1]) { $report->($s->[0], $rel, $ln); } }
+      for my $s (@SCAN, @named) { if (scan_hit($s->[1], $l)) { $report->($s->[0], $rel, $ln); } }
     }
   }
   exit($found ? 3 : 0);

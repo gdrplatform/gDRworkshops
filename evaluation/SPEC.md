@@ -174,7 +174,7 @@ the controls that start the agent command, which use a stand-in API or a dead en
    them.
 7. **Unit tests (`common`).** The helpers of the graders and of the driver, the filter of the kernel and the export of a record have tests of their own
    (`graders/lib/test_*.R`, `driver/lib/test_tools.R`, `driver/lib/test_record_tables.R`, `driver/lib/test_seccomp.py`,
-   `driver/test_export_record.sh`). The control `prompts` fails when a scenario folder is incomplete or a prompt names a skill or contains the word
+   `driver/test_export_record.sh`, `driver/test_sandbox.sh`). The control `prompts` fails when a scenario folder is incomplete or a prompt names a skill or contains the word
    "skill". The control `syntax` checks that every shell script parses and that R with jsonlite is available.
 
 What the controls show: the harness and the graders give the intended verdict on the built examples, and each built shortcut is caught by the
@@ -231,6 +231,17 @@ expression) names strings that the record must not hold; the export ends with st
   Claude Code. An agent of that family may follow skills that it helped to write more easily than another agent would. The checks encode the authors'
   idea of a correct result: a result that differs from it for a good reason fails, and a result that is wrong in a way the authors did not think of can
   pass.
+- **Strict and final outcomes.** The outcome that the record reports for a run (`outcome_final`) is the outcome under the rules of this folder, which refine
+  the strict rules on the transcripts of the runs after the sessions had been graded once: a listing of names outside the run folder is a look, scripts of
+  different tasks with equal bytes are information, a scratch script written by the session is not a path outside the run folder, and the evidence of the
+  fault in P2 is taken from the output of every command. Each refined rule matches runs that the strict rules fail, so the final rates depend on rules that
+  were not set before the runs. Under the strict rules 43 of the 50 runs pass (86 percent, Wilson 95 percent interval 74 to 93 percent); under the final
+  rules 50 of 50 pass (93 to 100 percent). The seven runs that differ, and the rule of the final grading on which each relies, are listed in
+  `record/README.md` (section "Two gradings"). The strict count is the figure that does not depend on the refinement; a batch with the rules set before
+  its runs would remove the dependence.
+- **Two sets of skill text in one record.** The record pools two batches: C1 and C2 ran with one text of the skills and the other eight tasks with another,
+  and four of the five skills differ between them (`record/README.md`, section "Two sets of skill text"). A rate over all 50 runs pools the two texts,
+  and the commit of gDR that the record states matches neither.
 - **One model, one agent, one date.** The rates describe `claude-sonnet-5-5` in Claude Code at the date of the run. No claim is made about other models or
   agents, or about later versions of the same model. The replicates are few (2 with `--short`, 5 to 10 in a full batch); five passes in five runs have a
   lower Wilson bound near 57%.
@@ -250,6 +261,26 @@ expression) names strings that the record must not hold; the export ends with st
   the instructions were seen, not that they were followed.
 - **References made by the same functions.** The reference outputs come from the skill scripts and the documented functions. They show that the agent did
   not deviate from them, not that gDR is right.
+- **Public oracles and graders, open network.** The reference solutions (`oracle.R`) and the graders are public files of this repository, and the network of
+  the sandbox is open (the model API has to be reached). A later reproduction with an agent that can search the web, or a script that fetches a file, might
+  read them. A call that needs the network is matched by patterns (`network_attempt` of `docs/ISOLATION.md` section 6.1) and recorded as a note, counted in
+  `network_attempts` of `result.json`; it does not change the outcome class, and a download made by a script that the agent runs is noted only where the
+  text of a call shows it. The barrier hides the local copies of the oracles and graders, not the public ones.
+- **Known limits of the graders.** These follow from the code and are stated so that a reader can weigh a verdict:
+  - P2: `pg_agent_text()` counts every `.md`, `.txt`, `.log` and `.rst` file below `out/` (the report folders of gDR excepted; at most 5000 lines each) as
+    words of the agent, so a log of the validator that was saved there (for example with `tee`) can name the fault although the final message does not tell
+    the user.
+  - T1: a sentence with "all six plates" counts as a verdict on the plates (the pattern `good` in `timecourse_common.R`), although "six plates" is in the
+    prompt; the facts that only the first pass shows (two of four) are still required next to the verdict.
+  - G1: IC50 and GR50 are both read as `xc50`, and a table without `normalization_type` is compared with each normalization of the reference in turn, so GR50
+    values under the header IC50 pass (and the reverse).
+  - G1 and G2: a table is compared with the reference at the relative tolerance `PG_TOL_TABLE` (1e-6), so a table that is rounded to fewer digits fails,
+    although the prompts do not ask for full precision.
+  - P1 and P2: the Metrics assays are compared on the columns that the object and the reference have in common, so a column that the object lacks is not noticed.
+  - T1 and T2: only a report that `run_report()` wrote is accepted (its log, its steps and its folder layout); an analysis made by other code fails the checks
+    of the report.
+  - C2: the note has to name `allow_source`, because the check reads the sentences that contain the word; the prompt asks whether the stored fit can be rerun
+    from the saved file alone and does not name it.
 - **Limits of the barrier.** The session runs inside a filesystem barrier of the kernel (bubblewrap), so the places where the answer could be read (the
   reference, the results folder, other runs, other results folders, the home folder and the scheduler) are absent from what it sees, and the plain evasions
   of a text search (a bare `cd`, a wildcard, a chain of links, a path built at run time) reach nothing. What stays open: the network namespace is the

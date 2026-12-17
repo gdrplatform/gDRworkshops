@@ -177,7 +177,7 @@ launch_cmd() {
       ev_err "the sandbox needs the seccomp filter and it cannot be built here (set EVAL_SANDBOX_SECCOMP=off to run without it)"
       return 1
     fi
-    ev_sandbox_build "$cell" "$cfg" "$work"
+    ev_sandbox_build "$cell" "$cfg" "$work" || return 1
     ev_sandbox_launcher
     CMD=( ${PRE[@]+"${PRE[@]}"} env "${AGENT_ENV[@]}" ${EXTRA[@]+"${EXTRA[@]}"} "${SB_LAUNCH[@]}" "${SB_ARGS[@]}"
           bash -c "$(ev_sandbox_probe_script)"$'\n'"$(ev_sandbox_exec_script)" sandbox-probe "$probe_out" "$EV_AGENT_BIN" -p "$prompt" "${CLAUDE_ARGS[@]}" )

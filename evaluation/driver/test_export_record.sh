@@ -108,6 +108,16 @@ check "the summary of the modules in the environment label is replaced" "$(print
 printf 'node135 c.AbCdEfGhIjKl c.MnOpQrStUvWx\n' | perl "$SAN" text --run runA --rules "$R1" --counts "$WORK/counts.tsv" > /dev/null
 check "--counts appends the rule and the number of its applications" "$(grep -q "^node	1$" "$WORK/counts.tsv" && grep -q "^cell	2$" "$WORK/counts.tsv"; echo $?)"
 
+# addresses and host names. The marker <> splits a shape in the source, so that this file holds no address or host name; it is removed before use.
+unmark() { printf '%s' "${1//<>/}"; }
+out="$(printf '%s\n' "$(unmark 'ssh 10<>.20.30.40:22 to build-node.corp.inter<>nal and https://wiki.example-site.or<>g/x')" | san runA)"
+check "an IPv4 address and a host name are replaced by placeholders" "$(same "$out" 'ssh 192.0.2.1:22 to host.invalid and https://host.invalid/x')"
+out="$(printf '%s\n' "$(unmark 'github.com api.anthropic.com 127.0.0.1 0<>.0.0.0 192.0<>.2.7 Mono/6<>.12.0.199-GCC 999<>.1.1.1 1.2.3 build-1.2 file.csv obj.table')" | san runA)"
+check "a public host, a loopback or documentation address, a version, an octet above 255 and ordinary names are not changed" "$(same "$out" "$(unmark 'github.com api.anthropic.com 127.0.0.1 0<>.0.0.0 192.0<>.2.7 Mono/6<>.12.0.199-GCC 999<>.1.1.1 1.2.3 build-1.2 file.csv obj.table')")"
+: > "$WORK/counts.tsv"
+printf '%s\n' "$(unmark 'a 10<>.1.1.1 b 10<>.2.2.2 x.corp.inter<>nal')" | perl "$SAN" text --run runA --counts "$WORK/counts.tsv" > /dev/null
+check "--counts names the rules of the address and of the host name" "$(grep -q "^ip_address	2$" "$WORK/counts.tsv" && grep -q "^host_name	1$" "$WORK/counts.tsv"; echo $?)"
+
 # ---- the scan ------------------------------------------------------------------------------------------------------------------
 scan_tree() { # <folder> [scan options]: the output is in scan.out
   local d="$1"
@@ -132,6 +142,12 @@ for line in "/Users/someone/x" "/root/.ssh" "/scratch/data/x" "mail someone@exam
   scan_line "$line"; rc=$?
   check "the scan refuses: $line" "$([ "$rc" = "3" ]; echo $?)"
 done
+scan_line "$(unmark 'the node is 10<>.20.30.40 here')"; rc=$?
+check "an IPv4 address is refused" "$([ "$rc" = "3" ] && grep -qx 'export_record: forbidden pattern ip_address in sub/f.txt:1' "$WORK/scan.out"; echo $?)"
+scan_line "$(unmark 'the node is build.corp.inter<>nal here')"; rc=$?
+check "a host name is refused" "$([ "$rc" = "3" ] && grep -qx 'export_record: forbidden pattern host_name in sub/f.txt:1' "$WORK/scan.out"; echo $?)"
+scan_line "$(unmark 'see github.com and api.anthropic.com on 127.0.0.1 and 192.0<>.2.7, version Mono/6<>.12.0.199-GCC')"; rc=$?
+check "a public host, a loopback or documentation address and a version pass the scan" "$rc"
 i=0
 # The lines hold the shapes of credentials. The marker <> splits each shape in the source so that this file holds no credential-like string;
 # it is removed before the line is scanned.
@@ -152,6 +168,8 @@ Authorization: Bear<>er abcdefghijklmnopqrstuvwxyz012345
 curl -H "Authorization: token abcd1234efgh5678"
 export SERVICE_API_KEY="abcd1234efgh5678"
 DB_PASSWORD=hunter2hunter2
+token ya<>29.a0AfH6SMBx1234567890abcdefghijk
+key AI<>zaSyA1234567890abcdefghijklmnopqrstuv
 password = hunter2hunter2
 MY_SECRET=abcd1234efgh5678
 {"client_secret": "abcd1234efgh5678"}

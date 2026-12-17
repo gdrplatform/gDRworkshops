@@ -132,14 +132,17 @@ The arguments of `bwrap`, in this order:
   the session writes there disappears with it.
 - The hide list: `--tmpfs` over each path of `EVAL_SANDBOX_HIDE` and over the results folder, the harness folder, the data folder and the
   sandbox base, where such a path is visible. In the minimal mode only a path below a system folder is visible and needs this; in the full
-  mode every such path is visible. Per-user scratch or project folders of a site are named in `EVAL_SANDBOX_HIDE` in the full mode.
+  mode every such path is visible. Per-user scratch or project folders of a site are named in `EVAL_SANDBOX_HIDE` in the full mode. The list is
+  split at blanks, so a path with a blank, a tab or a line feed could not be hidden: such a path in the results folder, the harness folder, the data
+  folder or the sandbox base (and the home folder in the full mode) stops the run before anything starts, and the message names the variable.
 - `--ro-bind` at their own paths: each folder of the private R library (`EVAL_R_LIBS`), the agent binary, the program named by
   `apiKeyHelper` in the settings of the session, and the paths of `EVAL_SANDBOX_BIND_RO`. A path inside a system folder is visible
   already in the minimal mode.
 - `--bind` at their own paths: the cell (`work/` and `tmp/`), the configuration folder of the session and the paths of
   `EVAL_SANDBOX_BIND_RW`. The credential helper rewrites its session file when it refreshes a token, so the session works on a private copy
-  of the small folders of the `XDG_DATA_HOME` that `EVAL_AGENT_ENV` names (folders below 1 MiB, or the folders named in
-  `EVAL_SANDBOX_CREDENTIAL_DIRS`; the credential files, not the program files). The copy lies in `<configuration folder>/xdg`, `XDG_DATA_HOME`
+  of the folder of the credential helper in the `XDG_DATA_HOME` that `EVAL_AGENT_ENV` names (the folder named after the program of
+  `apiKeyHelper`, or the folders named in `EVAL_SANDBOX_CREDENTIAL_DIRS`; `all-small` copies every folder below 1 MiB, so the folders of other
+  programs, such as a keyring, are copied too). The copy lies in `<configuration folder>/xdg`, `XDG_DATA_HOME`
   points to it, the original folder is not visible, and the copy disappears with the configuration folder.
 - `--ro-bind <configuration folder>/skills`: the skills under test are read only (section 7a).
 - `--ro-bind /dev/null` over the commands of the block list, which `EVAL_SANDBOX_DISABLE` names (default in `driver/lib/sandbox.sh`; an empty

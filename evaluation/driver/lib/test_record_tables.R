@@ -208,6 +208,50 @@ writeLines(sub("pass", "fail", file_lines(idx_path)), idx_path)
 tr <- suppressWarnings(system2("Rscript", c(tables_r, file.path(work, "out_idx"), "--check"), stdout = TRUE, stderr = TRUE))
 expect("record_tables.R --check fails when index.csv differs from the runs", identical(attr(tr, "status"), 1L) && any(grepl("index.csv", tr)))
 
+# the digests that the record holds: a change that the manifest is made to follow is still found
+remake_manifest <- function(rec) {
+  fs <- all_files(rec)
+  fs <- fs[fs != "MANIFEST.sha256"]
+  writeLines(paste0(vapply(fs, function(f) .ev_sha256(file.path(rec, f)), ""), "  ", fs), file.path(rec, "MANIFEST.sha256"))
+}
+copy_record <- function(name) {
+  d <- file.path(work, name)
+  system2("cp", c("-R", out1, d))
+  d
+}
+dg <- copy_record("out_digest_tr")
+cat('{"type":"result"}\n', file = file.path(dg, "runs", "S1-r1", "transcript.jsonl"), append = TRUE)
+remake_manifest(dg)
+r <- run_export(c("--check", dg), site_env)
+expect("--check fails when a transcript is changed and the manifest is updated, and names the run", r$status == 1L &&
+         any(grepl("run S1-r1: transcript.jsonl has the SHA-256", r$out)) && !any(grepl("run S1-r2: transcript", r$out)))
+expect("the checksums of the manifest alone hold in that case", {
+  chk <- suppressWarnings(system2("bash", c("-c", shQuote(paste0("cd ", shQuote(dg), " && (sha256sum -c --quiet MANIFEST.sha256 2>/dev/null || shasum -a 256 -c MANIFEST.sha256 >/dev/null 2>&1)")))))
+  identical(as.integer(chk), 0L)
+})
+dg <- copy_record("out_digest_cap")
+cj <- file.path(dg, "runs", "S1-r2", "capture.json")
+writeLines(sub("\"lines\": ([0-9]+)", "\"lines\": 99", file_lines(cj)), cj)
+remake_manifest(dg)
+r <- run_export(c("--check", dg), site_env)
+expect("--check fails when capture.json states other lines than the transcript has", r$status == 1L && any(grepl("run S1-r2: transcript.jsonl has [0-9]+ lines and capture.json states 99", r$out)))
+dg <- copy_record("out_digest_skill")
+sk_file <- list.files(file.path(dg, "skills"), pattern = "SKILL.md", recursive = TRUE, full.names = TRUE)[1L]
+cat("added line\n", file = sk_file, append = TRUE)
+remake_manifest(dg)
+r <- run_export(c("--check", dg), site_env)
+expect("--check fails when the text of a skill is changed and the manifest is updated, and names the set", r$status == 1L &&
+         any(grepl("skill set [0-9a-f]{12}: the text of the skill .* has the digest", r$out)))
+dg <- copy_record("out_digest_set")
+set_old <- list.dirs(file.path(dg, "skills"), recursive = FALSE, full.names = FALSE)[1L]
+file.rename(file.path(dg, "skills", set_old), file.path(dg, "skills", "aaaaaaaaaaaa"))
+iw <- file.path(dg, "skills", "INDEX.tsv")
+writeLines(sub(set_old, "aaaaaaaaaaaa", file_lines(iw), fixed = TRUE), iw)
+writeLines(sub(set_old, "aaaaaaaaaaaa", file_lines(file.path(dg, "index.csv")), fixed = TRUE), file.path(dg, "index.csv"))
+remake_manifest(dg)
+r <- run_export(c("--check", dg), site_env)
+expect("--check fails when the identifier of a set is not the digest of its skills", r$status == 1L && any(grepl("skill set aaaaaaaaaaaa: the identifier of the set is", r$out)))
+
 # ---- what stops an export ------------------------------------------------------------------------------------------------------
 res_leak <- file.path(work, "results_leak")
 make_run(res_leak, "S1-r1", "S1", 1L)

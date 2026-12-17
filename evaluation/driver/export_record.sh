@@ -42,19 +42,23 @@
 #      the names of the machines, the names of scheduler folders
 #   3. the home folder and the login name of the account that makes the export, replaced by /home/evaluser and evaluser
 #   4. the built-in rules: random names of the cell and configuration folders, identifiers of the session and of the provider, signatures
-#      of thinking blocks, the list of environment modules
+#      of thinking blocks, the list of environment modules, IPv4 addresses and host names of the shapes that driver/lib/record_sanitise.pl
+#      describes (public hosts, loopback and documentation addresses stay)
 # The digest and the size of the transcript change with the substitutions: capture.json, integrity.json and result.json state those of the
 # published file and keep the recorded values under as_recorded (lib/record_files.R).
 #
 # The scan. Before the folder is moved into place every file and every path is searched for what must not be published (lib/record_sanitise.pl
-# scan): a home folder other than /home/evaluser, /Users/, /root/, /scratch/, an e-mail address, a credential-like string, a NUL byte, text that is
+# scan): a home folder other than /home/evaluser, /Users/, /root/, /scratch/, an e-mail address, an IPv4 address or a host name that is not of an allowed shape, a credential-like string (the forms ya29.<characters> and AIza<characters> included), a NUL byte, text that is
 # not UTF-8, a file above 1 MB, the login name and the host name of this machine as words, the home folder of this account, and the Perl regular
 # expression EVAL_EXPORT_FORBID. A finding prints "export_record: forbidden pattern <id> in <file>:<line>" (never the text) and ends the
 # export with status 3. The scan finds the names it is told; EVAL_EXPORT_RULES and EVAL_EXPORT_FORBID name the strings of a site.
 #
 # --check <record folder> checks a record that exists: the checksums of MANIFEST.sha256, the scan (the generic patterns and EVAL_EXPORT_FORBID;
-# the names of the account and the machine that made the record are not known to the reader), and driver/record_tables.R --check (the tables
-# equal what the runs give). Status 0 when all hold.
+# the names of the account and the machine that made the record are not known to the reader), and driver/record_tables.R --check, which
+# compares the digests that the record holds with the files they describe (the SHA-256, the lines and the bytes of each transcript against
+# capture.json, integrity.json and their copies in result.json; the digest of each folder of skills/ against the digest that the runs record;
+# the identifier of each set of skills against those digests; a line names the run or the set) and then the tables (they equal what the runs
+# give). A transcript or a skill text that is changed together with MANIFEST.sha256 is found by the digests. Status 0 when all hold.
 #
 # Determinism. The output holds no time, no host name and no process identifier; paths are visited in byte order; the pseudonyms depend on
 # the text and the run name only. Two exports of the same runs with the same rules give the same files.

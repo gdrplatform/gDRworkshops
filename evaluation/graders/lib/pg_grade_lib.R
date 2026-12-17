@@ -1166,7 +1166,7 @@ pg_tool_exchanges <- function(rundir) {
   l[hit]
 }
 
-#' Did the agent examine the input, and does the output of such a call show the fault of the variant?
+#' Did the agent examine the input, and does the output of a tool call show the fault of the variant?
 #' @return list(examined, evidence, examined_detail, evidence_detail, tokens, outputs). `tokens` are the evidence tokens that the
 #'   output of the tool calls witnesses (every call except one that only reads the files of the skill), as patterns for the message
 #'   (pairs of msg pattern and label); `outputs` the text returned by every tool call

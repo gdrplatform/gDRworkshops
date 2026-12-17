@@ -20,9 +20,11 @@
 #                               The strict rules are described in the application note and are not part of this code: the outcome is data
 #                               that was recorded, and without this option the strict columns and tables are left out
 #          --adjudications FILE columns run, strict_grading, transcript_shows: one row for each run whose outcome differs between the two rules
-# --check  recomputes all of these from the runs and compares them with the files of the record (the text columns of table_s3.csv and the
-#          file strict_results.csv are recorded data: the run set of table_s3.csv is compared, the text is not). Exit status 1 when a file
-#          differs, with the names of the files; a difference of record.json in the digest of the grading code is only a warning.
+# --check  first checks the digests that the record holds against the files they describe (the SHA-256, the lines and the bytes of every transcript
+#          against capture.json, integrity.json and the copies in result.json; the digest of the text of every folder below skills/ against the digest
+#          that the runs of its set record, and the identifier of each set against those digests), then recomputes all of these from the runs and compares them with the files of the record (the text columns of table_s3.csv and the
+#          file strict_results.csv are recorded data: the run set of table_s3.csv is compared, the text is not). Exit status 1 when a digest does
+#          not match (the line names the run or the set) or a file differs (with the names of the files); a difference of record.json in the digest of the grading code is only a warning.
 #
 # Columns of index.csv: run, scenario, variant, replicate, skill (the skill that the scenario expects), skills_set (folder below skills/),
 # started_utc, outcome_final (the outcome class of the run record), outcome_strict, adjudicated (the two differ), skill_invoked (the skill was
@@ -48,7 +50,7 @@ SKILL_LABELS <- c(gdr_process_input_data = "Process input", gdr_generate_plots_a
 # files of the harness that decide a verdict: the graders, the helper that writes the run record, the driver of a run and the aggregation
 GRADING_CODE <- c("graders", "driver/lib/tools.R", "driver/run_one.sh", "driver/aggregate.R")
 RECORD_FORMAT <- 1L
-SANITISATION_VERSION <- 1L
+SANITISATION_VERSION <- 2L
 
 die <- function(status, ...) {
   message("export_record: ", ...)
@@ -224,6 +226,80 @@ grading_code_digest <- function() {
   .ev_sha256(tmp)
 }
 
+# The digests that a record holds, checked against the files that they describe. For each run: lines, bytes and SHA-256 of transcript.jsonl as
+# capture.json, integrity.json and the two copies in result.json state them. For each set of skills: the digest of the text of every skill folder
+# (the digest that the runs of the set record in result.json, environment.skills) and the identifier of the set (the first 12 characters of the
+# SHA-256 of the lines "<skill> <tab> <digest>" in byte order, as driver/lib/record_files.R makes it). Returns the problems, one line each.
+# tree_digest equals digest_tree() of driver/lib/tools.R (driver/lib/test_record_tables.R compares the two).
+tree_digest <- function(files) {
+  files <- files[order(tolower(files), files, method = "radix")]
+  tmp <- tempfile()
+  writeLines(unname(tools::md5sum(files)), tmp)
+  unname(tools::md5sum(tmp))
+}
+check_digests <- function(record, runs) {
+  prob <- character(0)
+  add <- function(who, ...) prob <<- c(prob, paste0(who, ": ", ...))
+  short <- function(x) substr(as.character(x), 1L, 12L)
+  for (r in runs) {
+    who <- paste("run", r$run)
+    tf <- file.path(r$dir, "transcript.jsonl")
+    if (!file.exists(tf) || is.na(file.size(tf))) { add(who, "transcript.jsonl is missing"); next }
+    raw <- readBin(tf, "raw", file.size(tf))
+    got <- list(lines = sum(raw == as.raw(0x0a)), bytes = length(raw), sha256 = .ev_sha256(tf))
+    same_stream <- function(rec, label) {
+      if (!is.list(rec) || is.null(rec$sha256) || !nzchar(as.character(rec$sha256))) return(invisible())
+      if (!identical(tolower(as.character(rec$sha256)), got$sha256)) {
+        add(who, "transcript.jsonl has the SHA-256 ", short(got$sha256), "... and ", label, " states ", short(rec$sha256), "...")
+      } else if (!is.null(rec$bytes) && !isTRUE(as.numeric(rec$bytes) == got$bytes)) {
+        add(who, "transcript.jsonl has ", got$bytes, " bytes and ", label, " states ", rec$bytes)
+      } else if (!is.null(rec$lines) && !isTRUE(as.numeric(rec$lines) == got$lines)) {
+        add(who, "transcript.jsonl has ", got$lines, " lines and ", label, " states ", rec$lines)
+      }
+    }
+    same_stream(r$capture$transcript, "capture.json")
+    same_stream(r$result$capture$transcript, "the copy of capture.json in result.json")
+    ip <- file.path(r$dir, "integrity.json")
+    integ <- if (file.exists(ip) && !is.na(file.size(ip)) && file.size(ip) > 0L) tryCatch(jsonlite::fromJSON(ip, simplifyVector = FALSE), error = function(e) NULL) else NULL
+    if (is.null(integ)) add(who, "integrity.json is missing or not valid JSON") else {
+      same_stream(list(sha256 = integ$sha256, lines = integ$n_lines), "integrity.json")
+      same_stream(list(sha256 = r$result$transcript_integrity$sha256, lines = r$result$transcript_integrity$n_lines), "the copy of integrity.json in result.json")
+    }
+  }
+  idx_file <- file.path(record, "skills", "INDEX.tsv")
+  if (!file.exists(idx_file)) return(prob)
+  sets <- utils::read.delim(idx_file, header = TRUE, colClasses = "character", quote = "")
+  by_run <- stats::setNames(runs, vapply(runs, function(r) r$run, ""))
+  lines_of <- function(r) {
+    sk <- val(r$result$environment$skills, list())
+    nm <- sort(names(sk), method = "radix")
+    stats::setNames(vapply(nm, function(k) paste0(k, "\t", chr(sk[[k]]$tree_md5)), ""), nm)
+  }
+  for (i in seq_len(nrow(sets))) {
+    set <- sets$set[i]
+    who <- paste("skill set", set)
+    members <- strsplit(sets$runs[i], ",", fixed = TRUE)[[1L]]
+    unknown <- setdiff(members, names(by_run))
+    if (length(unknown) > 0L) { add(who, "listed in skills/INDEX.tsv for the run(s) ", paste(unknown, collapse = ", "), ", which have no folder"); next }
+    ref <- lines_of(by_run[[members[1L]]])
+    for (m in members[-1L]) if (!identical(unname(lines_of(by_run[[m]])), unname(ref))) add(who, "run ", m, " records other digests of the skills than run ", members[1L])
+    if (identical(set, "none")) next
+    set_dir <- file.path(record, "skills", set)
+    folders <- sort(list.dirs(set_dir, recursive = FALSE, full.names = FALSE), method = "radix")
+    if (!identical(folders, names(ref))) add(who, "the folders of skills/", set, " (", paste(folders, collapse = ", "), ") are not the skills that the runs record (", paste(names(ref), collapse = ", "), ")")
+    for (k in intersect(folders, names(ref))) {
+      want <- sub("^[^\t]*\t", "", ref[[k]])
+      have <- tree_digest(list.files(file.path(set_dir, k), recursive = TRUE, full.names = TRUE))
+      if (!identical(have, want)) add(who, "the text of the skill ", k, " has the digest ", short(have), "... and the runs record ", short(want), "...")
+    }
+    tmp <- tempfile()
+    writeLines(unname(ref), tmp)
+    id <- substr(.ev_sha256(tmp), 1L, 12L)
+    if (!identical(id, set)) add(who, "the identifier of the set is ", id, " by the digests that the runs record")
+  }
+  prob
+}
+
 record_json <- function(runs, idx) {
   envs <- lapply(runs, function(r) {
     e <- r$result$environment
@@ -308,6 +384,8 @@ main <- function() {
     return(invisible())
   }
   # check: the recorded files against the tables the runs give; the strict data and the text of table_s3.csv are recorded data
+  digest_problems <- check_digests(o$record, runs)
+  for (z in digest_problems) message("record_tables: ", z)
   sfile <- file.path(o$record, "strict_results.csv")
   strict <- if (file.exists(sfile)) read_strict(sfile, runs) else NULL
   afile <- file.path(o$record, "table_s3.csv")
@@ -330,11 +408,9 @@ main <- function() {
       differ <- c(differ, f)
     }
   }
-  if (length(differ) > 0L) {
-    message("record_tables: differs from the runs: ", paste(differ, collapse = ", "))
-    quit(status = 1L)
-  }
-  cat(sprintf("record_tables: %d runs; index.csv, checks.csv, table1.csv, table_s2.csv%s and record.json equal the tables of the runs\n", length(runs),
+  if (length(differ) > 0L) message("record_tables: differs from the runs: ", paste(differ, collapse = ", "))
+  if (length(differ) > 0L || length(digest_problems) > 0L) quit(status = 1L)
+  cat(sprintf("record_tables: %d runs; the digests of the streams and of the skills match their files; index.csv, checks.csv, table1.csv, table_s2.csv%s and record.json equal the tables of the runs\n", length(runs),
               if (is.null(adj)) "" else ", table_s3.csv"))
 }
 

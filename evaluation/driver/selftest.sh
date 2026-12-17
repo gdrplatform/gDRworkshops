@@ -15,7 +15,8 @@
 #   common       graders/lib/test_common.R (the helpers of the graders, on toy transcripts), driver/lib/test_tools.R,
 #                graders/lib/test_mae_helpers.R, graders/lib/test_pg_grade_lib.R, graders/lib/test_pg_code_flow.R,
 #                driver/test_export_record.sh (the substitution and the scan of a record), driver/lib/test_record_tables.R (the export of
-#                a record and its tables) and driver/lib/test_seccomp.py (the seccomp filter in a child process; it reports SKIP and
+#                a record, its tables and its digests), driver/test_sandbox.sh (the refusal of a path with a blank and the credential folders of
+#                the barrier) and driver/lib/test_seccomp.py (the seccomp filter in a child process; it reports SKIP and
 #                passes on a platform other than Linux x86_64)
 #   prompts      scenario folders are complete; no prompt names a skill or contains the word "skill"
 #   toy-oracle   the driver with the stub agent on a toy scenario: stage, run, grade, record, skip, repeat, variants; a grader that ends with an
@@ -199,7 +200,7 @@ t_syntax() {
 
 # ---- common -------------------------------------------------------------------------------------------------
 t_common() {
-  local out out2 out3 out4 out5 out6 out7 out8
+  local out out2 out3 out4 out5 out6 out7 out8 out9
   out="$("${EVAL_RSCRIPT:-Rscript}" "$EV_ROOT/graders/lib/test_common.R" 2>&1)"
   if [ $? -ne 0 ]; then problem "test_common.R: $(printf '%s\n' "$out" | grep -E '^FAIL|tests,' | head -n 5 | tr '\n' ';')"; fi
   out2="$("${EVAL_RSCRIPT:-Rscript}" "$DRIVER_DIR/lib/test_tools.R" 2>&1)"
@@ -214,6 +215,8 @@ t_common() {
   if [ $? -ne 0 ]; then problem "test_export_record.sh: $(printf '%s\n' "$out6" | grep -E '^FAIL|checks passed' | head -n 5 | tr '\n' ';')"; fi
   out8="$("${EVAL_RSCRIPT:-Rscript}" "$DRIVER_DIR/lib/test_record_tables.R" 2>&1)"
   if [ $? -ne 0 ]; then problem "test_record_tables.R: $(printf '%s\n' "$out8" | grep -E '^FAIL|tests,|rror' | head -n 5 | tr '\n' ';')"; fi
+  out9="$(bash "$DRIVER_DIR/test_sandbox.sh" 2>&1)"
+  if [ $? -ne 0 ]; then problem "test_sandbox.sh: $(printf '%s\n' "$out9" | grep -E '^FAIL|checks passed' | head -n 5 | tr '\n' ';')"; fi
   if command -v python3 >/dev/null 2>&1; then
     out7="$(python3 -I "$DRIVER_DIR/lib/test_seccomp.py" 2>&1)"
     if [ $? -ne 0 ]; then problem "test_seccomp.py: $(printf '%s\n' "$out7" | grep -E 'FAIL|Error' | head -n 5 | tr '\n' ';')"; fi
@@ -221,7 +224,7 @@ t_common() {
     problem "python3 was not found on the path (needed by test_seccomp.py)"
     out7="not run"
   fi
-  finish_control common "grader helpers: $(printf '%s\n' "$out" | tail -n 1); driver tools: $(printf '%s\n' "$out2" | tail -n 1); merge and fit helpers: $(printf '%s\n' "$out3" | tail -n 1); plot and message helpers: $(printf '%s\n' "$out4" | tail -n 1); code-flow helpers: $(printf '%s\n' "$out5" | tail -n 1); substitution and scan of a record: $(printf '%s\n' "$out6" | tail -n 1); export of a record: $(printf '%s\n' "$out8" | tail -n 1); seccomp filter: $(printf '%s\n' "$out7" | tail -n 1)"
+  finish_control common "grader helpers: $(printf '%s\n' "$out" | tail -n 1); driver tools: $(printf '%s\n' "$out2" | tail -n 1); merge and fit helpers: $(printf '%s\n' "$out3" | tail -n 1); plot and message helpers: $(printf '%s\n' "$out4" | tail -n 1); code-flow helpers: $(printf '%s\n' "$out5" | tail -n 1); substitution and scan of a record: $(printf '%s\n' "$out6" | tail -n 1); export of a record: $(printf '%s\n' "$out8" | tail -n 1); paths and credential folders of the barrier: $(printf '%s\n' "$out9" | tail -n 1); seccomp filter: $(printf '%s\n' "$out7" | tail -n 1)"
 }
 
 # ---- prompts and scenario folders ---------------------------------------------------------------------------
