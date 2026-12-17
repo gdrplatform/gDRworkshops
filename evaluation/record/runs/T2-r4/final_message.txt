@@ -1,0 +1,29 @@
+I ran the gDR Incucyte report on all six plates and it finished without errors. Each drug has its own comparison of DMSO against every tested concentration, and the report PDF has 8 pages, one per drug.
+
+Everything is in `out/gDR_timecourse_MCF10A/v1/`. I used the files as you described them: the manifest, the one template, and the six exports. The exports already had a `Barcode` row, and every plate has a 0 h reading and 19 time points (0 to 72 h in 4 h steps), so I didn't change any input.
+
+**Settings**
+- **Early window:** [0, 24) h, which holds the readings at 0, 4, 8, 12, 16 and 20 h.
+- **Late window:** [24, 72) h, which holds the readings at 24, 28, …, 68 h.
+- **Normalization:** each window is divided by the DMSO growth rate in the same window.
+- **GR values:** I used the "GR" option (`2^normalized rate − 1`). It is 1 at the DMSO rate, 0 when the cells stop growing, and negative when they die.
+- The treatment marker is drawn at 0 h, because the clock already starts at treatment.
+
+**The 72 h reading is not used.** Windows are half-open, so the 72 h reading falls outside both windows. The 24 h reading belongs to the late window only. If you want 72 h included, the late window would have to end later than 72, and the data stop there. I entered the bounds exactly as you gave them.
+
+**Deliverables**
+- Report: `3-analysis.html`. The QC page is `2-processing_and_QC.html`.
+- Growth-rate tables:
+  - `tables/grow_rates.csv` holds the raw rate, the DMSO reference rate, the normalized value and its SD, per window and treatment.
+  - `tables/grow_rates_wide.csv` is the wide version.
+  - DMSO early is 1.55 doublings per day and DMSO late is 0.62.
+- Plots: `plots/cell_count_curves_261215_MCF10A.pdf`.
+- Processed data object: `gDR_data/gDR_mae.qs2`.
+- The config I used is `out/gDR_timecourse_MCF10A/analysis_config.yml`. The scripts and logs are in `out/scripts/`.
+
+**Things to know**
+- Paclitaxel has a concentration labeled "0uM". It is probably a very low dose rounded to four decimals, so I kept it as a treatment. Check the template if you expected a true zero.
+- The drugs have between 8 and 9 tested concentrations each, so the number of curves per plot differs.
+- Several readouts are not in the MAE, because the report keeps growth rates only in the tables.
+
+If you run into problems with gDR, report them at https://github.com/gdrplatform/gDR/issues.

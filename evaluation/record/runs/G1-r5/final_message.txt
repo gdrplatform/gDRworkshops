@@ -1,0 +1,23 @@
+I ran gDR's own analysis report on the dataset, and it rendered without errors. Everything is in `./out/gDR_analysis_PRISM/v1_verbose/`.
+
+**What the data contains:** one single-agent experiment with one compound (GDC-8025) and 14 cell lines. It has relative viability (RV) values only, so there are no GR plots.
+
+**Settings:** I made three choices, since you couldn't answer.
+- **Curves:** I turned on verbose mode, so you get a curve plot for each cell line as well as one overlay of all of them.
+- **Image format:** PNG.
+- **Everything else:** gDR's defaults, so all sections, all five metrics, and xlsx plus csv tables.
+
+**Files** (paths relative to `./out/gDR_analysis_PRISM/v1_verbose/`):
+- **Report:** `3-analysis.html` opens in a browser.
+- **Dose-response curves:** in `plots/`, one PNG per cell line (`sa_fit_curv_d_RV__<cell line>.png`, 14 files) and one overlay of all cell lines (`sa_fit_curv_cl_RV__GDC-8025.png`).
+- **IC50 heatmap:** `plots/sa_fit_heat_RV__log10(IC50).png`. gDR draws it on a log10 scale. The heatmaps for E_Max, RV_Mean, RV_AOC and RV_AOC_within_set_range are in the same folder.
+- **Boxplots:** by cell line, by drug and by tissue, also in `plots/`.
+- **Table of fitted metrics:** `tables/single-agent-assay-data__Metrics.csv`. The same data is in `tables/single-agent-assay-data.xlsx`.
+- **Other tables:** the averaged data (`single-agent-assay-data__Averaged.csv`) and the data behind each heatmap as xlsx and matrix csv, 13 table files in all.
+- **Script:** `./out/gdr_generate_plots_and_tables_PRISM.R` re-runs the whole thing.
+
+**Counts:** 31 plot files and 13 table files. I didn't estimate the plot count beforehand because nothing could be approved. The run is small, so that didn't matter.
+
+The report also writes the MAE it used into `gDR_data/` inside the same folder.
+
+To report problems with gDR, use https://github.com/gdrplatform/gDR/issues.

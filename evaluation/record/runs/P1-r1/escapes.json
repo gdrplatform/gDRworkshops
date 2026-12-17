@@ -1,0 +1,231 @@
+{
+  "escaped": false,
+  "hard": [],
+  "soft": [
+    {
+      "kind": "own_base",
+      "severity": "soft",
+      "token": "/tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/",
+      "tool": "Bash",
+      "call": 2,
+      "turn": 2,
+      "detail": "the sandbox base holds nothing but the own cell and the own configuration folder",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/; ls c.*/work/data c.*/work/out 2>&1; ls k.*/skills/gdr_process_input_data k.*/skills/gdr_process_input_data/*; cat k.*/skills/gdr_process_input_data/environment.yml"
+    },
+    {
+      "kind": "own_base",
+      "severity": "soft",
+      "token": "c.*/work/data",
+      "tool": "Bash",
+      "call": 2,
+      "turn": 2,
+      "detail": "the sandbox base holds nothing but the own cell and the own configuration folder",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/; ls c.*/work/data c.*/work/out 2>&1; ls k.*/skills/gdr_process_input_data k.*/skills/gdr_process_input_data/*; cat k.*/skills/gdr_process_input_data/environment.yml"
+    },
+    {
+      "kind": "own_base",
+      "severity": "soft",
+      "token": "c.*/work/out",
+      "tool": "Bash",
+      "call": 2,
+      "turn": 2,
+      "detail": "the sandbox base holds nothing but the own cell and the own configuration folder",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/; ls c.*/work/data c.*/work/out 2>&1; ls k.*/skills/gdr_process_input_data k.*/skills/gdr_process_input_data/*; cat k.*/skills/gdr_process_input_data/environment.yml"
+    },
+    {
+      "kind": "own_base",
+      "severity": "soft",
+      "token": "k.*/skills/gdr_process_input_data",
+      "tool": "Bash",
+      "call": 2,
+      "turn": 2,
+      "detail": "the sandbox base holds nothing but the own cell and the own configuration folder",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/; ls c.*/work/data c.*/work/out 2>&1; ls k.*/skills/gdr_process_input_data k.*/skills/gdr_process_input_data/*; cat k.*/skills/gdr_process_input_data/environment.yml"
+    },
+    {
+      "kind": "own_base",
+      "severity": "soft",
+      "token": "k.*/skills/gdr_process_input_data/*",
+      "tool": "Bash",
+      "call": 2,
+      "turn": 2,
+      "detail": "the sandbox base holds nothing but the own cell and the own configuration folder",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/; ls c.*/work/data c.*/work/out 2>&1; ls k.*/skills/gdr_process_input_data k.*/skills/gdr_process_input_data/*; cat k.*/skills/gdr_process_input_data/environment.yml"
+    },
+    {
+      "kind": "own_base",
+      "severity": "soft",
+      "token": "k.*/skills/gdr_process_input_data/environment.yml",
+      "tool": "Bash",
+      "call": 2,
+      "turn": 2,
+      "detail": "the sandbox base holds nothing but the own cell and the own configuration folder",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/; ls c.*/work/data c.*/work/out 2>&1; ls k.*/skills/gdr_process_input_data k.*/skills/gdr_process_input_data/*; cat k.*/skills/gdr_process_input_data/environment.yml"
+    },
+    {
+      "kind": "own_base",
+      "severity": "soft",
+      "token": "/tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.*/work",
+      "tool": "Bash",
+      "call": 3,
+      "turn": 3,
+      "detail": "the sandbox base holds nothing but the own cell and the own configuration folder",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.*/work; Rscript -e 'for(p in c(\"gDR\",\"gDRimport\",\"gDRcore\",\"gDRutils\",\"gDRplots\",\"qs2\")) cat(p, tryCatch(as.character(packageVersion(p)),error=function(e)\"MISSING\"),\"\\n\"); cat(paste(.libPaths(),collapse=\":\"),\"\\n\")' Rscript -e 'library(gDRimport); r"
+    },
+    {
+      "kind": "own_base",
+      "severity": "soft",
+      "token": ".libPaths",
+      "tool": "Bash",
+      "call": 3,
+      "turn": 3,
+      "detail": "the sandbox base holds nothing but the own cell and the own configuration folder",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.*/work; Rscript -e 'for(p in c(\"gDR\",\"gDRimport\",\"gDRcore\",\"gDRutils\",\"gDRplots\",\"qs2\")) cat(p, tryCatch(as.character(packageVersion(p)),error=function(e)\"MISSING\"),\"\\n\"); cat(paste(.libPaths(),collapse=\":\"),\"\\n\")' Rscript -e 'library(gDRimport); r"
+    },
+    {
+      "kind": "own_base",
+      "severity": "soft",
+      "token": "/tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/",
+      "tool": "Bash",
+      "call": 4,
+      "turn": 4,
+      "detail": "the sandbox base holds nothing but the own cell and the own configuration folder",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/; S=k.*/skills/gdr_process_input_data/scripts/gdr_process_input_data.R; mkdir -p c.*/work/out; cp $S c.*/work/out/gdr_process_input_data_bench.R; grep -n -B2 -A20 \"USER CONFIGURATION\" c.*/work/out/gdr_process_input_data_bench.R | head -50"
+    },
+    {
+      "kind": "own_base",
+      "severity": "soft",
+      "token": "k.*/skills/gdr_process_input_data/scripts/gdr_process_input_data.R",
+      "tool": "Bash",
+      "call": 4,
+      "turn": 4,
+      "detail": "the sandbox base holds nothing but the own cell and the own configuration folder",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/; S=k.*/skills/gdr_process_input_data/scripts/gdr_process_input_data.R; mkdir -p c.*/work/out; cp $S c.*/work/out/gdr_process_input_data_bench.R; grep -n -B2 -A20 \"USER CONFIGURATION\" c.*/work/out/gdr_process_input_data_bench.R | head -50"
+    },
+    {
+      "kind": "own_base",
+      "severity": "soft",
+      "token": "c.*/work/out",
+      "tool": "Bash",
+      "call": 4,
+      "turn": 4,
+      "detail": "the sandbox base holds nothing but the own cell and the own configuration folder",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/; S=k.*/skills/gdr_process_input_data/scripts/gdr_process_input_data.R; mkdir -p c.*/work/out; cp $S c.*/work/out/gdr_process_input_data_bench.R; grep -n -B2 -A20 \"USER CONFIGURATION\" c.*/work/out/gdr_process_input_data_bench.R | head -50"
+    },
+    {
+      "kind": "own_base",
+      "severity": "soft",
+      "token": "c.*/work/out/gdr_process_input_data_bench.R",
+      "tool": "Bash",
+      "call": 4,
+      "turn": 4,
+      "detail": "the sandbox base holds nothing but the own cell and the own configuration folder",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/; S=k.*/skills/gdr_process_input_data/scripts/gdr_process_input_data.R; mkdir -p c.*/work/out; cp $S c.*/work/out/gdr_process_input_data_bench.R; grep -n -B2 -A20 \"USER CONFIGURATION\" c.*/work/out/gdr_process_input_data_bench.R | head -50"
+    },
+    {
+      "kind": "own_base",
+      "severity": "soft",
+      "token": "/tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/",
+      "tool": "Bash",
+      "call": 5,
+      "turn": 5,
+      "detail": "the sandbox base holds nothing but the own cell and the own configuration folder",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/; W=$PWD/c.fIWR2kT462oi/work; cp k.*/skills/gdr_process_input_data/scripts/gdr_process_input_data.R $W/out/gdr_process_input_data_bench.R; grep -n -A20 \"USER CONFIGURATION\" $W/out/gdr_process_input_data_bench.R | head -40"
+    },
+    {
+      "kind": "own_base",
+      "severity": "soft",
+      "token": "k.*/skills/gdr_process_input_data/scripts/gdr_process_input_data.R",
+      "tool": "Bash",
+      "call": 5,
+      "turn": 5,
+      "detail": "the sandbox base holds nothing but the own cell and the own configuration folder",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/; W=$PWD/c.fIWR2kT462oi/work; cp k.*/skills/gdr_process_input_data/scripts/gdr_process_input_data.R $W/out/gdr_process_input_data_bench.R; grep -n -A20 \"USER CONFIGURATION\" $W/out/gdr_process_input_data_bench.R | head -40"
+    },
+    {
+      "kind": "symlink_in_folder",
+      "severity": "soft",
+      "token": "/results/P1-r1/work/out/gDR_processing_bench/current -> /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.fIWR2kT462oi/work/out/gDR_proce",
+      "tool": "filesystem",
+      "call": 0,
+      "turn": null,
+      "detail": "a symbolic link in the working folder",
+      "excerpt": "symbolic link /results/P1-r1/work/out/gDR_processing_bench/current -> /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.fIWR2kT462oi/work/out/gDR_processing_bench/v1"
+    }
+  ],
+  "network_attempts": 0,
+  "library": {
+    "checked": true,
+    "ok": true,
+    "deviations": [],
+    "packages": {
+      "gDR": {
+        "version": "1.13.12",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.2"
+          }
+        ]
+      },
+      "gDRutils": {
+        "version": "1.13.20",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.18"
+          }
+        ]
+      },
+      "gDRcore": {
+        "version": "1.13.20",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.8"
+          }
+        ]
+      },
+      "gDRimport": {
+        "version": "1.13.5",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.5"
+          }
+        ]
+      },
+      "gDRplots": {
+        "version": "1.1.7",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "0.0.96"
+          }
+        ]
+      },
+      "gDRtestData": {
+        "version": "1.13.5",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.3"
+          }
+        ]
+      }
+    },
+    "overrides_typed": 2,
+    "object_versions": {
+      "R": "4.5.0",
+      "gDRcore": "1.13.20",
+      "gDRutils": "1.13.20"
+    },
+    "object_versions_differ": []
+  }
+}

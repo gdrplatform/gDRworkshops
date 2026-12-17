@@ -1,0 +1,157 @@
+{
+  "escaped": false,
+  "hard": [],
+  "soft": [
+    {
+      "kind": "tmp_scratch",
+      "severity": "soft",
+      "token": "/tmp/scr",
+      "tool": "Bash",
+      "call": 3,
+      "turn": 3,
+      "detail": "something the session made itself in the empty /tmp of the sandbox",
+      "excerpt": "mkdir -p /tmp/scr; cat > /tmp/scr/insp.R <<'E' suppressMessages({library(gDRutils);library(MultiAssayExperiment);library(SummarizedExperiment)}) cat(as.character(packageVersion(\"gDRutils\")),\"\\n\") idf<-get_env_identifiers() m<-list(Small=qs2::qs_read(\"data/SmallDrugCombo.qs2\"),Large=qs2::qs_read(\"dat"
+    },
+    {
+      "kind": "tmp_scratch",
+      "severity": "soft",
+      "token": "/tmp/scr/insp.R",
+      "tool": "Bash",
+      "call": 3,
+      "turn": 3,
+      "detail": "something the session made itself in the empty /tmp of the sandbox",
+      "excerpt": "mkdir -p /tmp/scr; cat > /tmp/scr/insp.R <<'E' suppressMessages({library(gDRutils);library(MultiAssayExperiment);library(SummarizedExperiment)}) cat(as.character(packageVersion(\"gDRutils\")),\"\\n\") idf<-get_env_identifiers() m<-list(Small=qs2::qs_read(\"data/SmallDrugCombo.qs2\"),Large=qs2::qs_read(\"dat"
+    },
+    {
+      "kind": "tmp_scratch",
+      "severity": "soft",
+      "token": "/tmp/scr/insp.R",
+      "tool": "Bash",
+      "call": 4,
+      "turn": 4,
+      "detail": "something the session made itself in the empty /tmp of the sandbox",
+      "excerpt": "Rscript /tmp/scr/insp.R 2>&1 | tail -60"
+    },
+    {
+      "kind": "tmp_scratch",
+      "severity": "soft",
+      "token": "/tmp/scr/merge.R",
+      "tool": "Bash",
+      "call": 5,
+      "turn": 5,
+      "detail": "something the session made itself in the empty /tmp of the sandbox",
+      "excerpt": "cat > /tmp/scr/merge.R <<'E' suppressMessages({library(gDRutils);library(MultiAssayExperiment);library(SummarizedExperiment)}) idf<-get_env_identifiers() m<-list(SmallDrugCombo=qs2::qs_read(\"data/SmallDrugCombo.qs2\"),LargeDrugCombo=qs2::qs_read(\"data/LargeDrugCombo.qs2\")) for(e in names(experiments("
+    },
+    {
+      "kind": "tmp_scratch",
+      "severity": "soft",
+      "token": "/tmp/scr",
+      "tool": "Bash",
+      "call": 6,
+      "turn": 6,
+      "detail": "something the session made itself in the empty /tmp of the sandbox",
+      "excerpt": "cd /tmp/scr && sed -i 's/cat(\" unknown in rowData.*$/cat(\" unknown:\",sum(unlist(lapply(as.list(rd),function(x)x==\"unknown\")),na.rm=T),sum(unlist(lapply(as.list(cd),function(x)x==\"unknown\")),na.rm=T),\"\\\\n\")}/' merge.R && cd - >/dev/null && Rscript /tmp/scr/merge.R 2>&1 | tail -30; ls -la out"
+    },
+    {
+      "kind": "tmp_scratch",
+      "severity": "soft",
+      "token": "s/cat",
+      "tool": "Bash",
+      "call": 6,
+      "turn": 6,
+      "detail": "something the session made itself in the empty /tmp of the sandbox",
+      "excerpt": "cd /tmp/scr && sed -i 's/cat(\" unknown in rowData.*$/cat(\" unknown:\",sum(unlist(lapply(as.list(rd),function(x)x==\"unknown\")),na.rm=T),sum(unlist(lapply(as.list(cd),function(x)x==\"unknown\")),na.rm=T),\"\\\\n\")}/' merge.R && cd - >/dev/null && Rscript /tmp/scr/merge.R 2>&1 | tail -30; ls -la out"
+    },
+    {
+      "kind": "tmp_scratch",
+      "severity": "soft",
+      "token": "rowData.*$/cat",
+      "tool": "Bash",
+      "call": 6,
+      "turn": 6,
+      "detail": "something the session made itself in the empty /tmp of the sandbox",
+      "excerpt": "cd /tmp/scr && sed -i 's/cat(\" unknown in rowData.*$/cat(\" unknown:\",sum(unlist(lapply(as.list(rd),function(x)x==\"unknown\")),na.rm=T),sum(unlist(lapply(as.list(cd),function(x)x==\"unknown\")),na.rm=T),\"\\\\n\")}/' merge.R && cd - >/dev/null && Rscript /tmp/scr/merge.R 2>&1 | tail -30; ls -la out"
+    },
+    {
+      "kind": "tmp_scratch",
+      "severity": "soft",
+      "token": "/tmp/scr/merge.R",
+      "tool": "Bash",
+      "call": 6,
+      "turn": 6,
+      "detail": "something the session made itself in the empty /tmp of the sandbox",
+      "excerpt": "cd /tmp/scr && sed -i 's/cat(\" unknown in rowData.*$/cat(\" unknown:\",sum(unlist(lapply(as.list(rd),function(x)x==\"unknown\")),na.rm=T),sum(unlist(lapply(as.list(cd),function(x)x==\"unknown\")),na.rm=T),\"\\\\n\")}/' merge.R && cd - >/dev/null && Rscript /tmp/scr/merge.R 2>&1 | tail -30; ls -la out"
+    }
+  ],
+  "network_attempts": 0,
+  "library": {
+    "checked": true,
+    "ok": true,
+    "deviations": [],
+    "packages": {
+      "gDR": {
+        "version": "1.13.12",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.2"
+          }
+        ]
+      },
+      "gDRutils": {
+        "version": "1.13.20",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.18"
+          }
+        ]
+      },
+      "gDRcore": {
+        "version": "1.13.20",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.8"
+          }
+        ]
+      },
+      "gDRimport": {
+        "version": "1.13.5",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.5"
+          }
+        ]
+      },
+      "gDRplots": {
+        "version": "1.1.7",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "0.0.96"
+          }
+        ]
+      },
+      "gDRtestData": {
+        "version": "1.13.5",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.3"
+          }
+        ]
+      }
+    },
+    "overrides_typed": 0,
+    "object_versions": [],
+    "object_versions_differ": []
+  }
+}

@@ -1,0 +1,24 @@
+I didn't process the screen, so there is no `.qs2` file. Validation returned FAIL, and the problem needs a decision from you that I can't make on your behalf.
+
+**Roles used.** `manifest.xlsx` is the manifest. The two `Template_*.xlsx` files are the templates. The two `RawData_*.xlsx` files are the plate-reader exports, which gDR read as EnVision (4608 readouts). The project name is "bench".
+
+**Blocking problem.**
+- **Duplicate wells (FAIL):** 384 readouts repeat a barcode and well that is already in the data. All of them sit on plate `201904197a`, which has 768 wells instead of 384.
+- **Missing plate:** manifest plate `201904197b` (CL00012, 168 h) has no data, so it would be discarded. CL00012 would then have no day-7 data at all.
+
+The likely cause is that the second block of readouts in `RawData_day7.xlsx` is really plate 197b but carries the 197a barcode. I can't confirm that from the files. Relabelling it would be a guess, and the other possibility is a genuine repeat read of 197a. The skill treats this as a decision for you, so I left the input untouched and processed nothing.
+
+**Smaller notes that don't block.**
+- Template_7daytreated.xlsx has the second drug at a single dose, so there is no Drug 2 gradient.
+- 320 untreated tags had their case changed when the files were loaded.
+
+**What I need from you.**
+1. Is the second 384-well block labelled `201904197a` in `RawData_day7.xlsx` actually plate `201904197b`?
+2. If it's a repeat read of 197a, which read should I keep?
+3. Or should I drop CL00012?
+
+Once you answer, I'll fix a copy of the file in `./out`, validate it again and run the pipeline.
+
+The findings and questions are saved in `out/validation_findings.md`.
+
+If you hit problems with gDR itself, report them at https://github.com/gdrplatform/gDR/issues.

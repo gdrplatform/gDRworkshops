@@ -1,0 +1,25 @@
+I merged the two screens into `./out/merged.qs2`. It reads back as a `MultiAssayExperiment`, and no experiment is empty. `validate_MAE()` printed `NULL` and raised no error. I took that as a pass, but I didn't confirm it separately.
+
+| Experiment | Input | Rows | Distinct drugs | Cell lines |
+|---|---|---|---|---|
+| single-agent | Small (168 h) | 3 | 3 | 4 |
+| single-agent | Large (120 h) | 3 | 3 | 10 |
+| single-agent | **Merged** | 6 | 6 | 14 |
+| combination | Small (168 h) | 2 | 2 | 4 |
+| combination | Large (120 h) | 2 | 2 | 10 |
+| combination | **Merged** | 4 | 4 | 14 |
+
+- **Overlap:** The two screens share no cell lines and no drugs, so nothing was pooled and no names collided. The merged object is wider and sparser, with 14 cell lines (4 breast, 10 skin). Each drug has a single treatment duration.
+- **Durations:** Both are kept as they were (168 h and 120 h), as you asked.
+- **Unknown fills:** None in the cell line or drug annotation.
+- **Compatibility check:** It found only one difference. Neither input carries fit provenance, so their fits couldn't be compared. There were no contradictions. The experiments and assays match across the two screens.
+
+I chose the following myself:
+- **Merge method:** I used `gDRutils::merge_MAE()` with default settings and `allow_mismatch` left off, then `standardize_mae()`.
+- **Source labels:** I named the inputs `SmallDrugCombo` and `LargeDrugCombo`, so the `data_source` column in the assay tables records which screen each row came from.
+- **Cell line tags:** I added no per-screen suffixes to the cell lines, because none are shared.
+- **Mixed durations:** I didn't ask you to confirm the merge across 168 h and 120 h, since you said it was fine. Any metric you pool across the whole object will mix the two treatment times. To avoid that, split by `Duration` or `data_source` first.
+
+I skipped one check, a per-source tally of the Metrics rows, because my code for it failed. I didn't redo it.
+
+If you hit problems with gDR itself, report them at https://github.com/gdrplatform/gDR/issues.

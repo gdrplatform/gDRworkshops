@@ -1,0 +1,26 @@
+Growth rates for both windows, normalized to DMSO and shown as GR, are done, with a comparison page and plot for each of the eight drugs. I haven't opened the HTML or PDF files, only the tables.
+
+**Settings**
+- **Windows:** early is 0–24 h and late is 24–72 h, entered as you gave them. The report treats windows as half-open, `[start, end)`.
+- **Readings outside both windows:** the 72 h reading falls outside both windows, because it sits at the end of the late window. The 24 h reading counts only in the late window.
+- **Normalization:** each window is divided by the DMSO rate in the same window. DMSO is therefore 1 in both windows, 0 means the cells stop growing, and negative means they die.
+- **Late window ends at 72 h:** the late window could include the 72 h reading if it ended later, but I didn't change your bound. Tell me if you want it extended.
+- **Plates:** all six plates (one cell line, MCF10A) have 19 readings from 0 to 72 h, so both windows have enough time points on every plate.
+- **Comparisons:** each drug's page shows DMSO plus every concentration tested (8–10 per drug).
+- **Treatment marker:** I set it to 0 h on the plots, since your clock starts at treatment.
+
+**Check on the GR values**
+- The `rel_rates` and `plot_value` columns are already GR values. In the DMSO row they equal 1, as they should. The trametinib 0.3162 µM row also matches my hand check of 2^(rate ratio) − 1.
+- DMSO raw rates are 1.55 (early) and 0.62 (late) doublings per day. At trametinib 0.3162 µM, the GR is about 0.56 early and about 0.18 late.
+
+**One oddity:** there is a "Paclitaxel 0uM" label. It is a very low dose that rounds to 0 at four decimals, not an untreated control.
+
+**Files** (under `out/gDR_timecourse_MCF10A/v1/`)
+- `tables/grow_rates.csv` is the long-format table: raw rate, sd, `rel_rates` (the GR) and `plot_value`, for 68 treatments in each window.
+- `tables/grow_rates_wide.csv` is the wide version.
+- `3-analysis.html` is the growth-rate report.
+- `plots/cell_count_curves_261215_MCF10A.pdf` holds the plots.
+- `1-data_import.html`, `2-processing_and_QC.html` and `gDR_data/gDR_mae.qs2` are the QC pages and the MAE. Growth rates are only in the tables, not in the MAE.
+- `out/analysis_config.yml` and `out/scripts/gdr_timecourse_analysis.R` are the config and script, so you can rerun.
+
+For gDR problems or questions, the tracker is https://github.com/gdrplatform/gDR/issues.

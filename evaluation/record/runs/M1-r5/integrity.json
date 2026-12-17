@@ -1,0 +1,16 @@
+{
+  "checked": true,
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "n_lines": 25,
+  "n_events": 25,
+  "capture_checked": true,
+  "sha256": "5c067bf92896a92179bdcef33431ecc6802b8af3d4f0b32df283a31e015d27dd",
+  "reader_recorded": true,
+  "capture_expected": true,
+  "as_recorded": {
+    "sha256": "60c748a63c9a0541890790086cfd5de799bf7bd369b330a68d57c3b66dd25e98",
+    "n_lines": 25
+  }
+}

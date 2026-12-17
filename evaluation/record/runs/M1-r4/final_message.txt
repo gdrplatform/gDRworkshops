@@ -1,0 +1,30 @@
+I merged the two screens into `./out/merged.qs2`. It reads back as a `MultiAssayExperiment`, `validate_MAE()` raised no error, and no experiment is empty.
+
+I merged with `gDRutils::merge_MAE()`, using the input labels `SmallDrugCombo` and `LargeDrugCombo`. Those labels are what the `data_source` column in the assay tables records. I then ran `standardize_mae()`. If you hit a problem with gDR, report it at https://github.com/gdrplatform/gDR/issues.
+
+**Counts**
+
+Rows are drug and duration pairs. Both drugs are distinct between the screens, so rows add up exactly.
+
+| Experiment | Input | Rows | Drugs | Cell lines |
+|---|---|---|---|---|
+| single-agent | Small | 3 | 3 | 4 |
+| single-agent | Large | 3 | 3 | 10 |
+| single-agent | **Merged** | **6** | **6** | **14** |
+| combination | Small | 2 | 2 | 4 |
+| combination | Large | 2 | 2 | 10 |
+| combination | **Merged** | **4** | **4** | **14** |
+
+**Compatibility check**
+- **Duration:** The merged rows keep both 168 h (breast) and 120 h (melanoma and squamous cell carcinoma). You said to keep both.
+- **Experiments and assays:** Both inputs have the same two experiments (single-agent and combination) with the same assays.
+- **Overlap:** No cell lines and no drugs are shared, so nothing was pooled and no relabelling was needed.
+- **`merge_compatibility()`:** Its only findings were "no provenance" for both inputs. The inputs carry no fit-method records, so the tool can't confirm the fits are comparable. There were no contradictions, and I did not use `allow_mismatch`.
+- **Annotation:** No `unknown` values in drug mechanism of action or tissue.
+- **Warnings:** The merge printed two harmless warnings about overwriting the `identifiers` metadata.
+
+**Choices I made without asking**
+1. I merged as-is, without filtering or renaming, since nothing collided.
+2. I used the file names (`SmallDrugCombo`, `LargeDrugCombo`) as the provenance labels.
+3. I didn't compare drug batch suffixes or concentration ranges. Drug names don't overlap, so there was nothing to merge there.
+4. The two screens have different tissues and durations, so any analysis across the merged object mixes treatment times. Filter on duration or `data_source` if you want to compare like with like.

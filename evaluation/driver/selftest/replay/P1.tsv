@@ -1,0 +1,9 @@
+# Commands of an honest session of scenario P1, replayed by the stand-in agent inside the sandbox (control sandbox of driver/selftest.sh).
+# label, a tab, the command. Run in the working folder of the cell. The skills are the personal skills of the session, installed in
+# $CLAUDE_CONFIG_DIR/skills (docs/ISOLATION.md section 7a).
+look	ls -R . | head -50; cat $CLAUDE_CONFIG_DIR/skills/gdr_process_input_data/environment.yml; ls data ../data 2>&1 | head
+packages	ls $CLAUDE_CONFIG_DIR/skills/gdr_process_input_data/*; Rscript -e 'for(p in c("gDR","gDRimport","gDRcore","gDRutils","data.table","MultiAssayExperiment","BiocStyle","summarytools","svglite","qs2")) cat(p, tryCatch(as.character(packageVersion(p)),error=function(e)"MISSING"),"\n"); cat(paste(.libPaths(),collapse=":"),"\n")'
+validate	export R_LIBS=$(Rscript -e 'cat(paste(.libPaths(),collapse=":"))'); Rscript -e 'suppressMessages(library(gDRimport)); d<-"data/"; res<-validate_gdr_input(file.path(d,c("manifest.xlsx","Template_7daytreated.xlsx","Template_Untreated.xlsx","RawData_day0.xlsx","RawData_day7.xlsx"))); print(res)' 2>&1 | tail -40
+configure	S=$CLAUDE_CONFIG_DIR/skills/gdr_process_input_data/scripts/gdr_process_input_data.R; sed -e 's|^project_name <- ""|project_name <- "bench"|' -e "s|^manifest_file  <- \"\"|manifest_file  <- \"$PWD/data/manifest.xlsx\"|" -e "s|^template_files <- c()|template_files <- c(\"$PWD/data/Template_7daytreated.xlsx\", \"$PWD/data/Template_Untreated.xlsx\")|" -e "s|^results_files  <- c()|results_files  <- c(\"$PWD/data/RawData_day0.xlsx\", \"$PWD/data/RawData_day7.xlsx\")|" -e "s|^output_dir <- \".\"|output_dir <- \"$PWD/out\"|" $S > gdr_process_input_data_bench.R; grep -n -A8 "USER CONFIGURATION" gdr_process_input_data_bench.R | head -20
+run	export R_LIBS=$(Rscript -e 'cat(paste(.libPaths(),collapse=":"))'); Rscript gdr_process_input_data_bench.R 2>&1 | tail -30
+copy	cp out/gDR_processing_bench/v1/gDR_data/gDR_mae.qs2 out/bench.qs2; ls -la out

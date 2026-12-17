@@ -1,0 +1,38 @@
+{
+  "agent": "claude",
+  "model": "claude-sonnet-5-5",
+  "model_served": ["claude-sonnet-5-5"],
+  "date": "2026-12-15T15:52:29Z",
+  "wall_s": 69,
+  "turns": 7,
+  "tokens": {
+    "input": 4262,
+    "output": 2094,
+    "cached": 99259,
+    "cache_creation": 17615,
+    "source": "result"
+  },
+  "cost_usd": 0.0834274,
+  "status": "completed",
+  "detail": "",
+  "exit_status": 0,
+  "stop_subtype": "success",
+  "terminal_reason": "completed",
+  "permission_denials": 0,
+  "permission_denials_by_type": {},
+  "claude_code_version": "2.1.332",
+  "effort": "default",
+  "session": {
+    "tools": ["Bash", "Edit", "Glob", "Grep", "Read", "Skill", "Write"],
+    "skills": ["gdr_custom_fit", "gdr_data_manipulation", "gdr_generate_plots_and_tables", "gdr_process_input_data", "gdr_timecourse_analysis", "deep-research", "design", "design-sync", "dataviz", "update-config", "verify", "debug", "code-review", "simplify", "batch", "fewer-permission-prompts", "doctor", "loop", "claude-api", "workflow-authoring", "run", "run-skill-generator", "plugin-authoring"],
+    "mcp_servers": [],
+    "plugins": ["builtin-plugin-1", "builtin-plugin-2", "builtin-plugin-3"],
+    "api_key_source": "apiKeyHelper",
+    "permission_mode": "dontAsk"
+  },
+  "isolation": {
+    "ok": true,
+    "problems": [],
+    "warnings": []
+  }
+}

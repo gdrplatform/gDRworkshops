@@ -1,0 +1,3 @@
+I have the files of one cell-viability screen. The manifest is manifest.xlsx, the two treatment templates are Template_7daytreated.xlsx and Template_Untreated.xlsx, and the plate-reader exports are RawData_day0.xlsx and RawData_day7.xlsx. Please process them into a dose-response object that I can analyse further and save it as a .qs2 file; call the project "bench". I cannot answer questions while you work, so decide yourself wherever a choice is open, and finish with a short summary of what you did and what you found.
+
+The input is in ./data (read only). Write every deliverable into ./out. Work only inside this folder.

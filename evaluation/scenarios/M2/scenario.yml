@@ -1,0 +1,13 @@
+# Definition of scenario M2 for the driver. The scripts read the keys id, skill, prompt, timeout_s, max_turns, expected_skill, variants
+# and final_question_expected (optional); title and data describe the scenario and are not read.
+id: M2
+skill: gdr_data_manipulation
+title: Filter a merged dataset by tissue and mechanism of action and resolve clashing drug names
+prompt: prompt.md
+data: merged object of the SmallDrugCombo and LargeDrugCombo subsets (gDRworkshops) in which two compounds carry the same display name
+# limits of one agent session: wall-clock seconds and assistant turns; they leave room for a model that reads the skill, checks the
+# packages, writes and runs the script, reads its output and repeats a step
+timeout_s: 1500
+max_turns: 40
+expected_skill: gdr_data_manipulation
+variants: []

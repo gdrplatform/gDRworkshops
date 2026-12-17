@@ -1,0 +1,17 @@
+I added the viability AUC as a new assay, `AUC_viability`, in the `single-agent` experiment. The result is saved as `./out/with_auc.qs2`, and `./out/notes.md` has the reproducibility note.
+
+- **Function:** `auc_viability.R` is used as written. I only attached the description that the provenance needs (`set_fit_fn_info`) in a separate wrapper, `out/scripts/auc_fit_wrapper.R`.
+- **Check first:** I ran gDR's own reference fit and compared it with the existing `Metrics`. The `xc50` values agreed to about 2e-10, so the way I applied the function reproduces the pipeline's numbers.
+- **Existing assays:** `Metrics` and the other assays are unchanged. The input file is untouched.
+- **Coverage:** 28 rows, which is 14 cell lines × 2 normalization types, and none are missing. The dataset holds one drug.
+  - **RV (relative viability):** 14 rows have values, from 8 concentrations each, ranging 0.60 to 1.02.
+  - **GR (growth rate):** 14 rows are all NA, with `n_conc` = 0. The averaged GR data has no `x` column, which the function reads. So only the RV rows are viability AUCs.
+- **Rerun from the saved file:** no, not by the standard route. The provenance stores your function as source code, so `check_reproducibility` returns NA. A refit works only if you pass `allow_source = TRUE`, which runs the stored code, so use it only on a file you trust. I didn't do that, so the stored fit hasn't been re-run. `notes.md` says this, and the scripts in `out/scripts/` repeat the run from the original data.
+
+**Choices I made myself**
+- Assay name `AUC_viability` and `fit_source` `auc_viability`. Neither collides with an existing name, and neither starts with `Metrics`.
+- I kept the GR rows, which are NA, rather than dropping them. That keeps the layout the same as `Metrics`, and I flagged it in the notes.
+- The wrapper and the run script are in `./out/scripts/` so everything stays inside `./out`.
+- Your function takes no solver, so no solver choice applied.
+
+If you have questions or problems with gDR, the issue tracker is https://github.com/gdrplatform/gDR/issues.

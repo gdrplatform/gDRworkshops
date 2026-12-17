@@ -1,0 +1,22 @@
+{
+  "mode": "socket pairs",
+  "stdin": "/dev/null",
+  "readers": "outside the sandbox",
+  "transcript": {
+    "file": "transcript.jsonl",
+    "lines": 25,
+    "bytes": 62806,
+    "sha256": "5c067bf92896a92179bdcef33431ecc6802b8af3d4f0b32df283a31e015d27dd",
+    "as_recorded": {
+      "lines": 25,
+      "bytes": 63688,
+      "sha256": "60c748a63c9a0541890790086cfd5de799bf7bd369b330a68d57c3b66dd25e98"
+    }
+  },
+  "stderr": {
+    "file": "agent.stderr",
+    "lines": 0,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

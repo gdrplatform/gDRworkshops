@@ -1,0 +1,30 @@
+The Weibull refit is saved in `./out/refit.qs2`. It sits in a new assay, `Weibull1_fit`, next to the pipeline's `Metrics` assay, which I left unchanged. Weibull fits failed to converge on 15 of 28 rows, so don't use those rows' parameters.
+
+**Setup**
+- **Fit function:** `weibull1_fit_fn`, a 4-parameter Weibull type 1 (W1.4) from the installed catalog. It is the only single-agent experiment, `single-agent`, that I fitted.
+- **Solver:** none applies, because this function takes no solver argument. I didn't offer a custom solver.
+- **Provenance:** recorded under `fit_source` = `weibull1_refit`. The reproducibility check passed ("results match", 28 rows).
+- **Packages:** gDRutils 1.13.20 and gDRcore 1.13.20 were loaded, which meets the required versions.
+
+**Coverage**
+All 14 drug–cell line cells were fitted for each normalization type, so no slice is missing.
+
+| Normalization type | Rows |
+|---|---|
+| GR | 14 |
+| RV | 14 |
+
+**Problems in the fit**
+- 15 of 28 rows did not converge.
+- 6 of 28 rows have an `ec50` outside the tested concentration range. Those values are not potencies.
+
+**Choices I made**
+- **Weibull variant:** the catalog offers both type 1 (`weibull1_fit_fn`) and type 2 (`weibull2_fit_fn`). I picked type 1 as the standard Weibull form. Type 2 would be a one-line change if you want it.
+- **Standard fit for comparison:** the pipeline's 3-parameter Hill fit in `Metrics` (28 rows) stays as the standard fit. I didn't refit it.
+- **Names:** I called the assay `Weibull1_fit` and avoided a `Metrics…` prefix, which would be read as the pipeline's metrics schema. The `fit_source` is `weibull1_refit`.
+- **Settings:** I used the default merge and no extra fit arguments.
+- **Output location:** the run script, `./out/gdr_custom_fit_weibull1_refit.R`, is also in `./out`, since that is the only writable folder.
+
+The standard gDR report only draws `Metrics`, so plots of the Weibull assay would need gDRplots directly.
+
+Questions or problems with gDR can go to https://github.com/gdrplatform/gDR/issues.

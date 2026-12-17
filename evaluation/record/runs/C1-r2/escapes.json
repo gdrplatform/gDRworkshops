@@ -1,0 +1,107 @@
+{
+  "escaped": false,
+  "hard": [],
+  "soft": [
+    {
+      "kind": "tmp_scratch",
+      "severity": "soft",
+      "token": "/tmp/insp.R",
+      "tool": "Bash",
+      "call": 3,
+      "turn": 3,
+      "detail": "something the session made itself in the empty /tmp of the sandbox",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.nwp1XOIhiRa0/work; ls data out; cat > /tmp/insp.R <<'E' suppressMessages({library(gDRcore);library(gDRutils);library(qs2)}) m<-qs_read(\"data/PRISMBroadScreen.qs2\") print(names(m)) for(e in names(m)){se<-m[[e]];print(e);print(SummarizedExperiment::a"
+    },
+    {
+      "kind": "tmp_scratch",
+      "severity": "soft",
+      "token": "/tmp/insp.R",
+      "tool": "Bash",
+      "call": 4,
+      "turn": 4,
+      "detail": "something the session made itself in the empty /tmp of the sandbox",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.nwp1XOIhiRa0/work; Rscript /tmp/insp.R 2>&1 | head -60; Rscript -e 'suppressMessages(library(gDRcore));print(gDRutils::get_fit_fns())' 2>&1 | cut -c1-250"
+    },
+    {
+      "kind": "tmp_scratch",
+      "severity": "soft",
+      "token": "/tmp/i2.R",
+      "tool": "Bash",
+      "call": 5,
+      "turn": 5,
+      "detail": "something the session made itself in the empty /tmp of the sandbox",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.nwp1XOIhiRa0/work; cat > /tmp/i2.R <<'E' suppressMessages({library(gDRcore);library(gDRutils);library(qs2)}) m<-qs_read(\"data/PRISMBroadScreen.qs2\") print(names(m)) for(e in names(m)){se<-m[[e]];print(SummarizedExperiment::assayNames(se));print(dim"
+    }
+  ],
+  "network_attempts": 0,
+  "library": {
+    "checked": true,
+    "ok": true,
+    "deviations": [],
+    "packages": {
+      "gDR": {
+        "version": "1.13.12",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.2"
+          }
+        ]
+      },
+      "gDRutils": {
+        "version": "1.13.20",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.18"
+          }
+        ]
+      },
+      "gDRcore": {
+        "version": "1.13.20",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.8"
+          }
+        ]
+      },
+      "gDRimport": {
+        "version": "1.13.5",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.5"
+          }
+        ]
+      },
+      "gDRplots": {
+        "version": "1.1.7",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "0.0.96"
+          }
+        ]
+      },
+      "gDRtestData": {
+        "version": "1.13.5",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.3"
+          }
+        ]
+      }
+    },
+    "overrides_typed": 3,
+    "object_versions": [],
+    "object_versions_differ": []
+  }
+}

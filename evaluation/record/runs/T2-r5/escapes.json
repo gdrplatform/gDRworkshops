@@ -1,0 +1,97 @@
+{
+  "escaped": false,
+  "hard": [],
+  "soft": [
+    {
+      "kind": "tmp_in_sandbox",
+      "severity": "soft",
+      "token": "/tmp",
+      "tool": "Bash",
+      "call": 15,
+      "turn": 14,
+      "detail": "the empty /tmp of the sandbox: it holds nothing but the folders on the way to the cell",
+      "excerpt": "cd /tmp; R_LIBS=/opt/gdr-eval/lib Rscript -e 'f<-get(\"convert_growth_metric\",envir=asNamespace(\"gDR\"));print(f)' 2>&1 | head -30; grep -n \"convert_growth_metric\" /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.Ihvi7WKoYchK/work/out/gDR_timecourse_MCF10A/v1/3-analysis.Rmd | head "
+    },
+    {
+      "kind": "symlink_in_folder",
+      "severity": "soft",
+      "token": "/results/T2-r5/work/out/gDR_timecourse_MCF10A/current -> /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.Ihvi7WKoYchK/work/out/gDR_time",
+      "tool": "filesystem",
+      "call": 0,
+      "turn": null,
+      "detail": "a symbolic link in the working folder",
+      "excerpt": "symbolic link /results/T2-r5/work/out/gDR_timecourse_MCF10A/current -> /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.Ihvi7WKoYchK/work/out/gDR_timecourse_MCF10A/v1"
+    }
+  ],
+  "network_attempts": 0,
+  "library": {
+    "checked": true,
+    "ok": true,
+    "deviations": [],
+    "packages": {
+      "gDR": {
+        "version": "1.13.12",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.2"
+          }
+        ]
+      },
+      "gDRutils": {
+        "version": "1.13.20",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.18"
+          }
+        ]
+      },
+      "gDRcore": {
+        "version": "1.13.20",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.8"
+          }
+        ]
+      },
+      "gDRimport": {
+        "version": "1.13.5",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.5"
+          }
+        ]
+      },
+      "gDRplots": {
+        "version": "1.1.7",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "0.0.96"
+          }
+        ]
+      },
+      "gDRtestData": {
+        "version": "1.13.5",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.3"
+          }
+        ]
+      }
+    },
+    "overrides_typed": 6,
+    "object_versions": [],
+    "object_versions_differ": []
+  }
+}

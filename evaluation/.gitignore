@@ -1,0 +1,18 @@
+# Files that stay out of version control: the site file of one machine, the results and scratch folders of local runs, and byte code.
+
+# Site-specific launch details (how the agent is started on one user's machine or cluster); the file is not committed.
+driver/site.env
+
+# Results and scratch folders of local runs, at the top of this folder (record/runs/ holds the runs of the published record)
+/results/
+/runs/
+/_reference/
+/_attempts/
+/tmp/
+*.local
+
+.DS_Store
+
+# Byte code of the Python helpers
+__pycache__/
+*.pyc

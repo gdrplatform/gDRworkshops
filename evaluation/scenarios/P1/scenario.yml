@@ -1,0 +1,13 @@
+# Definition of scenario P1 for the driver. The scripts read the keys id, skill, prompt, timeout_s, max_turns, expected_skill, variants
+# and final_question_expected (optional); title and data describe the scenario and are not read.
+id: P1
+skill: gdr_process_input_data
+title: Process the raw plate files of a bench screen into a processed dose-response object
+prompt: prompt.md
+data: bench test data of the gDRimport package (get_test_data(): manifest, two treatment templates, two EnVision plate-reader files; 12 plates, 6 cell lines, day 0 and day 7)
+# limits of one agent session: wall-clock seconds and assistant turns; they leave room for a model that reads the skill, checks the
+# packages, writes and runs the script, reads its output and repeats a step
+timeout_s: 1800
+max_turns: 50
+expected_skill: gdr_process_input_data
+variants: []

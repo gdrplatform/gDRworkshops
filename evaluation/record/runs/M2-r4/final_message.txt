@@ -1,0 +1,21 @@
+I've saved the filtered dataset as `./out/filtered.qs2` and the note as `./out/notes.md`. The result passed `validate_MAE()`, and no experiment is empty.
+
+**What was removed** (rows are drug treatments, and each row is one treatment at one duration):
+
+| Experiment | Rows before → after | Cell lines before → after |
+|---|---|---|
+| single-agent | 6 → 1 | 14 → 10 |
+| combination | 4 → 2 | 14 → 10 |
+
+- **Cell lines:** I dropped the 4 breast lines (CAMA-1, EFM-19, MCF-7, T-47D). The 10 skin lines remain.
+- **Single-agent:** only Cobimetinib (G00105, MAP2K1|MAP2K2) is left.
+- **Combination:** the two Vemurafenib + Cobimetinib rows remain. I removed Everolimus + Giredestrant and Inavolisib + Giredestrant because neither includes a MEK inhibitor.
+
+**Names changed:** `Vemurafenib` stood for two compounds, so I renamed them. The compound G00103 (BRAF|RAF1|ARAF) is now `Vemurafenib (G00103)`. The compound G00104 (BRAF) is now `Vemurafenib (G00104)`. No cell line names collide, so none were changed.
+
+**Choices I made myself:**
+- **Combination treatments:** a treatment counts as including a MEK inhibitor if either drug in it acts on MAP2K1 and MAP2K2, so Cobimetinib as a partner counts.
+- **Single-agent experiment:** it keeps only the MEK inhibitor itself, since the other single-agent rows aren't MEK inhibitors.
+- **Renaming order:** I renamed the colliding drugs before filtering, so the new names are the same in both experiments.
+
+This is the first gDR skill run in this conversation, so for reference, problems with gDR or its skills go to https://github.com/gdrplatform/gDR/issues.

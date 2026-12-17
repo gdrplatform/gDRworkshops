@@ -18,6 +18,8 @@ An overview slide deck covering what gDR is and walking through all three exampl
 
 This repository contains reproducible analyses demonstrating the gDR workflow on real-world published datasets. Each example walks through the full pipeline: data import, processing & QC, and downstream analysis.
 
+The repository also holds the harness and the record of the evaluation of the five gDR agent skills (see [Agent evaluation](#agent-evaluation)).
+
 ## Getting started
 
 1. Clone this repository:
@@ -41,6 +43,12 @@ This repository contains reproducible analyses demonstrating the gDR workflow on
 | **PRISMBroadScreen** | [Hagenbeek et al., *Nat Commun* 2026](https://www.nature.com/articles/s41467-026-74722-5) | Single-agent broad screen |
 | **ChemicalGenomics** | [Hagenbeek et al., *Nat Cancer* 2023](https://www.nature.com/articles/s43018-023-00577-0) | Anchored combination (chemical genomics) |
 | **TimeCourse** | [Niepel et al., *Cell Syst* 2019](https://pubmed.ncbi.nlm.nih.gov/31302153/) | Time-course (live imaging) |
+
+## Agent evaluation
+
+The `evaluation/` folder holds a harness that measures how well a coding agent carries out typical dose-response analyses with the five agent skills of gDR. For each of ten scenarios the agent receives a plain-language request on public data, and graders judge the files that it produces.
+
+The folder contains the harness (driver scripts and a self-test), the ten scenarios with their reference solutions, the graders with the fixtures that test them, and the record of the 50 runs that the application note reports. It has requirements of its own (Linux with bubblewrap, a configured agent command and further R packages), which are listed in [`evaluation/README.md`](evaluation/README.md); the prerequisites below do not cover it. The evaluation is described in the application note "gDR: A Programmatic Ecosystem for Drug Dose-Response Analysis Tailored for Agentic Coding" (link to be added once the note is published; see [How to cite](#how-to-cite)).
 
 ## Prerequisites
 
@@ -102,6 +110,7 @@ examples/
     ├── SmallDrugCombo/
     ├── LargeDrugCombo/
     └── PRISMBroadScreen/
+evaluation/                            # harness, scenarios, graders and record of the evaluation of the gDR agent skills
 ```
 
 Each example directory contains its own `README.md` with a detailed description. The general structure is:
@@ -124,6 +133,11 @@ Each example directory contains its own `README.md` with a detailed description.
 - [gDRutils](https://github.com/gdrplatform/gDRutils) — utility functions
 - [gDRimport](https://github.com/gdrplatform/gDRimport) — data import
 - [gDRplots](https://github.com/gdrplatform/gDRplots) — static visualizations
+- [gDR agent skills](https://github.com/gdrplatform/gDR/tree/main/inst/skills) — coding-agent skills, evaluated in [`evaluation/`](evaluation/)
+
+## How to cite
+
+The evaluation in [`evaluation/`](evaluation/) is described in the application note "gDR: A Programmatic Ecosystem for Drug Dose-Response Analysis Tailored for Agentic Coding"; its citation and DOI are added here once the note is published.
 
 
 ## Contact

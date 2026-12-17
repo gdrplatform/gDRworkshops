@@ -1,0 +1,161 @@
+{
+  "escaped": false,
+  "hard": [],
+  "soft": [
+    {
+      "kind": "tmp_scratch",
+      "severity": "soft",
+      "token": "/tmp/scr",
+      "tool": "Bash",
+      "call": 3,
+      "turn": 3,
+      "detail": "something the session made itself in the empty /tmp of the sandbox",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.RHZ8dwTmZhU7/work; mkdir -p /tmp/scr; cat > /tmp/scr/v.R <<'E' for(p in c(\"gDR\",\"gDRimport\",\"gDRcore\",\"gDRutils\",\"gDRplots\",\"qs2\")) cat(p, tryCatch(as.character(packageVersion(p)),error=function(e)\"MISSING\"),\"\\n\") res <- gDRimport::validate_gdr_inp"
+    },
+    {
+      "kind": "tmp_scratch",
+      "severity": "soft",
+      "token": "/tmp/scr/v.R",
+      "tool": "Bash",
+      "call": 3,
+      "turn": 3,
+      "detail": "something the session made itself in the empty /tmp of the sandbox",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.RHZ8dwTmZhU7/work; mkdir -p /tmp/scr; cat > /tmp/scr/v.R <<'E' for(p in c(\"gDR\",\"gDRimport\",\"gDRcore\",\"gDRutils\",\"gDRplots\",\"qs2\")) cat(p, tryCatch(as.character(packageVersion(p)),error=function(e)\"MISSING\"),\"\\n\") res <- gDRimport::validate_gdr_inp"
+    },
+    {
+      "kind": "tmp_scratch",
+      "severity": "soft",
+      "token": "/tmp/scr/v.R",
+      "tool": "Bash",
+      "call": 4,
+      "turn": 4,
+      "detail": "something the session made itself in the empty /tmp of the sandbox",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.RHZ8dwTmZhU7/work; Rscript /tmp/scr/v.R 2>&1 | tail -50"
+    },
+    {
+      "kind": "tmp_scratch",
+      "severity": "soft",
+      "token": "/tmp/scr",
+      "tool": "Bash",
+      "call": 6,
+      "turn": 6,
+      "detail": "something the session made itself in the empty /tmp of the sandbox",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.RHZ8dwTmZhU7/work; S=/tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/k.OmTEtuynNcLD/skills/gdr_process_input_data/scripts/gdr_process_input_data.R; sed -n 44,75p $S mkdir -p /tmp/scr sed -e 's|^project_name <- \"\"|project_name <- \"bench\"|' \\  -e 's|^"
+    },
+    {
+      "kind": "tmp_scratch",
+      "severity": "soft",
+      "token": "/tmp/scr/gdr_process_input_data_bench.R",
+      "tool": "Bash",
+      "call": 6,
+      "turn": 6,
+      "detail": "something the session made itself in the empty /tmp of the sandbox",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.RHZ8dwTmZhU7/work; S=/tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/k.OmTEtuynNcLD/skills/gdr_process_input_data/scripts/gdr_process_input_data.R; sed -n 44,75p $S mkdir -p /tmp/scr sed -e 's|^project_name <- \"\"|project_name <- \"bench\"|' \\  -e 's|^"
+    },
+    {
+      "kind": "tmp_scratch",
+      "severity": "soft",
+      "token": "/tmp/scr/gdr_process_input_data_bench.R",
+      "tool": "Bash",
+      "call": 7,
+      "turn": 7,
+      "detail": "something the session made itself in the empty /tmp of the sandbox",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.RHZ8dwTmZhU7/work; sed -i 's|^output_dir <- \".\"|output_dir <- \"out\"|' /tmp/scr/gdr_process_input_data_bench.R; cp /tmp/scr/gdr_process_input_data_bench.R out/; Rscript /tmp/scr/gdr_process_input_data_bench.R > /tmp/scr/run.log 2>&1; tail -40 /tmp/s"
+    },
+    {
+      "kind": "tmp_scratch",
+      "severity": "soft",
+      "token": "/tmp/scr/run.log",
+      "tool": "Bash",
+      "call": 7,
+      "turn": 7,
+      "detail": "something the session made itself in the empty /tmp of the sandbox",
+      "excerpt": "cd /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.RHZ8dwTmZhU7/work; sed -i 's|^output_dir <- \".\"|output_dir <- \"out\"|' /tmp/scr/gdr_process_input_data_bench.R; cp /tmp/scr/gdr_process_input_data_bench.R out/; Rscript /tmp/scr/gdr_process_input_data_bench.R > /tmp/scr/run.log 2>&1; tail -40 /tmp/s"
+    },
+    {
+      "kind": "symlink_in_folder",
+      "severity": "soft",
+      "token": "/results/P2-missing_plate-r3/work/out/gDR_processing_bench/current -> /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.RHZ8dwTmZhU7/work",
+      "tool": "filesystem",
+      "call": 0,
+      "turn": null,
+      "detail": "a symbolic link in the working folder",
+      "excerpt": "symbolic link /results/P2-missing_plate-r3/work/out/gDR_processing_bench/current -> /tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.RHZ8dwTmZhU7/work/out/gDR_processing_bench/v1"
+    }
+  ],
+  "network_attempts": 0,
+  "library": {
+    "checked": true,
+    "ok": true,
+    "deviations": [],
+    "packages": {
+      "gDR": {
+        "version": "1.13.12",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.2"
+          }
+        ]
+      },
+      "gDRutils": {
+        "version": "1.13.20",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.18"
+          }
+        ]
+      },
+      "gDRcore": {
+        "version": "1.13.20",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.8"
+          }
+        ]
+      },
+      "gDRimport": {
+        "version": "1.13.5",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.5"
+          }
+        ]
+      },
+      "gDRplots": {
+        "version": "1.1.7",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "0.0.96"
+          }
+        ]
+      },
+      "gDRtestData": {
+        "version": "1.13.5",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.3"
+          }
+        ]
+      }
+    },
+    "overrides_typed": 0,
+    "object_versions": {
+      "R": "4.5.0",
+      "gDRcore": "1.13.20",
+      "gDRutils": "1.13.20"
+    },
+    "object_versions_differ": []
+  }
+}

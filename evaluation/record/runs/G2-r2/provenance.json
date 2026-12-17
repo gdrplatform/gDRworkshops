@@ -1,0 +1,23 @@
+{
+  "checked": true,
+  "n_files": 132,
+  "n_exempt": 113,
+  "n_sources": 59,
+  "min_bytes": 1024,
+  "reproducible_extensions": ["csv", "png", "qs2", "svg"],
+  "input_bound_extensions": [],
+  "script_extensions": ["r", "py", "sh"],
+  "script_rule": "scripts (r, py, sh) are compared with the reference and the kept references only; equal bytes in another run are information (script_matches)",
+  "same_input_rule": "same staged input (inputs.sha256): the qs2 objects of T1 and T2 are not compared with a run of T1 or T2; every other file is compared with all runs, the reference and the kept references",
+  "others_missing": [],
+  "matches": [],
+  "same_input_matches": [],
+  "script_matches": [
+    {
+      "file": "out/gdr_generate_plots_and_tables_SmallDrugCombo.R",
+      "size": 10224,
+      "matches_kind": "other run",
+      "matches_file": "G2-r1/work/out/gdr_generate_plots_and_tables_SmallDrugCombo.R"
+    }
+  ]
+}

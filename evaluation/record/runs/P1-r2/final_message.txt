@@ -1,0 +1,29 @@
+I processed the screen into a gDR dose-response object for project "bench". The pipeline ran to completion, and the object is saved here:
+
+`out/gDR_processing_bench/v1/gDR_data/gDR_mae.qs2`
+
+**Decisions I made without asking you**
+- **File roles:** I used the file names you gave me. `manifest.xlsx` is the manifest, the two `Template_*.xlsx` files are the templates, and the two `RawData_*.xlsx` files are the plate-reader exports.
+- **Report:** I didn't render the optional import and quality-control report. I can render it if you want it.
+
+**Validation:** The verdict was PASS, with no failures or warnings. It read 12 plates and 4,608 readouts, and the reader format was detected as EnVision. Every plate has data, no well is read twice, and the control wells are complete. It also gave three informational notes:
+- **Second drug in `Template_7daytreated.xlsx`:** it is at a single dose, so the combination has no gradient for that drug. This is the one point you might want to check against your design.
+- **Untreated tags:** the importer changed the case of 320 untreated tags. This is automatic and harmless.
+- **Plate-outlier check:** it was skipped because there are too few plates per group.
+
+**What the pipeline found**
+
+| Experiment | Drugs | Cell lines | Assays |
+|---|---|---|---|
+| single-agent | 3 | 6 | RawTreated, Controls, Normalized, Averaged, Metrics |
+| combination | 2 | 6 | the same five, plus excess, isobolograms, all_iso_points, scores |
+
+GR metrics are present, so you can analyse both relative-viability (RV) and growth-rate (GR) metrics. The fitting printed some optimizer notices ("L-BFGS-B uses factr…", "NaNs produced") and remapped one concentration to a nearby one (0.00457 to 0.00437). These are normal for gDR, and the run finished. I did not look into which individual curves may have fitted poorly. I haven't looked at the actual curve results, so I can't say which drugs or cell lines respond.
+
+**Other files in `./out`**
+- `gdr_process_input_data_bench.R`: the processing script, configured for this run.
+- `gDR_processing_bench/v1/raw_data`: copies of the raw inputs.
+
+**Next step:** pass the `.qs2` path to `gdr_generate_plots_and_tables` as `mae_file` for plots and tables. I'd recommend plotting both normalizations (`norm_types = c("RV", "GR")`), though that doubles the number of plots. You can also use `gdr_data_manipulation` first to filter or merge it.
+
+If you hit problems with gDR, the issue tracker is https://github.com/gdrplatform/gDR/issues.

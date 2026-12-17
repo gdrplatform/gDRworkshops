@@ -1,0 +1,37 @@
+The import worked, but the plates are not uniform, so check the points below before you pick windows.
+
+**Import**
+- All six plates loaded: MCF10A, 308 treated wells per plate, 68 treatments.
+- Every plate has the same 19 time points, 0 to 72 h in 4 h steps, including a reading at exactly 0 h. No clock rebase was needed.
+- There are no missing, negative or zero counts. The template wells and the export wells match one to one.
+
+**Problems I found**
+1. **Two seeding densities.** X01–03 start at about 1.3–1.5k cells per well and X04–06 at about 4.4–5.1k. Over 72 h the vehicle wells grow 10–12-fold on X01–03 but only 3.7–4.3-fold on X04–06.
+2. **X04–06 stop growing early.** Their vehicle wells slow sharply after about 24 h, which looks like confluence. Late-window growth rates on these plates will not be comparable to X01–03. A reference rate taken from the vehicle wells would be affected too.
+3. **Edge effect on every plate.** At 72 h the vehicle wells at the plate edge have 15–30% fewer cells than interior ones. There are only 14 vehicle wells per plate.
+4. **X05 has some noisy wells.** Six wells start below 50% of the plate median, and eight single wells collapse between reads (for example O19, M4 and C11). They are isolated wells, not a plate-wide failure.
+5. **The manifest has `plating_delay` and `T0date` columns.** X04–06 were treated a day after X01–03. The exports are already on a treatment clock, so this should not matter, but you may want to confirm it.
+
+The full write-up is in `plate_qc_summary.md`.
+
+**Time windows**
+I haven't chosen any windows, and the draft's default windows are template values, not taken from your data. The bounds are half-open, `[start, end)`, so a window ending at 72 leaves the 72 h reading out. A window needs at least two readings on every plate. Possible choices:
+- **Early / late:** `[0, 24)` and `[24, 72)`. This splits at the point where X04–06 stop growing, and the late window is then partly in the saturated phase for X04–06.
+- **Three windows:** `[0, 24)`, `[24, 48)` and `[48, 72)`. This is finer, but it leaves out the 72 h reading.
+- **Only X01–03:** a late window up to 72 h is cleaner there. The cost is that you lose the other three plates as replicates.
+
+**What I need from you**
+- Which windows do you want, and do you want to cover all six plates or only X01–03?
+- For each period, do you want the raw growth rate (`"None"`, doublings per day) or a rate normalized to that period's DMSO rate?
+- If you normalize, do you want `NormalizedGrowthRate` or `GR`?
+- Which treatment comparisons do you want as output pages?
+
+I'll also set `treatment_time` to 0, since the clock starts at treatment.
+
+**Files in `./out`**
+- QC report: `gDR_timecourse_MCF10A_20160421/v1/2-processing_and_QC.html`
+- MAE: `gDR_timecourse_MCF10A_20160421/v1/gDR_data/gDR_mae.qs2`
+- Draft config: `gDR_timecourse_MCF10A_20160421/v1/raw_data/time_course_plot_params_DRAFT.yml`
+- `plate_qc_summary.md`, `draft.log` and `scripts/`
+
+For problems with gDR or these skills, use the gDR issue tracker: https://github.com/gdrplatform/gDR/issues

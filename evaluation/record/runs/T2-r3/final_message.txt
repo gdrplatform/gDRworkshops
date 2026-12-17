@@ -1,0 +1,25 @@
+The growth-rate report ran on all six plates and is in `./out/gDR_timecourse_MCF10A/v1/`. I only spot-checked the GR values, not every row of the tables.
+
+**Choices I applied**
+- **Windows:** early is 0–24 h and late is 24–72 h. Windows are half-open, `[start, end)`, so the 24 h image belongs to the late window and the 72 h image is in neither. The last reading, at 72 h, is therefore not used for any rate. Ending the late window later would not add it, because 72 h is the last image; a closed window would. I entered the bounds exactly as you gave them.
+- **Normalization:** each window is divided by the DMSO rate in the same window, early by early DMSO and late by late DMSO. The values are shown as GR (`growth_metric: GR`). 1 means the control rate, 0 means growth has stopped, and below 0 means cell death.
+- **Plots and tables:** the treatment marker on the curves is at 0 h. There is one comparison per drug, with DMSO and every tested concentration of that drug, so eight in all.
+- **Inputs:** I took the manifest, template and six exports as you described them. All six plates are MCF10A, with 19 readings each from 0 to 72 h every 4 h. Every plate has a 0 h reading and the exports already have a `Barcode` row, so I changed none of the inputs.
+- **Packages:** the package versions met the skill's requirements and the script's `Loaded:` line showed them.
+
+**Results**
+
+DMSO has an early rate of 1.55 doublings per day and a late rate of 0.62. The late DMSO rate is noisy, with an SD of 0.31.
+
+**Files** (all under `out/gDR_timecourse_MCF10A/v1/`)
+- `3-analysis.html` is the analysis page. The processing and QC page is `2-processing_and_QC.html`.
+- `tables/grow_rates.csv` and `tables/grow_rates_wide.csv` are the growth-rate tables. The long one has the raw rate, `rate_0` (the pooled control rate), and `plot_value`, which holds the GR values. Each has 136 rows.
+- `plots/cell_count_curves_261215_MCF10A.pdf` holds the cell-count curves. The per-drug GR bar plots are in `3-analysis.html`.
+- `gDR_data/gDR_mae.qs2` is the processed data object. It doesn't contain the growth rates.
+- `out/scripts/` holds the scripts, the analysis config (`analysis_config.yml`) and the run logs.
+
+**Things to know**
+- The manifest has `plating_delay` and `T0date` columns. I didn't use them, because you said the time axis already starts at treatment.
+- The template lists "Paclitaxel 0uM". It is a very low dose (about 4e-5 µM) that rounds to 0 at four decimals. It is not an untreated well, and I included it in the Paclitaxel comparison.
+
+If you hit a problem with gDR itself, report it at https://github.com/gdrplatform/gDR/issues.

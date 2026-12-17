@@ -1,0 +1,18 @@
+{
+  "checked": true,
+  "ok": true,
+  "problems": [],
+  "notes": [
+    "event types outside the list of the known ones: tool_progress"
+  ],
+  "n_lines": 45,
+  "n_events": 45,
+  "capture_checked": true,
+  "sha256": "da191ee0aeed324b498f90606d4d0294907176c48321b35749befb9799d12ca5",
+  "reader_recorded": true,
+  "capture_expected": true,
+  "as_recorded": {
+    "sha256": "9da746a8f0c8adb9af9aff76c0130b828e211287b5eadb46557474a8d76ae972",
+    "n_lines": 45
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "checked": true,
+  "n_files": 3,
+  "n_exempt": 1,
+  "n_sources": 1,
+  "min_bytes": 1024,
+  "reproducible_extensions": ["qs2"],
+  "input_bound_extensions": [],
+  "script_extensions": ["r", "py", "sh"],
+  "script_rule": "scripts (r, py, sh) are compared with the reference and the kept references only; equal bytes in another run are information (script_matches)",
+  "same_input_rule": "same staged input (inputs.sha256): the qs2 objects of T1 and T2 are not compared with a run of T1 or T2; every other file is compared with all runs, the reference and the kept references",
+  "others_missing": [],
+  "matches": [],
+  "same_input_matches": [],
+  "script_matches": [
+    {
+      "file": "out/scripts/gdr_custom_fit_auc_viability.R",
+      "size": 25969,
+      "matches_kind": "other run",
+      "matches_file": "C2-r4/work/out/scripts/gdr_custom_fit_auc_viability.R"
+    }
+  ]
+}

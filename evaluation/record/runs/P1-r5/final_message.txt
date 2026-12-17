@@ -1,0 +1,28 @@
+I processed the screen into a gDR dose-response object, and it is saved at `out/gDR_processing_bench/v1/gDR_data/gDR_mae.qs2`.
+
+**Choices I made without asking.** You can't answer questions, so I took the roles from your description. `manifest.xlsx` is the manifest, the two Template files are the treatment templates, and the two RawData files are the plate-reader exports. I used "bench" as the project name, as you asked.
+
+**Validation.** It passed with no failures or warnings. It read 12 plates and 4608 readouts, and the plate-reader format was detected as EnVision. There were three informational notes:
+- **Combination design:** the 7-day treated template holds the second drug at a single dose, so the combination has no gradient for that drug.
+- **Case change:** the importer changed the case of 320 untreated tags.
+- **Outlier check:** it was skipped, because no group of four or more plates shares a duration and cell line.
+
+I changed none of your input files.
+
+**What the pipeline found:**
+- **Single-agent experiment:** 3 drugs and 6 cell lines.
+- **Combination experiment:** 2 drugs and 6 cell lines. It also has synergy assays (excess, isobolograms, all_iso_points and scores).
+- **GR metrics:** present, in addition to the relative-viability metrics.
+
+The fit step printed many L-BFGS-B and "NaNs produced" messages. I didn't check which fits they came from, so some individual curves may be poorly fitted. I haven't looked at any results, so I have no findings on the drugs themselves yet.
+
+I didn't render a report. The import and processing/quality-control report pages are available if you want them.
+
+**Files in `./out`:**
+- `gDR_processing_bench/v1/gDR_data/gDR_mae.qs2` is the object.
+- `gDR_processing_bench/v1/raw_data/` holds copies of the inputs.
+- `gdr_process_input_data_bench.R` is the script I ran. It has absolute paths to the `./data` files baked in, so editing the config block is needed to re-run it elsewhere.
+
+**Next step.** Pass the `.qs2` path as `mae_file` to `gdr_generate_plots_and_tables` for plots and tables. Since GR metrics are present, I recommend plotting both normalizations (`norm_types = c("RV", "GR")`). Use `gdr_data_manipulation` first if you want to filter or merge the object.
+
+For gDR questions or problems, the tracker is https://github.com/gdrplatform/gDR/issues.

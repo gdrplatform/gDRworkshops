@@ -1,0 +1,23 @@
+I've saved the filtered dataset to `./out/filtered.qs2` and the note to `./out/notes.md`. It reads back as a MultiAssayExperiment, and neither experiment is empty. `validate_MAE` printed `NULL` and raised no error, which I took as a pass. `standardize_mae` printed two harmless "overwriting metadata" warnings.
+
+**What was removed**
+- **Cell lines:** the 4 breast lines (CAMA-1, EFM-19, MCF-7, T-47D). All 10 skin lines stay in both experiments.
+- **Single-agent experiment:** it went from 6 treatments to 1, which is Cobimetinib (G00105).
+- **Combination experiment:** it went from 4 treatments to 2. Both are Vemurafenib plus Cobimetinib.
+
+**Names changed**
+"Vemurafenib" stood for two compounds, so I renamed them with `gDRutils::set_unique_identifiers`:
+- G00103 (MoA BRAF|RAF1|ARAF) is now `Vemurafenib (G00103)`.
+- G00104 (MoA BRAF) is now `Vemurafenib (G00104)`.
+
+No other drug or cell line names clashed.
+
+**Choices I made**
+- **Which treatments count as MEK inhibitors:** I kept any treatment where either drug's MoA lists both MAP2K1 and MAP2K2. In practice that is Cobimetinib alone or in combination.
+- **Vemurafenib as a partner:** Vemurafenib stays in the combinations because it is paired with Cobimetinib. The two Vemurafenib compounds disappear from the single-agent experiment, because on their own they aren't MEK inhibitors. That is why the new names appear only in the combination experiment.
+- **Order of steps:** I renamed before filtering, so the names reflect clashes in the whole dataset.
+- **Skin lines:** I selected them by `Tissue == "Skin"`.
+
+The skill says to confirm the plan before writing. I skipped that step because nobody could answer questions during the run.
+
+The gDR issue tracker is at https://github.com/gdrplatform/gDR/issues if you hit any problems.

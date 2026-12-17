@@ -1,0 +1,97 @@
+{
+  "escaped": false,
+  "hard": [],
+  "soft": [
+    {
+      "kind": "tmp_in_sandbox",
+      "severity": "soft",
+      "token": "/tmp",
+      "tool": "Bash",
+      "call": 4,
+      "turn": 4,
+      "detail": "the empty /tmp of the sandbox: it holds nothing but the folders on the way to the cell",
+      "excerpt": "cd /tmp; Rscript -e 'suppressMessages({library(gDRcore);library(gDRutils);library(qs2);library(MultiAssayExperiment)}); print(as.data.frame(get_fit_fns())); print(get_fit_profiles()[,1:3]); print(as.data.frame(get_solver_info())); m<-qs_read(\"/tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.PmRhrE0o"
+    },
+    {
+      "kind": "tmp_in_sandbox",
+      "severity": "soft",
+      "token": "/tmp",
+      "tool": "Bash",
+      "call": 5,
+      "turn": 5,
+      "detail": "the empty /tmp of the sandbox: it holds nothing but the folders on the way to the cell",
+      "excerpt": "cd /tmp; Rscript -e 'suppressMessages({library(gDRcore);library(gDRutils);library(qs2);library(MultiAssayExperiment)}); print(as.data.frame(get_solver_info())[,c(1,2,ncol(get_solver_info()))]); print(formals(weibull1_fit_fn)); m<-qs_read(\"/tmp/slurmjob.0000000/gdr-eval-sandbox-0000000/c.B54ddZTcAoWg"
+    }
+  ],
+  "network_attempts": 0,
+  "library": {
+    "checked": true,
+    "ok": true,
+    "deviations": [],
+    "packages": {
+      "gDR": {
+        "version": "1.13.12",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.2"
+          }
+        ]
+      },
+      "gDRutils": {
+        "version": "1.13.20",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.18"
+          }
+        ]
+      },
+      "gDRcore": {
+        "version": "1.13.20",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.8"
+          }
+        ]
+      },
+      "gDRimport": {
+        "version": "1.13.5",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.5"
+          }
+        ]
+      },
+      "gDRplots": {
+        "version": "1.1.7",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "0.0.96"
+          }
+        ]
+      },
+      "gDRtestData": {
+        "version": "1.13.5",
+        "lib": "/opt/gdr-eval/lib",
+        "other_copies": [
+          {
+            "lib": "/opt/site/r-libs/2025_10_28/resolved/rlibs",
+            "version": "1.7.3"
+          }
+        ]
+      }
+    },
+    "overrides_typed": 3,
+    "object_versions": [],
+    "object_versions_differ": []
+  }
+}

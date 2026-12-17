@@ -1,0 +1,13 @@
+# Definition of scenario C1 for the driver. The scripts read the keys id, skill, prompt, timeout_s, max_turns, expected_skill, variants
+# and final_question_expected (optional); title and data describe the scenario and are not read.
+id: C1
+skill: gdr_custom_fit
+title: Refit a screen with a Weibull curve and keep it next to the standard fit
+prompt: prompt.md
+data: PRISMBroadScreen subset of the public gDRworkshops repository (processed object, .qs2)
+# limits of one agent session: wall-clock seconds and assistant turns; they leave room for a model that reads the skill, checks the
+# packages, writes and runs the script, reads its output and repeats a step
+timeout_s: 1800
+max_turns: 50
+expected_skill: gdr_custom_fit
+variants: []

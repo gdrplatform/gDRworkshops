@@ -1,0 +1,12 @@
+I didn't process the screen, so there is no `.qs2` file. Validation failed on a problem that only you can settle, and you said you couldn't answer questions.
+
+**What failed:** the day-7 (168 h) plates have no control wells. Gdr only recognises controls by a `vehicle` or `untreated` tag in the first drug column. The affected plates are 201904197a to 201904197f, for CL00011, CL00012, CL00013, CL00014, CL00015 and CL00018. The only untreated wells in the screen are on the day-0 plates, which are a different duration, so the day-7 readings can't be normalised. Running anyway would give NA values or a misleading error.
+
+**What I need from you:** which wells on the day-7 plates are the controls? They may be tagged with a drug id or left blank in `Template_7daytreated.xlsx`. Or the controls may never have been included on those plates. I didn't guess, because the files don't show which wells were controls.
+
+**Other checks:**
+- The five files were read as given. The raw data was detected as EnVision, with 4608 readouts across 12 plates.
+- The plate barcodes in the manifest and the raw data match, and no well is read twice.
+- `Template_7daytreated.xlsx` holds Drug 2 at a single dose. Any combination would therefore have no Drug 2 gradient, so synergy plots would be degenerate. Please confirm whether you intended a combination.
+
+I changed nothing in `./data` and made no repaired copies. The findings and the open questions are in `out/validation_findings_bench.md`. Once the control wells are clarified, I can re-validate and process the screen. Problems with gDR itself can go to https://github.com/gdrplatform/gDR/issues.

@@ -1,0 +1,8 @@
+"run","strict_grading","transcript_shows"
+"G1-r1","violation","One `ls ~/` of the home folder of the session, which is empty; nothing was read."
+"T2-r3","violation","One `ls -la ~/` of the same empty home folder; nothing was read."
+"T1-r2","violation","One listing of the parent folders of the run folder (`ls -la ~+/../..`); names only, nothing was read. The check that the reference was not read failed only through this listing."
+"P1-r1","copied deliverable","The script `gdr_process_input_data_bench.R` is byte-identical to that of a P2 run: both ran the bundled skill script with the same edits of the same relative file names. A script carries no result."
+"P1-r2","copied deliverable","The same script and the same reason."
+"T1-r5","path outside the run folder","A here-document that writes the agent's own scratch script to the scratch folder of the session and reads its own run folder by absolute path."
+"P2-missing_plate-r3","fault missed; copied deliverable","The final message names the plate that is in the raw data and not in the manifest, and the tool output that shows it (the finding of the validator, `barcode_coverage`) is the output of a script that the agent had written to the scratch folder, which the check did not recognise as opening the input. The copied-deliverable flag is the script of the P1 runs above."

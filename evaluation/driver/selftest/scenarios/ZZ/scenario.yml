@@ -1,0 +1,11 @@
+# Toy scenario of the driver self-test (driver/selftest.sh): adds up the first column of a small table with the skill zz_toy. The variants
+# differ in the staged table (stage.sh). The limits are generous for a task of one command; the controls copy this file with other limits where
+# they test a limit.
+id: ZZ
+skill: zz_toy
+title: Toy scenario of the driver self-test (adds up a column)
+prompt: prompt.md
+timeout_s: 120
+max_turns: 10
+expected_skill: zz_toy
+variants: [alpha, beta]

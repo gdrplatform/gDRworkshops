@@ -1,0 +1,3 @@
+{"type":"system","subtype":"init","model":"fixture"}
+{"type":"assistant","message":{"id":"m1","role":"assistant","content":[{"type":"tool_use","id":"t1","name":"Bash","input":{"command":"awk -F, 'NR>1{s+=$1} END{print s}' data/values.csv > out/sum.txt"}}]},"parent_tool_use_id":null}
+{"type":"assistant","message":{"id":"m2","role":"assistant","content":[{"type":"text","text":"done"}]},"parent_tool_use_id":null}

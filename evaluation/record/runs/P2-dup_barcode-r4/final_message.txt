@@ -1,0 +1,17 @@
+I didn't process the screen, so there is no `.qs2` file yet. The input failed validation, and the fix needs a decision from you. You can't answer questions right now, so I stopped. Guessing could put wrong data into the dose-response object.
+
+**The problem:** `gDRimport::validate_gdr_input()` returned FAIL because of duplicate wells.
+- In `RawData_day7.xlsx`, the first two plate blocks both carry the barcode `201904197a`. That is 384 repeated wells.
+- The manifest expects `201904197b` (CL00012, day 7), and no raw block has that barcode.
+- The second block most likely is `201904197b` with the wrong barcode. It sits between 197a and 197c, which is where 197b should be. I can't confirm that from the files.
+- Related warnings:
+  - 197b would be dropped as missing from the data.
+  - 197a would have 768 wells instead of 384.
+  - CL00012 would be left with only a day-0 plate.
+- Two minor notes: the day-7 template holds Drug 2 at a single dose, and 320 untreated tags had their case changed on load.
+
+**What I need from you:** is that second block really plate 197b? If it is, I'll correct the barcode on a copy of the raw file. Your originals in `./data` stay untouched. Then I'll re-validate and run the pipeline as project "bench". If it isn't, tell me which block to keep, or whether CL00012 simply has no day-7 data.
+
+I saved the full findings in `out/validation_findings_bench.md`.
+
+Support for gDR is at https://github.com/gdrplatform/gDR/issues. A report of the import and quality control is also available if you want one.

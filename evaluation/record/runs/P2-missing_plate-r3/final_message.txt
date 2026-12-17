@@ -1,0 +1,22 @@
+I processed the screen into a gDR object and saved it as a `.qs2` file. I didn't check the curve fits themselves, and the log shows many fitting warnings.
+
+**Output:** `out/gDR_processing_bench/v1/gDR_data/gDR_mae.qs2`. The script I ran is `out/gdr_process_input_data_bench.R`, and your inputs are copied under `raw_data/`.
+
+**What I did**
+- **Roles and name:** I took the file roles from your message and used "bench" as the project name. I couldn't ask for confirmation, so I didn't pause for it as the skill normally would.
+- **Validation:** The verdict was WARN, with no failures, so I processed the data without repairing any files. The three notes it raised are below.
+- **Format and pipeline:** The plate-reader format was detected as EnVision (4608 readings). I ran the standard gDR pipeline (import, normalization, averaging, fitting) with no report pages.
+
+**What it found**
+- **Single-agent:** 3 drugs and 5 cell lines.
+- **Combination:** 2 drugs and 5 cell lines. It has extra assays for excess, isobolograms and synergy scores.
+- **GR metrics:** present. I'd recommend plotting both normalizations, `norm_types = c("RV", "GR")`, in the next step.
+
+**Warnings for you to judge** (I changed nothing):
+1. Plate `201904197f` is in the raw data but not in the manifest, so it was discarded.
+2. CL00018 has only a day-0 reading and no day-7 reading, which can mean a mislabelled plate. Check it before you rely on that cell line.
+3. In `Template_7daytreated.xlsx` the second drug is at a single dose. The combination therefore has no Drug 2 dose gradient, which limits what the synergy results can show.
+
+The log also shows many fitting warnings, such as "NaNs produced" and L-BFGS-B messages. Some concentrations were remapped to nearby values, for example 0.00457 to 0.00437. Some fits may be poor or failed, so check the curves before drawing conclusions.
+
+**Next step:** pass the `.qs2` to `gdr_generate_plots_and_tables` as `mae_file` for plots and tables. Use `gdr_data_manipulation` first if you want to filter or merge. A report of the import and quality control is available if you want one. For problems with gDR, the tracker is https://github.com/gdrplatform/gDR/issues.

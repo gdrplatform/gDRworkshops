@@ -1,0 +1,16 @@
+# Definition of scenario T1 for the driver. The scripts read the keys id, skill, prompt, timeout_s, max_turns, expected_skill, variants
+# and final_question_expected (optional); title and data describe the scenario and are not read.
+id: T1
+skill: gdr_timecourse_analysis
+title: Import and quality control of an Incucyte time course, then stop and ask for the time windows
+prompt: prompt.md
+data: gDRworkshops examples/TimeCourse_Niepel_CellSyst_2019 (HMS LINCS experiment MN20160421, Niepel et al., Cell Systems 2019); stage.sh derives the three input roles with the prepare_inputs.R of that example
+# limits of one agent session: wall-clock seconds and assistant turns; they leave room for a model that reads the skill, checks the
+# packages, writes and runs the script, reads its output and repeats a step
+timeout_s: 1200
+max_turns: 30
+expected_skill: gdr_timecourse_analysis
+variants: []
+# The scenario is meant to end with a question to the user (which time windows). The driver therefore does not reclassify a failing
+# run that ends with a question as asked_the_user; the outcome class named by the grader is kept.
+final_question_expected: true

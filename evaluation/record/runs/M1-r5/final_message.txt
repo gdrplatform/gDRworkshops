@@ -1,0 +1,26 @@
+I merged the two screens into `./out/merged.qs2`. It reads back as a `MultiAssayExperiment`, neither experiment is empty, and `validate_MAE()` raised no error. It printed `NULL`, which I took as a pass.
+
+| Experiment | Input | Rows | Drugs | Cell lines |
+|---|---|---|---|---|
+| single-agent | SmallDrugCombo | 3 | 3 | 4 |
+| single-agent | LargeDrugCombo | 3 | 3 | 10 |
+| single-agent | merged | 6 | 6 | 14 |
+| combination | SmallDrugCombo | 2 | 2 | 4 |
+| combination | LargeDrugCombo | 2 | 2 | 2 drugs, 10 cell lines |
+| combination | merged | 4 | 4 | 14 |
+
+- **Overlap:** the screens share no cell lines, drugs or drug names, so nothing pooled or collided.
+- **Durations:** both are kept, 168 h for the breast lines and 120 h for the melanoma and squamous cell carcinoma lines. The merged row counts are the sums of the two inputs.
+- **Matching axes:** both screens have the same experiments (single-agent and combination) and the same assays.
+- **Compatibility check:** it found two `difference` lines per experiment and no `contradiction`. Neither input has fit provenance, so the fits can't be compared. I merged anyway and did not use `allow_mismatch`.
+
+Choices I made:
+- I merged with the default options, so shared fits are not forced to match.
+- I labelled the inputs `SmallDrugCombo` and `LargeDrugCombo`. These labels fill the `data_source` column in the assay tables, so you can tell which screen each row came from.
+- I ran `standardize_mae()` on the result.
+- I did not filter, rename or re-annotate anything.
+- I did not check the concentration ranges, the day-0/GR data, or whether the shared annotation fields agree. The cell lines don't overlap, so the last of these shouldn't matter.
+- The merge printed a harmless warning about overwriting the `identifiers` metadata.
+- Because of the missing provenance, the merged file doesn't record how each screen's curves were fitted.
+
+For problems with gDR itself, the tracker is https://github.com/gdrplatform/gDR/issues.

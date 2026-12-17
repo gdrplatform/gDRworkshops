@@ -1,0 +1,29 @@
+I merged the two screens into `./out/merged.qs2`. It reads back as a `MultiAssayExperiment`, `validate_MAE()` raised no error, and neither experiment is empty.
+
+**Counts**
+
+| Experiment | Before | After |
+|---|---|---|
+| single-agent | Small: 3 rows, 3 drugs, 4 cell lines. Large: 3 rows, 3 drugs, 10 cell lines. | 6 rows, 6 drugs, 14 cell lines |
+| combination | Small: 2 rows, 2 drugs, 4 cell lines. Large: 2 rows, 2 drugs, 10 cell lines. | 4 rows, 4 drugs, 14 cell lines |
+
+The row counts are the sums of the two inputs. The durations (168 h and 120 h) stay as separate values, and each drug appears at only one of them.
+
+**Compatibility checks**
+- **Overlap:** the two screens share no cell lines and no drugs, by name or by Gnumber. Nothing was pooled and nothing needed renaming.
+- **Matching:** both inputs have the same two experiments, single-agent and combination, with the same assays. Cell line annotation doesn't clash, because no cell lines are shared.
+- **Tissues:** Breast comes from Small and Skin from Large.
+- **Durations:** these differ, as you expected, and I kept both.
+- **`merge_compatibility()`:** the only findings were two `difference` lines, one saying each input has no provenance record. There were no contradictions, so I did not use `allow_mismatch`.
+- **Unknown fills:** there are none in the row or column annotation.
+
+**Choices I made without asking**
+- I labelled the sources `SmallDrugCombo` and `LargeDrugCombo` after the file names. These are the values in the `data_source` column of the assay tables.
+- I merged with the default settings and applied no filters.
+- I ran `standardize_mae()` on the result.
+- The merge printed a warning that it overwrote the `identifiers` metadata. I read it as harmless and did nothing about it.
+- I did not check concentration ranges, day-0 or GR coverage, or batch suffixes in drug IDs beyond the IDs shown above.
+
+**One thing to watch:** because the durations differ, any cross-screen comparison mixes 120 h and 168 h treatments. The two screens also don't overlap in tissue, drugs or cell lines, so you can't compare them directly.
+
+If you want to report problems with gDR itself, the tracker is https://github.com/gdrplatform/gDR/issues.

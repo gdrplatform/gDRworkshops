@@ -1,10 +1,14 @@
 name: Test workshop reports
 
 on:
+  # evaluation/ has its own workflow (evaluation-checks.yaml); a change that touches only that
+  # folder or that workflow does not render the examples.
   push:
     branches: [main]
+    paths-ignore: ['evaluation/**', '.github/workflows/evaluation-checks.yaml']
   pull_request:
     branches: [main]
+    paths-ignore: ['evaluation/**', '.github/workflows/evaluation-checks.yaml']
   # A template change in gDR does not trigger this workflow, so without a schedule the copies
   # here drift unnoticed until somebody next pushes.
   schedule:
